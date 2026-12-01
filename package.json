@@ -17,7 +17,8 @@
     "bench:t1": "node bin/bench.mjs run --track T1 --adapter all --out results/t1",
     "bench:t2": "node bin/bench.mjs run --track T2 --adapter all --out results/t2",
     "bench:all": "node bin/bench.mjs run --track all --adapter all --out results/phase1",
-    "check": "npm run typecheck && npm run audit:licenses && npm test"
+    "check": "npm run typecheck && npm run audit:licenses && npm test",
+    "bench:t3": "tsx src/t3/cli.ts run --adapter all --out results/t3"
   },
   "dependencies": {
     "@tiptap/core": "3.35.1",
@@ -41,14 +42,20 @@
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
     "remark-stringify": "11.0.0",
+    "tsx": "^4.20.0",
     "turndown": "7.2.5",
-    "unified": "11.0.5",
-    "tsx": "^4.20.0"
+    "unified": "11.0.5"
   },
   "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^22",
+    "playwright": "1.65.1",
     "typescript": "~5.9.3",
+    "vite": "7.3.8",
     "vitest": "^3.2.4"
   },
   "bin": {

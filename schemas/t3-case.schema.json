@@ -1,0 +1,276 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^t3:d[1-6]:[a-z0-9-]+$"
+    },
+    "dimension": {
+      "enum": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "basic_typing",
+          "structured_block_editing",
+          "inline_shortcuts",
+          "clipboard_paste",
+          "zero_jump_geometry",
+          "cjk_ime",
+          "table_editing",
+          "codeblock_editing",
+          "undo_redo",
+          "reopen_persistence",
+          "state_machine_fuzz"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "initial_markdown": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "enum": [
+                  "click",
+                  "anchor"
+                ]
+              },
+              "needle": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "start",
+                      "end",
+                      "middle"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "needle",
+              "position"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "enum": [
+                  "type",
+                  "paste",
+                  "compose"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "press"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "op",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "ime"
+              },
+              "composing": {
+                "type": "string",
+                "minLength": 1
+              },
+              "commit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "op",
+              "composing",
+              "commit"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "enum": [
+                  "reopen",
+                  "export",
+                  "blur"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "exact",
+                  "contains",
+                  "unrelated",
+                  "pattern",
+                  "sameStructure",
+                  "composition"
+                ]
+              },
+              "value": {
+                "type": "string"
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "same"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*$"
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "noOverflow",
+                  "anchorStable",
+                  "safe",
+                  "noErrors",
+                  "validText"
+                ]
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "dimension",
+    "title",
+    "required_capabilities",
+    "initial_markdown",
+    "steps",
+    "assertions"
+  ]
+}
