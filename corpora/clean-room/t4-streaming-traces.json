@@ -1,0 +1,25 @@
+{
+  "license": "MIT",
+  "traces": [
+    {
+      "id": "typed-cache",
+      "markdown": "## Caching a lookup\n\nUse **one lookup** per key. The `Map` stores the value until the next run. Here is the first part of a TypeScript example:\n\n```ts\nconst readings = new Map<string, number>();\nreadings.set('north', 17);\nconst cached = readings.get('north');"
+    },
+    {
+      "id": "comparison",
+      "markdown": "Compare the two export modes before choosing one.\n\n| Mode | Snapshot | Use when |\n| :--- | :---: | --- |\n| **Local** | Yes | Reviewing a draft |\n| Shared | No | Sending a final copy |\n\nBoth modes preserve the `title` field."
+    },
+    {
+      "id": "plan",
+      "markdown": "### Prepare the field kit\n\n1. Pack the instruments.\n   - Navigation\n     - [x] Compass\n     - [ ] Map sleeve\n   - Sampling\n     - [ ] Dry tubes\n2. Review the **return route** with the team.\n3. Record the departure time."
+    },
+    {
+      "id": "quoted-guide",
+      "markdown": "> Follow the [ridge guide](https://example.org/ridge) to the old marker.\n> Write \\*north\\* literally in the log.\n\nThe route name is **North Ridge**. A second [map sheet](https://example.org/map) covers the final bend."
+    },
+    {
+      "id": "cn-budget",
+      "markdown": "## 野外观测预算\n\n基础套件价格为 $100，备用电池每组 $12。用 `cost` 记录实际金额。\n\n```ts\nconst cost = 100 + 12;\nconsole.log(cost);\n```\n\n### 交付清单\n\n- 核对 **电池数量** 和单价。\n- 将结果写入 `budget.md`。"
+    }
+  ]
+}

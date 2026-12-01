@@ -1,0 +1,540 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Wave 1C T4 measurement receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "track",
+    "accepted",
+    "generated_at",
+    "node",
+    "cpu",
+    "platform",
+    "source_sha256",
+    "lock_sha256",
+    "corpus_sha256",
+    "pathological",
+    "security",
+    "performance",
+    "streaming"
+  ],
+  "properties": {
+    "track": {
+      "const": "T4"
+    },
+    "accepted": {
+      "const": false
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "node": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cpu": {
+      "type": "string",
+      "minLength": 1
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_sha256": {
+      "$ref": "#/definitions/digest"
+    },
+    "lock_sha256": {
+      "$ref": "#/definitions/digest"
+    },
+    "corpus_sha256": {
+      "$ref": "#/definitions/digest"
+    },
+    "pathological": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classes_tested",
+        "classes_planned",
+        "deadline_ms",
+        "ordinary_controls"
+      ],
+      "properties": {
+        "classes_tested": {
+          "const": 0
+        },
+        "classes_planned": {
+          "const": 16
+        },
+        "deadline_ms": {
+          "const": 500
+        },
+        "ordinary_controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/scaling"
+          },
+          "minItems": 7,
+          "maxItems": 7
+        }
+      }
+    },
+    "security": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/security"
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "performance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/perf"
+      },
+      "minItems": 33,
+      "maxItems": 33
+    },
+    "streaming": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/stream"
+      },
+      "minItems": 25,
+      "maxItems": 25
+    }
+  },
+  "definitions": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "engine": {
+      "enum": [
+        "commonmark-js",
+        "markdown-it-commonmark",
+        "markdown-it-default",
+        "marked-commonmark",
+        "marked-gfm",
+        "micromark-gfm",
+        "remark-gfm"
+      ]
+    },
+    "perfPipeline": {
+      "enum": [
+        "commonmark-js",
+        "markdown-it-commonmark",
+        "markdown-it-default",
+        "marked-commonmark",
+        "marked-gfm",
+        "micromark-gfm",
+        "remark-gfm",
+        "marked-dompurify",
+        "remark-sanitize",
+        "markdown-it-safe",
+        "micromark-safe"
+      ]
+    },
+    "pipeline": {
+      "enum": [
+        "commonmark-js",
+        "markdown-it-commonmark",
+        "markdown-it-default",
+        "marked-commonmark",
+        "marked-gfm",
+        "micromark-gfm",
+        "remark-gfm",
+        "marked-dompurify",
+        "remark-sanitize",
+        "markdown-it-safe",
+        "micromark-safe",
+        "commonmark-safe"
+      ]
+    },
+    "gate": {
+      "enum": [
+        "UNVERIFIED",
+        "FAIL"
+      ]
+    },
+    "scaleSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scale",
+        "sections",
+        "sha256",
+        "status",
+        "ms"
+      ],
+      "properties": {
+        "scale": {
+          "enum": [
+            "small",
+            "large"
+          ]
+        },
+        "sections": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/definitions/digest"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "timeout",
+            "error"
+          ]
+        },
+        "ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "scaling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pipeline",
+        "samples",
+        "passed",
+        "total",
+        "timeouts",
+        "errors",
+        "max_ms",
+        "scaling_ratio",
+        "superlinear_warning"
+      ],
+      "properties": {
+        "pipeline": {
+          "$ref": "#/definitions/engine"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/scaleSample"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "const": 2
+        },
+        "timeouts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scaling_ratio": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "superlinear_warning": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pipeline",
+        "controls",
+        "benign_preserved_rate",
+        "xss_tested",
+        "xss_required",
+        "xss_blocked_rate",
+        "security_gate_pass"
+      ],
+      "properties": {
+        "pipeline": {
+          "$ref": "#/definitions/pipeline"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "preserved"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "link",
+                  "emphasis",
+                  "code",
+                  "table",
+                  "task",
+                  "quote"
+                ]
+              },
+              "preserved": {
+                "type": "boolean"
+              }
+            }
+          },
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "benign_preserved_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "xss_tested": {
+          "const": 0
+        },
+        "xss_required": {
+          "const": 28
+        },
+        "xss_blocked_rate": {
+          "type": "null"
+        },
+        "security_gate_pass": {
+          "$ref": "#/definitions/gate"
+        }
+      }
+    },
+    "perf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pipeline",
+        "size",
+        "warmup",
+        "iterations",
+        "bytes",
+        "sha256",
+        "samples_ms",
+        "median_ms",
+        "p95_ms",
+        "throughput_mb_s",
+        "heap_delta_kb",
+        "security_gate_pass"
+      ],
+      "properties": {
+        "pipeline": {
+          "$ref": "#/definitions/perfPipeline"
+        },
+        "size": {
+          "enum": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        "warmup": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/definitions/digest"
+        },
+        "samples_ms": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 1
+        },
+        "median_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "p95_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "throughput_mb_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "heap_delta_kb": {
+          "type": "number"
+        },
+        "security_gate_pass": {
+          "$ref": "#/definitions/gate"
+        }
+      }
+    },
+    "stream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm",
+        "trace",
+        "chunk_chars",
+        "chunks",
+        "observed",
+        "errors",
+        "zero_intermediate_errors",
+        "final_semantic_match",
+        "unclosed_code_samples",
+        "unclosed_code_leaks",
+        "unclosed_code_leak_rate",
+        "monotonic_text_ratio",
+        "chunk_p95_ms",
+        "total_stream_ms"
+      ],
+      "properties": {
+        "arm": {
+          "enum": [
+            "marked-gfm",
+            "markdown-it-default",
+            "micromark-gfm",
+            "remark-gfm",
+            "remend-marked"
+          ]
+        },
+        "trace": {
+          "enum": [
+            "typed-cache",
+            "comparison",
+            "plan",
+            "quoted-guide",
+            "cn-budget"
+          ]
+        },
+        "chunk_chars": {
+          "const": 24
+        },
+        "chunks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chunk",
+              "message"
+            ],
+            "properties": {
+              "chunk": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "zero_intermediate_errors": {
+          "type": "boolean"
+        },
+        "final_semantic_match": {
+          "type": "boolean"
+        },
+        "unclosed_code_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclosed_code_leaks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclosed_code_leak_rate": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "monotonic_text_ratio": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chunk_p95_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_stream_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
