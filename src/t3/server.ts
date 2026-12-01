@@ -2,11 +2,13 @@ import { build } from 'vite';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { resolve, extname } from 'node:path';
+import { jotmoriAdapter, jotmoriRoot } from '../../adapters/t3/jotmori-entry.js';
 import { adapters } from '../../adapters/t3/registry.js';
 
 export async function startServer() {
   const root = fileURLToPath(new URL('../../adapters/t3/', import.meta.url));
-  const bundles = await build({ root, configFile: false, logLevel: 'error', build: {
+  const bundles = await build({ root, configFile: false, logLevel: 'error',
+    resolve: { alias: jotmoriAdapter ? { '@jotmori': jotmoriRoot } : {} }, build: {
     write: false, rollupOptions: { input: adapters.map(a => resolve(root, a.page)) }
   } });
   const assets = new Map<string, Buffer>();

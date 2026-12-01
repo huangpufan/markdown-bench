@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { T3Profile, Capability } from '../../src/t3/types.js';
 import { tiptapMilkdownAdapters } from './tiptap-milkdown-entries.js';
 import { lexicalAdapter } from './lexical-entry.js';
+import { jotmoriAdapter } from './jotmori-entry.js';
 
 const sourceCapabilities: Capability[] = ['basic_typing', 'clipboard_paste', 'zero_jump_geometry',
   'cjk_ime', 'table_editing', 'codeblock_editing', 'undo_redo', 'reopen_persistence', 'state_machine_fuzz'];
@@ -16,4 +17,5 @@ export const adapters: T3Adapter[] = [
     capabilities: [...sourceCapabilities] } },
   ...tiptapMilkdownAdapters,
   lexicalAdapter,
+  ...(jotmoriAdapter ? [jotmoriAdapter] : []),
 ];
