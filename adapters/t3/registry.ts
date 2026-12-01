@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { T3Profile, Capability } from '../../src/t3/types.js';
 import { tiptapMilkdownAdapters } from './tiptap-milkdown-entries.js';
+import { lexicalAdapter } from './lexical-entry.js';
 
 const sourceCapabilities: Capability[] = ['basic_typing', 'clipboard_paste', 'zero_jump_geometry',
   'cjk_ime', 'table_editing', 'codeblock_editing', 'undo_redo', 'reopen_persistence', 'state_machine_fuzz'];
@@ -14,4 +15,5 @@ export const adapters: T3Adapter[] = [
     version: '1', package_name: 'native-textarea', paradigm: 'source', roundtrip_policy: 'lossless_source',
     capabilities: [...sourceCapabilities] } },
   ...tiptapMilkdownAdapters,
+  lexicalAdapter,
 ];
