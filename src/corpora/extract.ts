@@ -12,7 +12,7 @@ function specBlocks(raw: string, section: string) {
     const line = lines[i];
     if (/^#{1,6} /.test(line)) section = line.replace(/^#+ /, '');
     if (!line.startsWith(fence + ' example')) continue;
-    const flags = line.slice(fence.length + 8).trim().split(/\s+/).filter(Boolean);
+    const flags = splitFlags(line.slice(fence.length + 8));
     const half = (terminator: string) => {
       const start = ++i;
       while (i < lines.length && lines[i] !== terminator) i++;
@@ -43,9 +43,22 @@ const hasClass = (el: Dom.Element, name: string) => attr(el, 'class')?.split(/\s
 function textContent(el: Dom.ParentNode): string {
   return el.childNodes.map(c => 'value' in c ? c.value : 'childNodes' in c ? textContent(c) : '').join('');
 }
-const featureMap: Record<string, string> = { ENABLE_MATH: 'math_dollars', ENABLE_FOOTNOTES: 'footnotes',
-  ENABLE_WIKILINKS: 'wikilinks', ENABLE_TABLES: 'tables', 'Tables': 'tables', 'Task list items': 'task_lists',
-  'Strikethrough': 'strikethrough', 'Autolinks': 'autolinks', 'Disallowed Raw HTML': 'tagfilter' };
+function splitFlags(value: string) {
+  return value.split(/[\s|`]+/).filter(Boolean);
+}
+const featureMap: Record<string, string> = {
+  ENABLE_GFM: 'alerts', ENABLE_BLOCKQUOTE_TAGS: 'alerts', CASE_SENSITIVE_REFDEF: 'case_sensitive_refdef',
+  ENABLE_TABLES: 'tables', ENABLE_STRIKETHROUGH: 'strikethrough', ENABLE_TASKLISTS: 'task_lists',
+  ENABLE_SMART_PUNCTUATION: 'smart_punctuation', ENABLE_HEADING_ATTRIBUTES: 'heading_attributes',
+  ENABLE_YAML_STYLE_METADATA_BLOCKS: 'frontmatter', ENABLE_PLUSES_DELIMITED_METADATA_BLOCKS: 'toml_frontmatter',
+  ENABLE_DEFINITION_LIST: 'definition_lists', ENABLE_SUPERSCRIPT: 'superscript', ENABLE_SUBSCRIPT: 'subscript',
+  ENABLE_CJK_FRIENDLY_EMPHASIS: 'cjk_friendly_emphasis', ENABLE_WIKILINKS: 'wikilinks',
+  ENABLE_MATH: 'math_dollars', ENABLE_FOOTNOTES: 'footnotes', ENABLE_OLD_FOOTNOTES: 'old_footnotes',
+  ENABLE_CONTAINER_EXTENSIONS: 'container_extensions', ENABLE_HIGHLIGHT: 'highlight',
+  table: 'tables', footnotes: 'footnotes', autolink: 'autolinks', strikethrough: 'strikethrough', smart: 'smart_punctuation',
+  Tables: 'tables', 'Task list items': 'task_lists', Strikethrough: 'strikethrough', Autolinks: 'autolinks',
+  'Disallowed Raw HTML': 'tagfilter'
+};
 function feature(key: string) {
   if (!featureMap[key]) throw new Error('Unknown extension: ' + key);
   return featureMap[key];
@@ -85,7 +98,7 @@ export function extractSources(root: string, sources: Source[]) {
   const cases: Case[] = [];
   const gfmInputs = new Map<string, string>();
   // Process canonical producers first regardless of manifest order.
-  const priority = (s: Source) => s.id === 'commonmark' ? 0 : s.id === 'gfm' ? 1 : 2;
+  const priority = (s: Source) => s.id === 'commonmark' ? 0 : s.id === 'gfm' ? 1 : s.id === 'cmark-gfm' ? 2 : 3;
   for (const s of [...sources].sort((a, b) => priority(a) - priority(b))) {
     const contents = new Map(s.files.map(f => [f.path, readPinned(root, s, f)]));
     for (const f of s.files) {
@@ -101,9 +114,10 @@ export function extractSources(root: string, sources: Source[]) {
             dedup_key: key, section, title: section + ' ' + ex.example, required_features: [feature(section)],
             input: { markdown: ex.markdown }, expected: { html: ex.html } }));
         }
-      } else if (['commonmark', 'pulldown', 'pulldown-gfm', 'markdown-it'].includes(s.id)) {
+      } else if (['commonmark', 'pulldown', 'pulldown-gfm', 'cmark-gfm', 'markdown-it'].includes(s.id)) {
         const examples = s.id === 'markdown-it' ? dotBlocks(raw) : specBlocks(raw, stem);
-        const baseFlags = raw.match(/^Parser options: (.*)$/m)?.[1].match(/ENABLE_[A-Z_]+/g) ?? [];
+        const baseFlags = splitFlags(raw.match(/^Parser options: (.*)$/m)?.[1] ?? '');
+        if (s.id === 'cmark-gfm' && stem === 'smart_punct') baseFlags.push('smart');
         examples.forEach((ex, index) => {
           const n = index + 1;
           const local = stem + ':' + n;
@@ -114,19 +128,25 @@ export function extractSources(root: string, sources: Source[]) {
             c.provenance.upstream_id = String(n);
             c.dedup_key = 'commonmark@0.31.2#' + n;
             c.subtrack = c.dialect = 'commonmark';
-          } else if (s.id === 'pulldown') {
+          } else if (s.id === 'pulldown' || s.id === 'cmark-gfm') {
             c.required_features = [...new Set([...baseFlags, ...ex.flags].map(feature))];
           } else {
-            const aliases: Record<string, string> = { gfm_table: 'tables', gfm_tasklist: 'task_lists', gfm_strikethrough: 'strikethrough' };
+            const aliases: Record<string, string> = { gfm_table: 'tables', gfm_tasklist: 'task_lists',
+              gfm_strikethrough: 'strikethrough', normalize: 'markdown_it_extras' };
             c.required_features = [aliases[stem] ?? stem];
             const key = gfmInputs.get(ex.markdown.replace(/\n$/, ''));
-            if (key) {
+            if (key && (s.id === 'pulldown-gfm' || ['tables', 'strikethrough'].includes(stem))) {
               if (c.provenance.license !== cc) throw new Error('GFM mirror needs a license override: ' + local);
               c.dedup_key = key;
             }
             if (s.id === 'markdown-it') {
               c.section = stem;
               c.options = { html: true, langPrefix: '', linkify: true, typographer: true };
+              if (stem === 'commonmark_extras') {
+                c.dialect = 'commonmark';
+                // The language-class fixture explicitly depends on the fixture suite's empty langPrefix.
+                c.required_features = ex.html.includes('<code class=') ? ['markdown_it_extras'] : [];
+              }
               if (!c.required_features.includes('typographer') &&
                   [...'“”‘’—–…'].some(mark => ex.html.includes(mark) && !ex.markdown.includes(mark))) {
                 c.required_features.push('typographer');
@@ -159,10 +179,34 @@ export function extractSources(root: string, sources: Source[]) {
       } else throw new Error('No extractor for ' + s.id);
     }
   }
+  // The JSON GFM source omits the final fixture newline. Preserve all other whitespace,
+  // including intentional blank lines and CRs, when looking up specification copies.
+  const specPairs = new Map<string, Case>();
+  const fixtureContracts = new Map<string, Case>();
+  for (const c of cases) {
+    if (c.track !== 'T1') continue;
+    const end = c.subtrack === 'gfm' ? '\n' : '';
+    const pair = JSON.stringify([c.input.markdown! + end, c.expected.html! + end]);
+    if (c.subtrack === 'commonmark' || c.subtrack === 'gfm') {
+      specPairs.set(pair, c);
+      continue;
+    }
+    const canonical = specPairs.get(pair);
+    if (canonical?.provenance.license === cc && c.provenance.license !== cc)
+      throw new Error('Specification mirror needs a license override: ' + c.id);
+    const contract = JSON.stringify([pair, c.dialect, [...c.required_features].sort(), c.options]);
+    const retained = canonical ?? fixtureContracts.get(contract);
+    if (retained) c.dedup_key = retained.dedup_key;
+    else {
+      fixtureContracts.set(contract, c);
+      // Other upstream suites also copy cmark's unflagged regression examples.
+      if (c.provenance.upstream_repo === 'github/cmark-gfm' && !c.required_features.length) specPairs.set(pair, c);
+    }
+  }
   return cases;
 }
 
-export const cleanFiles = ['t1-dialect-probes.json', 't2-roundtrip-cleanroom.json'];
+export const cleanFiles = ['t1-dialect-probes.json', 't2-roundtrip-cleanroom.json', 't2-html2md-clipboard.json'];
 export function loadCandidates(root: string, sources: Source[]) {
   const candidates = extractSources(root, sources);
   for (const f of cleanFiles) {

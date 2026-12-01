@@ -15,8 +15,8 @@ it('covers the pinned populations and preserves all canonical IDs and multi-feat
   const counts = Object.fromEntries(manifest.sources.map(s =>
     [s.id, cases.filter(c => c.provenance.upstream_repo === s.repo &&
       s.files.some(f => f.path === c.provenance.upstream_path)).length]));
-  expect(counts).toEqual({ commonmark: 652, gfm: 28, pulldown: 100, 'pulldown-gfm': 1,
-    'markdown-it': 64, prettier: 120, turndown: 147, asitis: 6 });
+  expect(counts).toEqual({ commonmark: 652, gfm: 28, pulldown: 640, 'pulldown-gfm': 1, 'cmark-gfm': 41,
+    'markdown-it': 183, prettier: 120, turndown: 147, asitis: 6 });
   const cm = cases.filter(c => c.subtrack === 'commonmark');
   expect(cm.map(c => c.id)).toEqual(Array.from({ length: 652 }, (_, i) => 't1:commonmark@0.31.2:ex-' + String(i + 1).padStart(3, '0')));
   expect(cm[0].input.markdown).toContain('\t');
@@ -30,8 +30,20 @@ it('covers the pinned populations and preserves all canonical IDs and multi-feat
   const html2md = cases.filter(c => c.direction === 'html->md');
   expect(html2md.filter(c => Object.keys(c.options).length)).toHaveLength(22);
   expect(html2md.some(c => c.expected.markdown?.includes('\u00a0'))).toBe(true);
-  expect(cases.filter(c => c.provenance.clean_room && c.track === 'T1')).toHaveLength(20);
-  expect(cases.filter(c => c.provenance.clean_room && c.track === 'T2')).toHaveLength(25);
+  const authored = cases.filter(c => c.provenance.clean_room);
+  expect(authored.filter(c => c.track === 'T1')).toHaveLength(39);
+  expect(authored.filter(c => c.subtrack === 'roundtrip-fidelity')).toHaveLength(33);
+  expect(authored.filter(c => c.subtrack === 'html-to-markdown')).toHaveLength(15);
+  const byId = new Map(cases.map(c => [c.id, c]));
+  expect(byId.get('t1:cmark-gfm:regression:1')?.input.markdown).toBe('line1\r\r\nline2\n');
+  expect(byId.get('t1:cmark-gfm:regression:13')?.required_features).toEqual(['tables', 'footnotes']);
+  expect(byId.get('t1:cmark-gfm:smart_punct:1')?.required_features).toEqual(['smart_punctuation']);
+  expect(byId.get('t1:pulldown:case_sensitive_refdef:1')?.required_features).toEqual(['case_sensitive_refdef']);
+  expect(byId.get('t1:pulldown:cjk_friendly_emphasis:7')?.provenance.license).toBe(cc);
+  expect(byId.get('t1:pulldown:cjk_friendly_emphasis:10')?.required_features)
+    .toEqual(['cjk_friendly_emphasis', 'strikethrough', 'footnotes']);
+  expect(byId.get('t1:markdown-it:normalize:1')?.required_features).toContain('markdown_it_extras');
+  expect(byId.get('t1:markdown-it:smartquotes:1')?.required_features).toContain('smartquotes');
   for (const c of cases.filter(c => c.input.edit)) {
     const { start, end, replacement } = c.input.edit!;
     expect(c.input.markdown!.slice(0, start) + replacement + c.input.markdown!.slice(end)).toBe(c.expected.markdown);
@@ -42,7 +54,7 @@ it('covers the pinned populations and preserves all canonical IDs and multi-feat
   }
 });
 it('checks schema, actual license boundaries, path, revision and per-example overrides', () => {
-  expect(auditLicenses(root)).toHaveLength(1163);
+  expect(auditLicenses(root)).toHaveLength(1905);
   const c = cases.find(c => c.subtrack === 'gfm')!;
   expect(() => checkProvenance(c, 'permissive', manifest)).toThrow(/Misplaced/);
   for (const p of [{ license: 'AGPL-3.0-only' }, { license: 'MIT' }, { upstream_path: 'unknown.md' },
@@ -57,7 +69,9 @@ it('rebuilds byte-identically and rejects tampering and absent notices through t
     cpSync(root, copy, { recursive: true });
     const index = readJson(join(root, 'built-index.json'));
     expect(build(copy)).toEqual(index);
-    expect(index.duplicates).toHaveLength(21);
+    expect(index.duplicates).toHaveLength(25);
+    expect(index.duplicates).toContainEqual({ dedup_key: 't1:cmark-gfm:regression:9',
+      retained_id: 't1:cmark-gfm:regression:9', discarded_id: 't1:markdown-it:commonmark_extras:31' });
     const notice = join(copy, 'cc-by-sa-4.0/ATTRIBUTION.md');
     rmSync(notice);
     expect(() => auditLicenses(copy)).toThrow(/ATTRIBUTION/);

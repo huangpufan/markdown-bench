@@ -783,5 +783,277 @@
       "markdown": "",
       "preserve_unchanged_lines": true
     }
+  },
+  {
+    "id": "t2:clean-room:edit-nested-fence",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-nested-fence",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-nested-fence",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Change the example language inside a four-backtick fence",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Example for the crew:\n\n````markdown\n```js\nmeasure()\n```\n````\n",
+      "edit": {
+        "start": 39,
+        "end": 41,
+        "replacement": "ts"
+      }
+    },
+    "expected": {
+      "markdown": "Example for the crew:\n\n````markdown\n```ts\nmeasure()\n```\n````\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-tilde-shell",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-tilde-shell",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-tilde-shell",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Change one command inside a tilde fence",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "~~~sh\nread depth\n~~~\n\nKeep this sample verbatim.\n",
+      "edit": {
+        "start": 11,
+        "end": 16,
+        "replacement": "bearing"
+      }
+    },
+    "expected": {
+      "markdown": "~~~sh\nread bearing\n~~~\n\nKeep this sample verbatim.\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-toml-station",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-toml-station",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-toml-station",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Revise the station in TOML without touching the report",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "+++\nstation = \"South\"\nrevision = 1\n+++\n\nWatch started.\n",
+      "edit": {
+        "start": 15,
+        "end": 20,
+        "replacement": "North"
+      }
+    },
+    "expected": {
+      "markdown": "+++\nstation = \"North\"\nrevision = 1\n+++\n\nWatch started.\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-table-legend",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-table-legend",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-table-legend",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Revise a legend while preserving an escaped pipe and empty aligned cells",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "| Legend | Status | Qty |\n| :--- | :---: | ---: |\n| red\\|white | ready | |\n| | spare | 2 |\n",
+      "edit": {
+        "start": 65,
+        "end": 70,
+        "replacement": "sent"
+      }
+    },
+    "expected": {
+      "markdown": "| Legend | Status | Qty |\n| :--- | :---: | ---: |\n| red\\|white | sent | |\n| | spare | 2 |\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-mixed-log",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-mixed-log",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-mixed-log",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Edit one entry between differing line endings",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Dock log\r\n========\r\n\r\nArrived at 08:45.\nDeparted at noon.\r\n",
+      "edit": {
+        "start": 33,
+        "end": 38,
+        "replacement": "09:10"
+      }
+    },
+    "expected": {
+      "markdown": "Dock log\r\n========\r\n\r\nArrived at 09:10.\nDeparted at noon.\r\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-bidi-roster",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-bidi-roster",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-bidi-roster",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Change Hebrew text after a family emoji and a CJK station name",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "交接班 👩‍👩‍👧‍👦 — צוות בוקר\n\n班次：早班\n",
+      "edit": {
+        "start": 23,
+        "end": 27,
+        "replacement": "ערב"
+      }
+    },
+    "expected": {
+      "markdown": "交接班 👩‍👩‍👧‍👦 — צוות ערב\n\n班次：早班\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-folded-wiki",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-folded-wiki",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-folded-wiki",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Rename the visible alias inside a collapsed Obsidian callout",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "> [!warning]- Chart desk\n> See [[Wind Log|yesterday]].\n\nKeep ![[chart.png]] on file.\n",
+      "edit": {
+        "start": 42,
+        "end": 51,
+        "replacement": "last watch"
+      }
+    },
+    "expected": {
+      "markdown": "> [!warning]- Chart desk\n> See [[Wind Log|last watch]].\n\nKeep ![[chart.png]] on file.\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-math-footnote",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-math-footnote",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-math-footnote",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "Correct the parameter in a footnote equation",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "The gauge settled.[^fit]\n\n[^fit]: Model $h(t)=a t+b$ for this watch.\n",
+      "edit": {
+        "start": 46,
+        "end": 51,
+        "replacement": "v t+b"
+      }
+    },
+    "expected": {
+      "markdown": "The gauge settled.[^fit]\n\n[^fit]: Model $h(t)=v t+b$ for this watch.\n",
+      "preserve_unchanged_lines": true
+    }
   }
 ]

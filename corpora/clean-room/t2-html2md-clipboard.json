@@ -1,0 +1,445 @@
+[
+  {
+    "id": "t2:clean-room:paste-docs-run",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-docs-run",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-docs-run",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Google Docs selection with mixed font weight and nested runs",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<b id=\"docs-internal-guid-52391347-7acb-43a5-b9ab-1ad812ba8c01\" style=\"font-weight:normal\"><p dir=\"ltr\"><span style=\"font-weight:400\">Deliver the </span><span style=\"font-weight:700\"><span style=\"font-family:Arial\">signed chart</span></span><span> today.</span></p></b>"
+    },
+    "expected": {
+      "markdown": "Deliver the **signed chart** today.",
+      "semantic_html": "<p>Deliver the <strong>signed chart</strong> today.</p>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-docs-italic-link",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-docs-italic-link",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-docs-italic-link",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Google Docs italic run followed by a labeled link",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<div data-google-docs=\"selection\"><p dir=\"ltr\"><span style=\"font-style:italic\">Before launch</span><span>, read the </span><a href=\"https://example.org/pilot\"><span style=\"text-decoration:underline\">pilot card</span></a>.</p></div>"
+    },
+    "expected": {
+      "markdown": "*Before launch*, read the [pilot card](https://example.org/pilot).",
+      "semantic_html": "<p><em>Before launch</em>, read the <a href=\"https://example.org/pilot\">pilot card</a>.</p>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-docs-checkpoints",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-docs-checkpoints",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-docs-checkpoints",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Google Docs ordered checkpoints starting at four",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<ol start=\"4\" style=\"margin-top:0;margin-bottom:0\"><li dir=\"ltr\"><p id=\"docs-internal-guid-13c8ff09-d879-477f-8ad2-e78bd06ea330\" style=\"margin:0\"><span>Read gauge</span></p></li><li dir=\"ltr\"><p style=\"margin:0\"><span>Clear gate</span></p></li></ol>"
+    },
+    "expected": {
+      "markdown": "4. Read gauge\n5. Clear gate",
+      "semantic_html": "<ol start=\"4\"><li>Read gauge</li><li>Clear gate</li></ol>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-docs-heading",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-docs-heading",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-docs-heading",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Google Docs heading and linked reference in separate paragraphs",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<div data-google-docs=\"selection\"><h2 dir=\"ltr\"><span style=\"font-size:16pt\">Night shift</span></h2><p><a href=\"https://example.org/log#night\"><span>Watch log</span></a></p></div>"
+    },
+    "expected": {
+      "markdown": "## Night shift\n\n[Watch log](https://example.org/log#night)",
+      "semantic_html": "<h2>Night shift</h2><p><a href=\"https://example.org/log#night\">Watch log</a></p>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-notion-callout",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-notion-callout",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-notion-callout",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Notion callout with an icon and emphasized instruction",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<meta charset=\"utf-8\"><div class=\"notion-callout\" data-block-id=\"dab87a0b-6712-4e9b-8ebe-6ec7a2d25177\"><div aria-hidden=\"true\">🔔</div><div><p><strong>Remember</strong> to ring the bell.</p></div></div>"
+    },
+    "expected": {
+      "markdown": "> **Remember** to ring the bell.",
+      "semantic_html": "<blockquote><p><strong>Remember</strong> to ring the bell.</p></blockquote>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-notion-todos",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-notion-todos",
+    "dialect": "gfm",
+    "required_features": [
+      "task_lists"
+    ],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-notion-todos",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Notion checklist with checked and pending rows",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<ul class=\"notion-to_do_list\"><li data-block-id=\"8ae1354e-7787-40f4-9c51-17737fd35df1\"><p><input type=\"checkbox\" checked> Log draft</p></li><li data-block-id=\"1ece8eb6-6721-4b70-a2b9-a803439ff796\"><p><input type=\"checkbox\"> File copy</p></li></ul>"
+    },
+    "expected": {
+      "markdown": "- [x] Log draft\n- [ ] File copy",
+      "semantic_html": "<ul><li><input type=\"checkbox\" disabled checked> Log draft</li><li><input type=\"checkbox\" disabled> File copy</li></ul>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-feishu-shift",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-feishu-shift",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-feishu-shift",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Feishu text blocks with an inline reading and a new paragraph",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<meta charset=\"utf-8\"><div data-lark-html-role=\"root\"><div class=\"ace-line\"><span data-string=\"true\">潮位 </span><strong>2.4 m</strong></div><div class=\"ace-line\"><span data-string=\"true\">已交班。</span></div></div>"
+    },
+    "expected": {
+      "markdown": "潮位 **2.4 m**\n\n已交班。",
+      "semantic_html": "<p>潮位 <strong>2.4 m</strong></p><p>已交班。</p>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-feishu-list",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-feishu-list",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-feishu-list",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Lark list containing block paragraphs and an inline link",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<div data-lark-html-role=\"root\"><ul><li><p class=\"ace-line\"><a href=\"https://example.org/map\">泊位图</a></p></li><li><p class=\"ace-line\"><span data-string=\"true\">联系领航员</span></p></li></ul></div>"
+    },
+    "expected": {
+      "markdown": "- [泊位图](https://example.org/map)\n- 联系领航员",
+      "semantic_html": "<ul><li><a href=\"https://example.org/map\">泊位图</a></li><li>联系领航员</li></ul>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-word-memo",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-word-memo",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-word-memo",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Word memo with Office font markup and bold text",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<meta charset=\"utf-8\"><p class=\"MsoNormal\" style=\"mso-margin-top-alt:auto\"><span style=\"mso-fareast-language:EN-US\">Status: </span><b><span style=\"mso-bidi-font-weight:bold\">Filed</span></b></p>"
+    },
+    "expected": {
+      "markdown": "Status: **Filed**",
+      "semantic_html": "<p>Status: <strong>Filed</strong></p>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-word-link",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-word-link",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-word-link",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Word hyperlink with nested character styles and an Office paragraph marker",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<p class=\"MsoNormal\">See <a href=\"https://example.org/archive\"><span class=\"MsoHyperlink\" style=\"mso-style-priority:99\">the archive</span></a>.<o:p></o:p></p>"
+    },
+    "expected": {
+      "markdown": "See [the archive](https://example.org/archive).",
+      "semantic_html": "<p>See <a href=\"https://example.org/archive\">the archive</a>.</p>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-github-table",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-github-table",
+    "dialect": "gfm",
+    "required_features": [
+      "tables"
+    ],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-github-table",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "GitHub rendered table with alignment, code and an empty cell",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<div class=\"markdown-body\"><table><thead><tr><th align=\"left\">Watch</th><th align=\"right\">Depth</th></tr></thead><tbody><tr><td align=\"left\"><code>A1</code></td><td align=\"right\">7</td></tr><tr><td align=\"left\">B2</td><td align=\"right\"></td></tr></tbody></table></div>"
+    },
+    "expected": {
+      "markdown": "| Watch | Depth |\n| :--- | ---: |\n| `A1` | 7 |\n| B2 | |",
+      "semantic_html": "<table><thead><tr><th align=\"left\">Watch</th><th align=\"right\">Depth</th></tr></thead><tbody><tr><td align=\"left\"><code>A1</code></td><td align=\"right\">7</td></tr><tr><td align=\"left\">B2</td><td align=\"right\"></td></tr></tbody></table>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-confluence-table",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-confluence-table",
+    "dialect": "gfm",
+    "required_features": [
+      "tables"
+    ],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-confluence-table",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Confluence table with styled columns and links inside cell paragraphs",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<table class=\"confluenceTable\"><thead><tr><th class=\"confluenceTh\">Plan</th><th class=\"confluenceTh\" style=\"text-align:center\">Gate</th></tr></thead><tbody><tr><td class=\"confluenceTd\"><p><a data-linked-resource-version=\"3\" href=\"https://example.org/p/8\">West</a></p></td><td class=\"confluenceTd\" style=\"text-align:center\"><p>Open</p></td></tr></tbody></table>"
+    },
+    "expected": {
+      "markdown": "| Plan | Gate |\n| --- | :---: |\n| [West](https://example.org/p/8) | Open |",
+      "semantic_html": "<table><thead><tr><th>Plan</th><th align=\"center\">Gate</th></tr></thead><tbody><tr><td><a href=\"https://example.org/p/8\">West</a></td><td align=\"center\">Open</td></tr></tbody></table>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-github-highlight",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-github-highlight",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-github-highlight",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "GitHub highlighted sample with decoded operators and preserved indentation",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<div class=\"highlight highlight-source-js\"><pre><code class=\"language-js\"><span class=\"pl-k\">if</span> (a &lt; b) {\n  log(<span class=\"pl-s\">\"ok\"</span>);\n}</code></pre></div>"
+    },
+    "expected": {
+      "markdown": "```js\nif (a < b) {\n  log(\"ok\");\n}\n```",
+      "semantic_html": "<pre><code class=\"language-js\">if (a &lt; b) {\n  log(\"ok\");\n}\n</code></pre>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-github-tasklist",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-github-tasklist",
+    "dialect": "gfm",
+    "required_features": [
+      "task_lists"
+    ],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-github-tasklist",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "GitHub issue checklist with a linked task",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<div class=\"markdown-body\"><ul class=\"contains-task-list\"><li class=\"task-list-item\"><input type=\"checkbox\" class=\"task-list-item-checkbox\" disabled checked> Review <a href=\"https://example.org/issue/6\">chart</a></li><li class=\"task-list-item\"><input type=\"checkbox\" disabled> Sign off</li></ul></div>"
+    },
+    "expected": {
+      "markdown": "- [x] Review [chart](https://example.org/issue/6)\n- [ ] Sign off",
+      "semantic_html": "<ul><li><input checked disabled type=\"checkbox\"> Review <a href=\"https://example.org/issue/6\">chart</a></li><li><input disabled type=\"checkbox\"> Sign off</li></ul>"
+    }
+  },
+  {
+    "id": "t2:clean-room:paste-confluence-quote",
+    "track": "T2",
+    "subtrack": "html-to-markdown",
+    "dedup_key": "t2:clean-room:paste-confluence-quote",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "html->md",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-html2md-clipboard.json",
+      "upstream_id": "paste-confluence-quote",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "html-to-markdown",
+    "title": "Confluence reply with a nested quotation",
+    "options": {},
+    "notes": "",
+    "input": {
+      "html": "<div class=\"wiki-content\"><blockquote><p>From the watch:</p><blockquote><p><span style=\"color:#344563\">Both lights are visible.</span></p></blockquote></blockquote></div>"
+    },
+    "expected": {
+      "markdown": "> From the watch:\n>\n> > Both lights are visible.",
+      "semantic_html": "<blockquote><p>From the watch:</p><blockquote><p>Both lights are visible.</p></blockquote></blockquote>"
+    }
+  }
+]

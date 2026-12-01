@@ -574,5 +574,574 @@
     "expected": {
       "html": "<p>Tide <title>card</title>.</p>"
     }
+  },
+  {
+    "id": "t1:clean-room:tide-ledger",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:tide-ledger",
+    "dialect": "gfm",
+    "required_features": [
+      "tables"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "tide-ledger",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Keep aligned cells when the opening and closing readings are empty",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "| Dawn | Noon | Dusk |\n| :--- | :---: | ---: |\n| | 2.8 m | |\n"
+    },
+    "expected": {
+      "html": "<table><thead><tr><th align=\"left\">Dawn</th><th align=\"center\">Noon</th><th align=\"right\">Dusk</th></tr></thead><tbody><tr><td align=\"left\"></td><td align=\"center\">2.8 m</td><td align=\"right\"></td></tr></tbody></table>"
+    }
+  },
+  {
+    "id": "t1:clean-room:yaml-logbook",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:yaml-logbook",
+    "dialect": "ofm",
+    "required_features": [
+      "frontmatter"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "yaml-logbook",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Hide the logbook properties and keep the first heading",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "---\ntags: [night-watch, pier]\n---\n\n## Logbook\n"
+    },
+    "expected": {
+      "html": "<h2>Logbook</h2>"
+    }
+  },
+  {
+    "id": "t1:clean-room:toml-logbook",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:toml-logbook",
+    "dialect": "agnostic",
+    "required_features": [
+      "toml_frontmatter"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "toml-logbook",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Hide TOML metadata but preserve an inline plus sign",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "+++\nstation = \"West Buoy\"\nrevision = 2\n+++\n\nWind + tide.\n"
+    },
+    "expected": {
+      "html": "<p>Wind + tide.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:alert-note",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:alert-note",
+    "dialect": "gfm",
+    "required_features": [
+      "alerts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "alert-note",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "GitHub note alert",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "> [!NOTE]\n> The brass key fits both gates.\n"
+    },
+    "expected": {
+      "html": "<div class=\"markdown-alert markdown-alert-note\"><p class=\"markdown-alert-title\">Note</p><p>The brass key fits both gates.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:alert-tip",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:alert-tip",
+    "dialect": "gfm",
+    "required_features": [
+      "alerts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "alert-tip",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "GitHub tip alert",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "> [!TIP]\n> Mark the return bearing before departure.\n"
+    },
+    "expected": {
+      "html": "<div class=\"markdown-alert markdown-alert-tip\"><p class=\"markdown-alert-title\">Tip</p><p>Mark the return bearing before departure.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:alert-important",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:alert-important",
+    "dialect": "gfm",
+    "required_features": [
+      "alerts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "alert-important",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "GitHub important alert",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "> [!IMPORTANT]\n> Sign the new chart before use.\n"
+    },
+    "expected": {
+      "html": "<div class=\"markdown-alert markdown-alert-important\"><p class=\"markdown-alert-title\">Important</p><p>Sign the new chart before use.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:alert-warning",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:alert-warning",
+    "dialect": "gfm",
+    "required_features": [
+      "alerts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "alert-warning",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "GitHub warning alert",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "> [!WARNING]\n> The footbridge closes at high tide.\n"
+    },
+    "expected": {
+      "html": "<div class=\"markdown-alert markdown-alert-warning\"><p class=\"markdown-alert-title\">Warning</p><p>The footbridge closes at high tide.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:alert-caution",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:alert-caution",
+    "dialect": "gfm",
+    "required_features": [
+      "alerts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "alert-caution",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "GitHub caution alert",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "> [!CAUTION]\n> Keep the lens cap dry.\n"
+    },
+    "expected": {
+      "html": "<div class=\"markdown-alert markdown-alert-caution\"><p class=\"markdown-alert-title\">Caution</p><p>Keep the lens cap dry.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:fold-info",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:fold-info",
+    "dialect": "ofm",
+    "required_features": [
+      "callouts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "fold-info",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Preserve the initial fold state of Pilot notes",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "> [!info]+ Pilot notes\n> Follow the outer markers.\n"
+    },
+    "expected": {
+      "html": "<details class=\"callout\" data-callout=\"info\" open><summary>Pilot notes</summary><p>Follow the outer markers.</p></details>"
+    }
+  },
+  {
+    "id": "t1:clean-room:fold-warning",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:fold-warning",
+    "dialect": "ofm",
+    "required_features": [
+      "callouts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "fold-warning",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Preserve the initial fold state of Shoal at low tide",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "> [!warning]- Shoal at low tide\n> Keep clear of the red buoy.\n"
+    },
+    "expected": {
+      "html": "<details class=\"callout\" data-callout=\"warning\"><summary>Shoal at low tide</summary><p>Keep clear of the red buoy.</p></details>"
+    }
+  },
+  {
+    "id": "t1:clean-room:wiki-pilot-card",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:wiki-pilot-card",
+    "dialect": "ofm",
+    "required_features": [
+      "wikilinks"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "wiki-pilot-card",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Resolve an aliased page and an embedded chart",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": "See [[Pilot Notes|harbor guide]].\n\n![[soundings.png]]\n"
+    },
+    "expected": {
+      "html": "<p>See <a href=\"Pilot%20Notes\">harbor guide</a>.</p><p><img src=\"soundings.png\" alt=\"soundings.png\"></p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:highlight-bearing",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:highlight-bearing",
+    "dialect": "ofm",
+    "required_features": [
+      "highlight"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "highlight-bearing",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Highlight only the corrected bearing",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Steer ==due east== at dawn.\n"
+    },
+    "expected": {
+      "html": "<p>Steer <mark>due east</mark> at dawn.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:hidden-revision",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:hidden-revision",
+    "dialect": "ofm",
+    "required_features": [
+      "comments"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "hidden-revision",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Omit an inline editorial comment",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Keep %%omit the draft value%%the final reading.\n"
+    },
+    "expected": {
+      "html": "<p>Keep the final reading.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:fenced-port-note",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:fenced-port-note",
+    "dialect": "pandoc",
+    "required_features": [
+      "fenced_divs"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "fenced-port-note",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Render a Pandoc note div with an emphasized instruction",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "::: note\nCheck the *inner* gauge.\n:::\n"
+    },
+    "expected": {
+      "html": "<div class=\"note\"><p>Check the <em>inner</em> gauge.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:myst-pilot-note",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:myst-pilot-note",
+    "dialect": "myst",
+    "required_features": [
+      "colon_fence"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "myst-pilot-note",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Render a MyST colon-fenced note directive",
+    "options": {},
+    "notes": "Benchmark HTML convention for this dialect. Theme icons and other display decorations are omitted.",
+    "input": {
+      "markdown": ":::{note}\nFile the signed chart.\n:::\n"
+    },
+    "expected": {
+      "html": "<div class=\"admonition note\"><p class=\"admonition-title\">Note</p><p>File the signed chart.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:nautical-glossary",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:nautical-glossary",
+    "dialect": "pandoc",
+    "required_features": [
+      "definition_lists"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "nautical-glossary",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Keep two definitions under a single term",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Sounding\n: A measurement of depth.\n: The act of measuring depth.\n"
+    },
+    "expected": {
+      "html": "<dl><dt>Sounding</dt><dd>A measurement of depth.</dd><dd>The act of measuring depth.</dd></dl>"
+    }
+  },
+  {
+    "id": "t1:clean-room:heading-anchor",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:heading-anchor",
+    "dialect": "pandoc",
+    "required_features": [
+      "heading_attributes"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "heading-anchor",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Carry the explicit anchor and class onto the heading",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "# Pilot notes {#sec-1 .intro}\n"
+    },
+    "expected": {
+      "html": "<h1 class=\"intro\" id=\"sec-1\">Pilot notes</h1>"
+    }
+  },
+  {
+    "id": "t1:clean-room:water-and-volume",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:water-and-volume",
+    "dialect": "pandoc",
+    "required_features": [
+      "subscript",
+      "superscript"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "water-and-volume",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Render chemical and volume notation",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "H~2~O occupies 8 cm^3^.\n"
+    },
+    "expected": {
+      "html": "<p>H<sub>2</sub>O occupies 8 cm<sup>3</sup>.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:family-log-crlf",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:family-log-crlf",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "family-log-crlf",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "Preserve the family grapheme across a CJK hard line break",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "交接人：👩‍👩‍👧‍👦  \r\n下一站：东港。\r\n"
+    },
+    "expected": {
+      "html": "<p>交接人：👩‍👩‍👧‍👦<br>\n下一站：东港。</p>"
+    }
   }
 ]

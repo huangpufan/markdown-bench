@@ -33,3 +33,11 @@ Copyright (c) 2017 Dom Christie License: MIT. Revision [`b86e2b18539fa4922acf700
 Copyright (c) 2026 AsItIs License: MIT. Revision [`17b2ab8da19b5c9036dcf7dd7dc0da83ce4abbf2`](https://github.com/Katta041/markdown-roundtrip-benchmark/tree/17b2ab8da19b5c9036dcf7dd7dc0da83ce4abbf2).
 
 The markdown-it tables and strikethrough files contain separately attributed specification material. See both registry attribution files for terms and adaptations.
+
+### github/cmark-gfm
+
+The pinned regression and smart punctuation fixtures are from GitHub's fork of John MacFarlane's cmark. They carry the BSD-2-Clause license. [Upstream revision and COPYING](https://github.com/github/cmark-gfm/blob/7fe8904ee31fa24b772ae565c4908b1394850de6/COPYING) · [Redistribution terms](corpora/permissive/ATTRIBUTION.md#githubcmark-gfm)
+
+### CJK-friendly emphasis examples adapted by pulldown-cmark
+
+Example 7 of `cjk_friendly_emphasis.txt` combines CommonMark examples 360, 374 and 376, copyright 2014–16 John MacFarlane. Example 8 adapts the CommonMark CJK-friendly Amendments Specification, copyright 2024 Tatsunori Uchino. These two examples were extracted into JSON and tagged for the enabled parser options under CC-BY-SA-4.0. The remaining project test and README material credits Tatsunori Uchino and contributors under MIT. [Pulldown fixture and credits](https://github.com/pulldown-cmark/pulldown-cmark/blob/a9dc6d93641238c5256e6e7a6a6ed072483c6e5e/pulldown-cmark/specs/cjk_friendly_emphasis.txt) · [CJK-friendly sources](https://github.com/tats-u/markdown-cjk-friendly/tree/ee93f3c2dffc8c7eb25c7a1c9f3f962279ac247d) · [CC-BY-SA-4.0 terms](corpora/cc-by-sa-4.0/LICENSE.CC-BY-SA-4.0)

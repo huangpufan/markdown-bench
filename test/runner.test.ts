@@ -36,15 +36,16 @@ const editAdapter = adapter(`
   return edit ? markdown.slice(0, edit.start) + edit.replacement + markdown.slice(edit.end) : markdown;
 `);
 it('passes all authored no-op and edit fixtures through both saves, including CRLF and UTF-16 offsets', async () => {
-  const cases = readBuilt('corpora').flatMap(r => r.rows).filter(c => c.provenance.clean_room && c.track === 'T2');
+  const cases = readBuilt('corpora').flatMap(r => r.rows)
+    .filter(c => c.provenance.clean_room && c.subtrack === 'roundtrip-fidelity');
   const r = await run(cases, t2, editAdapter);
   expect(r.failures).toEqual([]);
-  expect(r.summary.overall.passed_strict).toBe(25);
+  expect(r.summary.overall.passed_strict).toBe(33);
   expect(r.metrics).toEqual({ byte_exact_rate: 1, idempotency_rate: 1, unrelated_lines_preserved_rate: 1, semantic_equiv_rate: 1 });
   const noop = await run(cases, t2, adapter('return input.markdown'));
-  expect(noop.summary.overall).toMatchObject({ executed: 25, passed_strict: 13, failed: 12 });
+  expect(noop.summary.overall).toMatchObject({ executed: 33, passed_strict: 13, failed: 20 });
   expect(noop.metrics.unrelated_lines_preserved_rate).toBe(1);
-  expect(noop.metrics.semantic_equiv_rate).toBe(13 / 25);
+  expect(noop.metrics.semantic_equiv_rate).toBe(13 / 33);
 });
 it('detects an unrelated line rewrite even when rendered meaning survives the edit', async () => {
   const c = { ...sample, track: 'T2', direction: 'md->edit->md', equivalence_mode: 'byte_exact',

@@ -42,6 +42,58 @@
         {
           "path": "pulldown-cmark/specs/wikilinks.txt",
           "sha256": "f6f3e6e46a06b9d4c4e80e5b163ee0cbe3ec1f403facd116aa6e65a7afabbbee"
+        },
+        {
+          "path": "pulldown-cmark/specs/blockquotes_tags.txt",
+          "sha256": "d7efd4412e307c1375376e3cf42669f6aae1c69915138ffdae8bf5add7094900"
+        },
+        {
+          "path": "pulldown-cmark/specs/case_sensitive_refdef.txt",
+          "sha256": "17efdee4b062948d087568177b04cb7e719ca4a827bb4cbd95780a712e9a669a"
+        },
+        {
+          "path": "pulldown-cmark/specs/cjk_friendly_emphasis.txt",
+          "sha256": "9f3238aa619415102740c08f52be1f585c378e37a2534c848a4d8eee836b5061",
+          "license_overrides": {
+            "cjk_friendly_emphasis:7": "CC-BY-SA-4.0",
+            "cjk_friendly_emphasis:8": "CC-BY-SA-4.0"
+          }
+        },
+        {
+          "path": "pulldown-cmark/specs/container_extensions.txt",
+          "sha256": "4337bab62f07009ac45eff72d6846172dc9ada848d61e689b09c2a4f99ac820d"
+        },
+        {
+          "path": "pulldown-cmark/specs/definition_lists.txt",
+          "sha256": "d2bf00af6d0a0160da02d0a2a7786bb75dbf82ccdbae0c67a1390cc8662a7f1d"
+        },
+        {
+          "path": "pulldown-cmark/specs/heading_attrs.txt",
+          "sha256": "66a6a619a625072ae21c3cfa8413e1f214ddf9aa74c534cb7131a6a3c35e6e40"
+        },
+        {
+          "path": "pulldown-cmark/specs/highlight.txt",
+          "sha256": "f7350134b959513240ef6ae67ebd44f2b51bf2932ea057bdb5abc2ca4fa13ad6"
+        },
+        {
+          "path": "pulldown-cmark/specs/metadata_blocks.txt",
+          "sha256": "295f36eebdad3bacdab470ee1de1ff2077dbd7cc3f9da94240c5b25bc493c6fb"
+        },
+        {
+          "path": "pulldown-cmark/specs/regression.txt",
+          "sha256": "188c49448dffab31406ee9c6efd393e6ba58f5ab676abead622f7bd3d6cbce51"
+        },
+        {
+          "path": "pulldown-cmark/specs/super_sub.txt",
+          "sha256": "3f3edd75d89937cbb4dee343612cb87410dca79d3f5a9b7f6d070610dda94e8f"
+        },
+        {
+          "path": "pulldown-cmark/specs/table.txt",
+          "sha256": "58257fe3d26e21aca307d8fb2c3d4eecf7adbacca616ac92d0137260a1de353a"
+        },
+        {
+          "path": "pulldown-cmark/specs/strikethrough.txt",
+          "sha256": "f4b3311fd3c38244d43f57f1233bade9dc0ccb0a6d66730a7c26dc5686b56c1e"
         }
       ]
     },
@@ -62,6 +114,22 @@
         {
           "path": "pulldown-cmark/third_party/GitHub/gfm_table.txt",
           "sha256": "bb87c5f64f4afd9ff21c99c88deaaa3d32d83b30d2e036727a1cf3e3f623c036"
+        }
+      ]
+    },
+    {
+      "id": "cmark-gfm",
+      "repo": "github/cmark-gfm",
+      "commit": "7fe8904ee31fa24b772ae565c4908b1394850de6",
+      "license": "BSD-2-Clause",
+      "files": [
+        {
+          "path": "test/regression.txt",
+          "sha256": "0920d7e8134d5e4ec3693f3f52d904b42de45e23a66c29f54fe714dc54213fd9"
+        },
+        {
+          "path": "test/smart_punct.txt",
+          "sha256": "b1dcfb0e0b6f314cf087edc06f47d9271849da539acfbfac0b9d7b16f10139c9"
         }
       ]
     },
@@ -95,6 +163,22 @@
         {
           "path": "test/fixtures/markdown-it/linkify.txt",
           "sha256": "6651054d51c49492921ff401371c79a130f2632225bfd70c3d064f1f060b355f"
+        },
+        {
+          "path": "test/fixtures/markdown-it/commonmark_extras.txt",
+          "sha256": "c10b592aabcc26839e72077859d07451fd2d0ee2189edcdeeca598217b77861c"
+        },
+        {
+          "path": "test/fixtures/markdown-it/normalize.txt",
+          "sha256": "a27703f5ff2066668268129d585054dfe78d6435f1f9287001f669576ebb313a"
+        },
+        {
+          "path": "test/fixtures/markdown-it/smartquotes.txt",
+          "sha256": "15e4c2c138bd6a7427a1ca4ef03ca76b8fa8d5329b340472069dea41a32c7d82"
+        },
+        {
+          "path": "test/fixtures/markdown-it/typographer.txt",
+          "sha256": "baea97d5211dee4031ce99313f76d05751c433d05c98e65eb8b398d2113a2c22"
         }
       ]
     },
