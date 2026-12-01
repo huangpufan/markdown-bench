@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "run_id": "447cefca-79e7-4f66-997e-f259dd6114d5",
-  "timestamp_utc": "2026-12-01T05:26:19.898Z",
+  "run_id": "875df7fc-9f69-4c77-8268-928f4554d4f0",
+  "timestamp_utc": "2026-12-01T06:44:01.412Z",
   "benchmark_version": "0.1.0",
-  "corpus_digest_sha256": "68e8e04ae886d1c80c99e7cec93101d70bce855f52af6fc30bcdae246257a19c",
+  "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
   "runtime": {
     "node_version": "v22.23.1",
     "platform": "linux",
@@ -37,13 +37,13 @@
   "summary": {
     "overall": {
       "universe_total": 1163,
-      "declared_applicable": 770,
-      "coverage_rate": 0.6620808254514188,
-      "executed": 770,
+      "declared_applicable": 769,
+      "coverage_rate": 0.6612209802235598,
+      "executed": 769,
       "passed_strict": 707,
-      "strict_pass_rate": 0.9181818181818182,
+      "strict_pass_rate": 0.9193758127438232,
       "known_divergence": 0,
-      "failed": 63,
+      "failed": 62,
       "errored": 0,
       "timed_out": 0,
       "skipped": 0
@@ -51,13 +51,13 @@
     "per_track": {
       "T1": {
         "universe_total": 865,
-        "declared_applicable": 770,
-        "coverage_rate": 0.8901734104046243,
-        "executed": 770,
+        "declared_applicable": 769,
+        "coverage_rate": 0.8890173410404625,
+        "executed": 769,
         "passed_strict": 707,
-        "strict_pass_rate": 0.9181818181818182,
+        "strict_pass_rate": 0.9193758127438232,
         "known_divergence": 0,
-        "failed": 63,
+        "failed": 62,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -105,13 +105,13 @@
       },
       "extensions": {
         "universe_total": 165,
-        "declared_applicable": 74,
-        "coverage_rate": 0.4484848484848485,
-        "executed": 74,
+        "declared_applicable": 73,
+        "coverage_rate": 0.44242424242424244,
+        "executed": 73,
         "passed_strict": 29,
-        "strict_pass_rate": 0.3918918918918919,
+        "strict_pass_rate": 0.3972602739726027,
         "known_divergence": 0,
-        "failed": 45,
+        "failed": 44,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -284,13 +284,6 @@
       "reason": "Rendered HTML differs",
       "actual": "<p>xmpp:<a href=\"mailto:foo@bar.baz\">foo@bar.baz</a>/txt/bin</p>",
       "expected": "<p><a href=\"xmpp:foo@bar.baz/txt\">xmpp:foo@bar.baz/txt</a>/bin</p>"
-    },
-    {
-      "case_id": "t1:markdown-it:strikethrough:13",
-      "status": "failed",
-      "reason": "Rendered HTML differs",
-      "actual": "<p>a~~&quot;foo&quot;~~</p>\n",
-      "expected": "<p>a~~“foo”~~</p>\n"
     },
     {
       "case_id": "t1:pulldown:footnotes:1",

@@ -11,11 +11,11 @@ All 13 adapters completed their applicable cases within the 1,163-case universe.
 | --- | --- | --- | --- | --- | --- |
 | T1 | commonmark.js | 0.31.2 | 666 / 666 | 100.00% | 57.27% |
 | T1 | markdown-it (commonmark) | 15.0.3 | 666 / 666 | 100.00% | 57.27% |
-| T1 | markdown-it (default) | 15.0.3 | 734 / 743 | 98.79% | 63.89% |
+| T1 | markdown-it (default) | 15.0.3 | 734 / 742 | 98.92% | 63.80% |
 | T1 | Marked (commonmark) | 18.4.0 | 662 / 666 | 99.40% | 57.27% |
-| T1 | Marked (gfm) | 18.4.0 | 709 / 740 | 95.81% | 63.63% |
-| T1 | micromark + GFM | 4.0.3 | 707 / 770 | 91.82% | 66.21% |
-| T1 | remark + GFM | 4.0.1 | 698 / 768 | 90.89% | 66.04% |
+| T1 | Marked (gfm) | 18.4.0 | 709 / 739 | 95.94% | 63.54% |
+| T1 | micromark + GFM | 4.0.3 | 707 / 769 | 91.94% | 66.12% |
+| T1 | remark + GFM | 4.0.1 | 698 / 767 | 91.00% | 65.95% |
 | T2 | Prettier Markdown | 3.10.1 | 120 / 120 | 100.00% | 10.32% |
 | T2 | ProseMirror Markdown | 1.14.0 | 1 / 31 | 3.23% | 2.67% |
 | T2 | remark round trip | 11.0.0 | 9 / 31 | 29.03% | 2.67% |

@@ -127,6 +127,10 @@ export function extractSources(root: string, sources: Source[]) {
             if (s.id === 'markdown-it') {
               c.section = stem;
               c.options = { html: true, langPrefix: '', linkify: true, typographer: true };
+              if (!c.required_features.includes('typographer') &&
+                  [...'“”‘’—–…'].some(mark => ex.html.includes(mark) && !ex.markdown.includes(mark))) {
+                c.required_features.push('typographer');
+              }
             }
           }
           cases.push(c);

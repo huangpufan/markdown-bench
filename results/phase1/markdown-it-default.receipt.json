@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "run_id": "56c7d984-68c6-4358-87b7-52def9ad7392",
-  "timestamp_utc": "2026-12-01T05:26:19.388Z",
+  "run_id": "c0f6f968-5157-46ab-ae19-5e81a6297e87",
+  "timestamp_utc": "2026-12-01T06:44:00.819Z",
   "benchmark_version": "0.1.0",
-  "corpus_digest_sha256": "68e8e04ae886d1c80c99e7cec93101d70bce855f52af6fc30bcdae246257a19c",
+  "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
   "runtime": {
     "node_version": "v22.23.1",
     "platform": "linux",
@@ -34,13 +34,13 @@
   "summary": {
     "overall": {
       "universe_total": 1163,
-      "declared_applicable": 743,
-      "coverage_rate": 0.6388650042992261,
-      "executed": 743,
+      "declared_applicable": 742,
+      "coverage_rate": 0.6380051590713671,
+      "executed": 742,
       "passed_strict": 734,
-      "strict_pass_rate": 0.9878869448183042,
+      "strict_pass_rate": 0.9892183288409704,
       "known_divergence": 0,
-      "failed": 9,
+      "failed": 8,
       "errored": 0,
       "timed_out": 0,
       "skipped": 0
@@ -48,13 +48,13 @@
     "per_track": {
       "T1": {
         "universe_total": 865,
-        "declared_applicable": 743,
-        "coverage_rate": 0.8589595375722543,
-        "executed": 743,
+        "declared_applicable": 742,
+        "coverage_rate": 0.8578034682080925,
+        "executed": 742,
         "passed_strict": 734,
-        "strict_pass_rate": 0.9878869448183042,
+        "strict_pass_rate": 0.9892183288409704,
         "known_divergence": 0,
-        "failed": 9,
+        "failed": 8,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -102,13 +102,13 @@
       },
       "extensions": {
         "universe_total": 165,
-        "declared_applicable": 65,
-        "coverage_rate": 0.3939393939393939,
-        "executed": 65,
+        "declared_applicable": 64,
+        "coverage_rate": 0.3878787878787879,
+        "executed": 64,
         "passed_strict": 64,
-        "strict_pass_rate": 0.9846153846153847,
+        "strict_pass_rate": 1,
         "known_divergence": 0,
-        "failed": 1,
+        "failed": 0,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -218,13 +218,6 @@
       "reason": "Rendered HTML differs",
       "actual": "<p>This will ~<s>not</s>~ strike.</p>\n",
       "expected": "<p>This will ~~~not~~~ strike.</p>"
-    },
-    {
-      "case_id": "t1:markdown-it:strikethrough:13",
-      "status": "failed",
-      "reason": "Rendered HTML differs",
-      "actual": "<p>a~~&quot;foo&quot;~~</p>\n",
-      "expected": "<p>a~~“foo”~~</p>\n"
     },
     {
       "case_id": "t1:clean-room:pipe-plain",

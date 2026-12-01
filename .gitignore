@@ -4,3 +4,5 @@ corpora/raw-cache/
 results/tmp/
 corpora/*/cases.jsonl
 corpora/built-index.json
+adapters/native/bin/
+adapters/native/rust-parsers/target/

@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "run_id": "b3586594-3c1a-4745-aecd-f0b69694f86f",
-  "timestamp_utc": "2026-12-01T05:26:21.031Z",
+  "run_id": "f5f8676e-9a2c-498e-9cec-466c576ee837",
+  "timestamp_utc": "2026-12-01T06:44:02.956Z",
   "benchmark_version": "0.1.0",
-  "corpus_digest_sha256": "68e8e04ae886d1c80c99e7cec93101d70bce855f52af6fc30bcdae246257a19c",
+  "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
   "runtime": {
     "node_version": "v22.23.1",
     "platform": "linux",
