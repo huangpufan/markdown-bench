@@ -1,0 +1,244 @@
+{
+  "schema_version": "1",
+  "run_id": "56c7d984-68c6-4358-87b7-52def9ad7392",
+  "timestamp_utc": "2026-12-01T05:26:19.388Z",
+  "benchmark_version": "0.1.0",
+  "corpus_digest_sha256": "68e8e04ae886d1c80c99e7cec93101d70bce855f52af6fc30bcdae246257a19c",
+  "runtime": {
+    "node_version": "v22.23.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "adapter": {
+    "adapter_id": "markdown-it-default",
+    "name": "markdown-it (default)",
+    "package_name": "markdown-it",
+    "version": "15.0.3",
+    "category": "parser",
+    "tracks": [
+      "T1"
+    ],
+    "dialect": "gfm",
+    "supported_features": [
+      "html_raw",
+      "tables",
+      "strikethrough",
+      "linkify"
+    ],
+    "equivalence_modes": [
+      "html_semantic"
+    ],
+    "roundtrip_policy": "n/a",
+    "known_divergences": []
+  },
+  "summary": {
+    "overall": {
+      "universe_total": 1163,
+      "declared_applicable": 743,
+      "coverage_rate": 0.6388650042992261,
+      "executed": 743,
+      "passed_strict": 734,
+      "strict_pass_rate": 0.9878869448183042,
+      "known_divergence": 0,
+      "failed": 9,
+      "errored": 0,
+      "timed_out": 0,
+      "skipped": 0
+    },
+    "per_track": {
+      "T1": {
+        "universe_total": 865,
+        "declared_applicable": 743,
+        "coverage_rate": 0.8589595375722543,
+        "executed": 743,
+        "passed_strict": 734,
+        "strict_pass_rate": 0.9878869448183042,
+        "known_divergence": 0,
+        "failed": 9,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "T2": {
+        "universe_total": 298,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    },
+    "per_subtrack": {
+      "commonmark": {
+        "universe_total": 652,
+        "declared_applicable": 652,
+        "coverage_rate": 1,
+        "executed": 652,
+        "passed_strict": 648,
+        "strict_pass_rate": 0.9938650306748467,
+        "known_divergence": 0,
+        "failed": 4,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "gfm": {
+        "universe_total": 28,
+        "declared_applicable": 11,
+        "coverage_rate": 0.39285714285714285,
+        "executed": 11,
+        "passed_strict": 8,
+        "strict_pass_rate": 0.7272727272727273,
+        "known_divergence": 0,
+        "failed": 3,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "extensions": {
+        "universe_total": 165,
+        "declared_applicable": 65,
+        "coverage_rate": 0.3939393939393939,
+        "executed": 65,
+        "passed_strict": 64,
+        "strict_pass_rate": 0.9846153846153847,
+        "known_divergence": 0,
+        "failed": 1,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "format-canonical": {
+        "universe_total": 120,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "html-to-markdown": {
+        "universe_total": 147,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "roundtrip-fidelity": {
+        "universe_total": 31,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "dialect-probes": {
+        "universe_total": 20,
+        "declared_applicable": 15,
+        "coverage_rate": 0.75,
+        "executed": 15,
+        "passed_strict": 14,
+        "strict_pass_rate": 0.9333333333333333,
+        "known_divergence": 0,
+        "failed": 1,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "accepted": true,
+  "rejection_reasons": [],
+  "failures": [
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-602",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>&lt;<a href=\"https://foo.bar/baz\">https://foo.bar/baz</a> bim&gt;</p>\n",
+      "expected": "<p>&lt;https://foo.bar/baz bim&gt;</p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-608",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>&lt; <a href=\"https://foo.bar\">https://foo.bar</a> &gt;</p>\n",
+      "expected": "<p>&lt; https://foo.bar &gt;</p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-611",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\">https://example.com</a></p>\n",
+      "expected": "<p>https://example.com</p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-612",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n",
+      "expected": "<p>foo@bar.example.com</p>\n"
+    },
+    {
+      "case_id": "t1:gfm@0.29:ex-199",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">abc</th>\n<th style=\"text-align:right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">bar</td>\n<td style=\"text-align:right\">baz</td>\n</tr>\n</tbody>\n</table>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th align=\"center\">abc</th>\n<th align=\"right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"center\">bar</td>\n<td align=\"right\">baz</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "case_id": "t1:gfm@0.29:ex-491",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><s>Hi</s> Hello, ~there~ world!</p>\n",
+      "expected": "<p><del>Hi</del> Hello, <del>there</del> world!</p>"
+    },
+    {
+      "case_id": "t1:gfm@0.29:ex-493",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>This will ~<s>not</s>~ strike.</p>\n",
+      "expected": "<p>This will ~~~not~~~ strike.</p>"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:13",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>a~~&quot;foo&quot;~~</p>\n",
+      "expected": "<p>a~~“foo”~~</p>\n"
+    },
+    {
+      "case_id": "t1:clean-room:pipe-plain",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>bin</th>\n<th>mark</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>A</td>\n<td>sea|sky</td>\n</tr>\n</tbody>\n</table>\n",
+      "expected": "<p>bin | mark\n--- | ---\nA | sea|sky</p>"
+    }
+  ],
+  "known_divergence_hits": [],
+  "metrics": {
+    "byte_exact_rate": null,
+    "idempotency_rate": null,
+    "unrelated_lines_preserved_rate": null,
+    "semantic_equiv_rate": null
+  }
+}

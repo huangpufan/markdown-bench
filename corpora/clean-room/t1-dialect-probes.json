@@ -1,0 +1,578 @@
+[
+  {
+    "id": "t1:clean-room:soft-break",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:soft-break",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "soft-break",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "soft break",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "North quay\nSouth quay"
+    },
+    "expected": {
+      "html": "<p>North quay\nSouth quay</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:spaces-break",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:spaces-break",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "spaces-break",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "spaces break",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "North quay  \nSouth quay"
+    },
+    "expected": {
+      "html": "<p>North quay<br>\nSouth quay</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:slash-break",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:slash-break",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "slash-break",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "slash break",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "North quay\\\nSouth quay"
+    },
+    "expected": {
+      "html": "<p>North quay<br>\nSouth quay</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:wide-list",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:wide-list",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "wide-list",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "wide list",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "1234. Mooring\n      rope"
+    },
+    "expected": {
+      "html": "<ol start=\"1234\"><li>Mooring\nrope</li></ol>"
+    }
+  },
+  {
+    "id": "t1:clean-room:wide-list-code",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:wide-list-code",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "wide-list-code",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "wide list code",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "1234. Mooring\n\n          rope"
+    },
+    "expected": {
+      "html": "<ol start=\"1234\"><li><p>Mooring</p><pre><code>rope\n</code></pre></li></ol>"
+    }
+  },
+  {
+    "id": "t1:clean-room:pipe-table",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:pipe-table",
+    "dialect": "gfm",
+    "required_features": [
+      "tables"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "pipe-table",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "pipe table",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "| bin | mark |\n| --- | --- |\n| A | sea\\|sky |"
+    },
+    "expected": {
+      "html": "<table><thead><tr><th>bin</th><th>mark</th></tr></thead><tbody><tr><td>A</td><td>sea|sky</td></tr></tbody></table>"
+    }
+  },
+  {
+    "id": "t1:clean-room:pipe-plain",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:pipe-plain",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "pipe-plain",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "pipe plain",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "bin | mark\n--- | ---\nA | sea\\|sky"
+    },
+    "expected": {
+      "html": "<p>bin | mark\n--- | ---\nA | sea|sky</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:prices",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:prices",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "prices",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "prices",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Tea $7, mug $12."
+    },
+    "expected": {
+      "html": "<p>Tea $7, mug $12.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:math-literal",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:math-literal",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "math-literal",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "math literal",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Balance $u+v$ units."
+    },
+    "expected": {
+      "html": "<p>Balance $u+v$ units.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:math-inline",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:math-inline",
+    "dialect": "agnostic",
+    "required_features": [
+      "math_dollars"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "math-inline",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "math inline",
+    "options": {},
+    "notes": "Benchmark HTML rendering convention for this syntax probe.",
+    "input": {
+      "markdown": "Balance $u+v$ units."
+    },
+    "expected": {
+      "html": "<p>Balance <span class=\"math math-inline\">u+v</span> units.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:yaml-commonmark",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:yaml-commonmark",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "yaml-commonmark",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "yaml commonmark",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "---\nport: east\n---\n\nLog"
+    },
+    "expected": {
+      "html": "<hr><h2>port: east</h2><p>Log</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:yaml-metadata",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:yaml-metadata",
+    "dialect": "ofm",
+    "required_features": [
+      "frontmatter"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "yaml-metadata",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "yaml metadata",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "---\nport: east\n---\n\nLog"
+    },
+    "expected": {
+      "html": "<p>Log</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:thematic",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:thematic",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "thematic",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "thematic",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Log\n\n---\n\nTide"
+    },
+    "expected": {
+      "html": "<p>Log</p><hr><p>Tide</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:wiki-literal",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:wiki-literal",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "wiki-literal",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "wiki literal",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "See [[Mooring]]."
+    },
+    "expected": {
+      "html": "<p>See [[Mooring]].</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:wiki-alias",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:wiki-alias",
+    "dialect": "ofm",
+    "required_features": [
+      "wikilinks"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "wiki-alias",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "wiki alias",
+    "options": {},
+    "notes": "Benchmark HTML rendering convention for this syntax probe.",
+    "input": {
+      "markdown": "See [[Mooring|dock]]."
+    },
+    "expected": {
+      "html": "<p>See <a href=\"Mooring\">dock</a>.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:callout-literal",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:callout-literal",
+    "dialect": "commonmark",
+    "required_features": [],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "callout-literal",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "callout literal",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "> [!NOTE]\n> Tie twice."
+    },
+    "expected": {
+      "html": "<blockquote><p>[!NOTE]\nTie twice.</p></blockquote>"
+    }
+  },
+  {
+    "id": "t1:clean-room:callout-note",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:callout-note",
+    "dialect": "ofm",
+    "required_features": [
+      "callouts"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "callout-note",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "callout note",
+    "options": {},
+    "notes": "Benchmark HTML rendering convention for this syntax probe.",
+    "input": {
+      "markdown": "> [!NOTE]\n> Tie twice."
+    },
+    "expected": {
+      "html": "<div class=\"callout\" data-callout=\"note\"><p>Tie twice.</p></div>"
+    }
+  },
+  {
+    "id": "t1:clean-room:raw-inline",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:raw-inline",
+    "dialect": "commonmark",
+    "required_features": [
+      "html_raw"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "raw-inline",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "raw inline",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Use <kbd>M</kbd>."
+    },
+    "expected": {
+      "html": "<p>Use <kbd>M</kbd>.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:tagfilter",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:tagfilter",
+    "dialect": "gfm",
+    "required_features": [
+      "tagfilter"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "tagfilter",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "tagfilter",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Tide <title>card</title>."
+    },
+    "expected": {
+      "html": "<p>Tide &lt;title>card&lt;/title>.</p>"
+    }
+  },
+  {
+    "id": "t1:clean-room:raw-title",
+    "track": "T1",
+    "subtrack": "dialect-probes",
+    "dedup_key": "t1:clean-room:raw-title",
+    "dialect": "commonmark",
+    "required_features": [
+      "html_raw"
+    ],
+    "direction": "md->html",
+    "equivalence_mode": "html_semantic",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t1-dialect-probes.json",
+      "upstream_id": "raw-title",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "dialect-probes",
+    "title": "raw title",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Tide <title>card</title>."
+    },
+    "expected": {
+      "html": "<p>Tide <title>card</title>.</p>"
+    }
+  }
+]

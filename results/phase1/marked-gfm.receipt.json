@@ -1,0 +1,399 @@
+{
+  "schema_version": "1",
+  "run_id": "63fbb20a-a823-4329-8ba3-52e05d908829",
+  "timestamp_utc": "2026-12-01T05:26:19.647Z",
+  "benchmark_version": "0.1.0",
+  "corpus_digest_sha256": "68e8e04ae886d1c80c99e7cec93101d70bce855f52af6fc30bcdae246257a19c",
+  "runtime": {
+    "node_version": "v22.23.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "adapter": {
+    "adapter_id": "marked-gfm",
+    "name": "Marked (gfm)",
+    "package_name": "marked",
+    "version": "18.4.0",
+    "category": "parser",
+    "tracks": [
+      "T1"
+    ],
+    "dialect": "gfm",
+    "supported_features": [
+      "html_raw",
+      "tables",
+      "task_lists",
+      "strikethrough",
+      "autolinks"
+    ],
+    "equivalence_modes": [
+      "html_semantic"
+    ],
+    "roundtrip_policy": "n/a",
+    "known_divergences": []
+  },
+  "summary": {
+    "overall": {
+      "universe_total": 1163,
+      "declared_applicable": 740,
+      "coverage_rate": 0.6362854686156492,
+      "executed": 740,
+      "passed_strict": 709,
+      "strict_pass_rate": 0.9581081081081081,
+      "known_divergence": 0,
+      "failed": 31,
+      "errored": 0,
+      "timed_out": 0,
+      "skipped": 0
+    },
+    "per_track": {
+      "T1": {
+        "universe_total": 865,
+        "declared_applicable": 740,
+        "coverage_rate": 0.8554913294797688,
+        "executed": 740,
+        "passed_strict": 709,
+        "strict_pass_rate": 0.9581081081081081,
+        "known_divergence": 0,
+        "failed": 31,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "T2": {
+        "universe_total": 298,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    },
+    "per_subtrack": {
+      "commonmark": {
+        "universe_total": 652,
+        "declared_applicable": 652,
+        "coverage_rate": 1,
+        "executed": 652,
+        "passed_strict": 644,
+        "strict_pass_rate": 0.9877300613496932,
+        "known_divergence": 0,
+        "failed": 8,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "gfm": {
+        "universe_total": 28,
+        "declared_applicable": 27,
+        "coverage_rate": 0.9642857142857143,
+        "executed": 27,
+        "passed_strict": 27,
+        "strict_pass_rate": 1,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "extensions": {
+        "universe_total": 165,
+        "declared_applicable": 46,
+        "coverage_rate": 0.2787878787878788,
+        "executed": 46,
+        "passed_strict": 24,
+        "strict_pass_rate": 0.5217391304347826,
+        "known_divergence": 0,
+        "failed": 22,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "format-canonical": {
+        "universe_total": 120,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "html-to-markdown": {
+        "universe_total": 147,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "roundtrip-fidelity": {
+        "universe_total": 31,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "dialect-probes": {
+        "universe_total": 20,
+        "declared_applicable": 15,
+        "coverage_rate": 0.75,
+        "executed": 15,
+        "passed_strict": 14,
+        "strict_pass_rate": 0.9333333333333333,
+        "known_divergence": 0,
+        "failed": 1,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "accepted": true,
+  "rejection_reasons": [],
+  "failures": [
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-032",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"/f&ouml;&ouml;\" title=\"f&ouml;&ouml;\">foo</a></p>\n",
+      "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-033",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"/f&ouml;&ouml;\" title=\"f&ouml;&ouml;\">foo</a></p>\n",
+      "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-148",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table><tr><td>\n<pre>\n**Hello**,<p><em>world</em>.\n</pre></p>\n</td></tr></table>\n",
+      "expected": "<table><tr><td>\n<pre>\n**Hello**,\n<p><em>world</em>.\n</pre></p>\n</td></tr></table>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-503",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"foo%20b&auml;\">link</a></p>\n",
+      "expected": "<p><a href=\"foo%20b%C3%A4\">link</a></p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-602",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>&lt;<a href=\"https://foo.bar/baz\">https://foo.bar/baz</a> bim&gt;</p>\n",
+      "expected": "<p>&lt;https://foo.bar/baz bim&gt;</p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-608",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>&lt; <a href=\"https://foo.bar\">https://foo.bar</a> &gt;</p>\n",
+      "expected": "<p>&lt; https://foo.bar &gt;</p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-611",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\">https://example.com</a></p>\n",
+      "expected": "<p>https://example.com</p>\n"
+    },
+    {
+      "case_id": "t1:commonmark@0.31.2:ex-612",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n",
+      "expected": "<p>foo@bar.example.com</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:13",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>a~~&quot;foo&quot;~~</p>\n",
+      "expected": "<p>a~~“foo”~~</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:2",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"center\">Header 1</th>\n<th align=\"right\">Header 2</th>\n<th align=\"left\">Header 3</th>\n<th>Header 4</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">Cell 1</td>\n<td align=\"right\">Cell 2</td>\n<td align=\"left\">Cell 3</td>\n<td>Cell 4</td>\n</tr>\n<tr>\n<td align=\"center\">Cell 5</td>\n<td align=\"right\">Cell 6</td>\n<td align=\"left\">Cell 7</td>\n<td>Cell 8</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">Header 1</th>\n<th style=\"text-align:right\">Header 2</th>\n<th style=\"text-align:left\">Header 3</th>\n<th>Header 4</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">Cell 1</td>\n<td style=\"text-align:right\">Cell 2</td>\n<td style=\"text-align:left\">Cell 3</td>\n<td>Cell 4</td>\n</tr>\n<tr>\n<td style=\"text-align:center\">Cell 5</td>\n<td style=\"text-align:right\">Cell 6</td>\n<td style=\"text-align:left\">Cell 7</td>\n<td>Cell 8</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:3",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"left\">Header 1</th>\n<th align=\"center\">Header 2</th>\n<th align=\"right\">Header 3</th>\n<th>Header 4</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">Cell 1</td>\n<td align=\"center\">Cell 2</td>\n<td align=\"right\">Cell 3</td>\n<td>Cell 4</td>\n</tr>\n<tr>\n<td align=\"left\"><em>Cell 5</em></td>\n<td align=\"center\">Cell 6</td>\n<td align=\"right\">Cell 7</td>\n<td>Cell 8</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th style=\"text-align:left\">Header 1</th>\n<th style=\"text-align:center\">Header 2</th>\n<th style=\"text-align:right\">Header 3</th>\n<th>Header 4</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:left\">Cell 1</td>\n<td style=\"text-align:center\">Cell 2</td>\n<td style=\"text-align:right\">Cell 3</td>\n<td>Cell 4</td>\n</tr>\n<tr>\n<td style=\"text-align:left\"><em>Cell 5</em></td>\n<td style=\"text-align:center\">Cell 6</td>\n<td style=\"text-align:right\">Cell 7</td>\n<td>Cell 8</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:6",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li><table>\n<thead>\n<tr>\n<th>foo</th>\n<th>foo</th>\n</tr>\n</thead>\n</table>\n</li>\n</ul>\n<p>bar|bar</p>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th>-   foo</th>\n<th>foo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>bar</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:12",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>|\tfoo\t|\tbar\t|\n|\t---\t|\t---\t|\n|\tbaz\t|\tquux\t|</p>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baz</td>\n<td>quux</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:15",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h1>| 1 | 2</h1>\n<p>--|--|--\nx | <code>\\</code> | <code>x</code></p>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th>#</th>\n<th>1</th>\n<th>2</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>x</td>\n<td><code>\\</code></td>\n<td><code>x</code></td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:16",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h1>| 1 | 2</h1>\n<p>--|--|--\nx | `` | <code>x</code></p>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th>#</th>\n<th>1</th>\n<th>2</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>x</td>\n<td>``</td>\n<td><code>x</code></td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:17",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"center\">1</th>\n<th align=\"center\">2</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">3</td>\n<td align=\"center\">4</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">1</th>\n<th style=\"text-align:center\">2</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">3</td>\n<td style=\"text-align:center\">4</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:18",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"center\">1</th>\n<th align=\"center\">2</th>\n<th align=\"center\">3</th>\n<th align=\"center\">4</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">5</td>\n<td align=\"center\">6</td>\n<td align=\"center\"></td>\n<td align=\"center\"></td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">1</th>\n<th style=\"text-align:center\">2</th>\n<th style=\"text-align:center\">3</th>\n<th style=\"text-align:center\">4</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">5</td>\n<td style=\"text-align:center\">6</td>\n<td style=\"text-align:center\"></td>\n<td style=\"text-align:center\"></td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:19",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"center\">foo</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">bar</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">foo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">bar</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:27",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Heading 1</th>\n<th>Heading 2</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Cell 1</td>\n<td>Cell 2</td>\n</tr>\n<tr>\n<td>`Cell 3\\</td>\n<td>`</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table>\n<thead>\n<tr>\n<th>Heading 1</th>\n<th>Heading 2</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Cell 1</td>\n<td>Cell 2</td>\n</tr>\n<tr>\n<td><code>Cell 3\\|</code></td>\n<td>Cell 4</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:tables:38",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<p>a | b</p>\n<ul>\n<li>| -\n1 | 2</li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:1",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><del>Strikeout</del></p>\n",
+      "expected": "<p><s>Strikeout</s></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:2",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>x ~~~~foo~~ bar~~</p>\n",
+      "expected": "<p>x <s><s>foo</s> bar</s></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:3",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>x ~~foo ~~bar~~~~</p>\n",
+      "expected": "<p>x <s>foo <s>bar</s></s></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:4",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>x ~~~~foo~~~~</p>\n",
+      "expected": "<p>x <s><s>foo</s></s></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:5",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>x <del>a <del>foo~~~~~~~~~~~bar</del> b</del></p>\n<p>x <del>a <del>foo~~~~~~~~~~~~bar</del> b</del></p>\n",
+      "expected": "<p>x <s>a <s>foo</s></s>~~~<s><s>bar</s> b</s></p>\n<p>x <s>a <s>foo</s></s>~~~~<s><s>bar</s> b</s></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:6",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><strong>~~test</strong>~~</p>\n<p><del>**test</del>**</p>\n",
+      "expected": "<p><strong>~~test</strong>~~</p>\n<p><s>**test</s>**</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:9",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><del>foo <del>bar</del> baz</del></p>\n<p><del>f <strong>o <del>o b</del> a</strong> r</del></p>\n",
+      "expected": "<p><s>foo <s>bar</s> baz</s></p>\n<p><s>f <strong>o <s>o b</s> a</strong> r</s></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:11",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"\"><del>foo</del></a></p>\n",
+      "expected": "<p><a href=\"\"><s>foo</s></a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:14",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><del>a</del></p>\n",
+      "expected": "<p>~a~</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:strikethrough:15",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>-~~~~;~~~~~~</p>\n",
+      "expected": "<p>-<s><s>;</s></s>~~</p>\n"
+    },
+    {
+      "case_id": "t1:clean-room:pipe-plain",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>bin</th>\n<th>mark</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>sea|sky</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<p>bin | mark\n--- | ---\nA | sea|sky</p>"
+    }
+  ],
+  "known_divergence_hits": [],
+  "metrics": {
+    "byte_exact_rate": null,
+    "idempotency_rate": null,
+    "unrelated_lines_preserved_rate": null,
+    "semantic_equiv_rate": null
+  }
+}

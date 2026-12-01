@@ -1,0 +1,188 @@
+{
+  "schema_version": "1",
+  "run_id": "89ce0ce0-9e8e-4182-b805-570de5586c58",
+  "timestamp_utc": "2026-12-01T05:26:21.099Z",
+  "benchmark_version": "0.1.0",
+  "corpus_digest_sha256": "68e8e04ae886d1c80c99e7cec93101d70bce855f52af6fc30bcdae246257a19c",
+  "runtime": {
+    "node_version": "v22.23.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "adapter": {
+    "adapter_id": "source-patch-reference",
+    "name": "Source patch reference",
+    "package_name": "markdown-bench",
+    "version": "0.1.0",
+    "category": "editor_serializer",
+    "tracks": [
+      "T2"
+    ],
+    "dialect": "gfm",
+    "supported_features": [
+      "html_raw",
+      "tables",
+      "task_lists",
+      "strikethrough",
+      "autolinks",
+      "frontmatter",
+      "math_dollars",
+      "footnotes",
+      "wikilinks",
+      "callouts"
+    ],
+    "equivalence_modes": [
+      "byte_exact",
+      "ast_semantic",
+      "html_semantic"
+    ],
+    "roundtrip_policy": "lossless_source",
+    "known_divergences": []
+  },
+  "summary": {
+    "overall": {
+      "universe_total": 1163,
+      "declared_applicable": 31,
+      "coverage_rate": 0.026655202063628546,
+      "executed": 31,
+      "passed_strict": 31,
+      "strict_pass_rate": 1,
+      "known_divergence": 0,
+      "failed": 0,
+      "errored": 0,
+      "timed_out": 0,
+      "skipped": 0
+    },
+    "per_track": {
+      "T1": {
+        "universe_total": 865,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "T2": {
+        "universe_total": 298,
+        "declared_applicable": 31,
+        "coverage_rate": 0.1040268456375839,
+        "executed": 31,
+        "passed_strict": 31,
+        "strict_pass_rate": 1,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    },
+    "per_subtrack": {
+      "commonmark": {
+        "universe_total": 652,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "gfm": {
+        "universe_total": 28,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "extensions": {
+        "universe_total": 165,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "format-canonical": {
+        "universe_total": 120,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "html-to-markdown": {
+        "universe_total": 147,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "roundtrip-fidelity": {
+        "universe_total": 31,
+        "declared_applicable": 31,
+        "coverage_rate": 1,
+        "executed": 31,
+        "passed_strict": 31,
+        "strict_pass_rate": 1,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "dialect-probes": {
+        "universe_total": 20,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "accepted": true,
+  "rejection_reasons": [],
+  "failures": [],
+  "known_divergence_hits": [],
+  "metrics": {
+    "byte_exact_rate": 1,
+    "idempotency_rate": 1,
+    "unrelated_lines_preserved_rate": 1,
+    "semantic_equiv_rate": 1
+  }
+}

@@ -1,0 +1,787 @@
+[
+  {
+    "id": "t2:clean-room:save-nested",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-nested",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-nested",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save nested",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "1. Outer\n   - inner amber\n     - drift\n"
+    },
+    "expected": {
+      "markdown": "1. Outer\n   - inner amber\n     - drift\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-nested",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-nested",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-nested",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit nested",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "1. Outer\n   - inner amber\n     - drift\n",
+      "edit": {
+        "start": 20,
+        "end": 25,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "1. Outer\n   - inner silver\n     - drift\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-escape",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-escape",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-escape",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save escape",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "A \\*quiet\\* amber.\n\n---\n"
+    },
+    "expected": {
+      "markdown": "A \\*quiet\\* amber.\n\n---\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-escape",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-escape",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-escape",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit escape",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "A \\*quiet\\* amber.\n\n---\n",
+      "edit": {
+        "start": 12,
+        "end": 17,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "A \\*quiet\\* silver.\n\n---\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-fence",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-fence",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-fence",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save fence",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Before\n\n````txt\nuse ``` then amber\n````\n\nAfter\n"
+    },
+    "expected": {
+      "markdown": "Before\n\n````txt\nuse ``` then amber\n````\n\nAfter\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-fence",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-fence",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-fence",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit fence",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Before\n\n````txt\nuse ``` then amber\n````\n\nAfter\n",
+      "edit": {
+        "start": 29,
+        "end": 34,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "Before\n\n````txt\nuse ``` then silver\n````\n\nAfter\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-table",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-table",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-table",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save table",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "| Hull | Mark |\n| :--- | ---: |\n| sea\\|sky | amber |\n| bay | calm |\n"
+    },
+    "expected": {
+      "markdown": "| Hull | Mark |\n| :--- | ---: |\n| sea\\|sky | amber |\n| bay | calm |\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-table",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-table",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-table",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit table",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "| Hull | Mark |\n| :--- | ---: |\n| sea\\|sky | amber |\n| bay | calm |\n",
+      "edit": {
+        "start": 45,
+        "end": 50,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "| Hull | Mark |\n| :--- | ---: |\n| sea\\|sky | silver |\n| bay | calm |\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-tasks",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-tasks",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-tasks",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save tasks",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "- [X] Chart\n- [ ] amber\n  - [x] below\n"
+    },
+    "expected": {
+      "markdown": "- [X] Chart\n- [ ] amber\n  - [x] below\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-tasks",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-tasks",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-tasks",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit tasks",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "- [X] Chart\n- [ ] amber\n  - [x] below\n",
+      "edit": {
+        "start": 18,
+        "end": 23,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "- [X] Chart\n- [ ] silver\n  - [x] below\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-quote",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-quote",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-quote",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save quote",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "> Log\n>\n> > amber\n> tide\n"
+    },
+    "expected": {
+      "markdown": "> Log\n>\n> > amber\n> tide\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-quote",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-quote",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-quote",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit quote",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "> Log\n>\n> > amber\n> tide\n",
+      "edit": {
+        "start": 12,
+        "end": 17,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "> Log\n>\n> > silver\n> tide\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-frontmatter",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-frontmatter",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-frontmatter",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save frontmatter",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "---\ntitle: \"Tide\"\nport: west\n---\n\namber\n"
+    },
+    "expected": {
+      "markdown": "---\ntitle: \"Tide\"\nport: west\n---\n\namber\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-frontmatter",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-frontmatter",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-frontmatter",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit frontmatter",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "---\ntitle: \"Tide\"\nport: west\n---\n\namber\n",
+      "edit": {
+        "start": 34,
+        "end": 39,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "---\ntitle: \"Tide\"\nport: west\n---\n\nsilver\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-reference",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-reference",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-reference",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save reference",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "[amber][bay]\n\n[bay]: /dock \"Harbour\"\n"
+    },
+    "expected": {
+      "markdown": "[amber][bay]\n\n[bay]: /dock \"Harbour\"\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-reference",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-reference",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-reference",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit reference",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "[amber][bay]\n\n[bay]: /dock \"Harbour\"\n",
+      "edit": {
+        "start": 1,
+        "end": 6,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "[silver][bay]\n\n[bay]: /dock \"Harbour\"\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-unicode",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-unicode",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-unicode",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save unicode",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "港口 👩🏽‍🔬\n\n潮汐 amber ⚓\n"
+    },
+    "expected": {
+      "markdown": "港口 👩🏽‍🔬\n\n潮汐 amber ⚓\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-unicode",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-unicode",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-unicode",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit unicode",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "港口 👩🏽‍🔬\n\n潮汐 amber ⚓\n",
+      "edit": {
+        "start": 15,
+        "end": 20,
+        "replacement": "银"
+      }
+    },
+    "expected": {
+      "markdown": "港口 👩🏽‍🔬\n\n潮汐 银 ⚓\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-crlf",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-crlf",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-crlf",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save crlf",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Port\r\n\r\n- amber\r\n- west\r\n"
+    },
+    "expected": {
+      "markdown": "Port\r\n\r\n- amber\r\n- west\r\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-crlf",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-crlf",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-crlf",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit crlf",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Port\r\n\r\n- amber\r\n- west\r\n",
+      "edit": {
+        "start": 10,
+        "end": 15,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "Port\r\n\r\n- silver\r\n- west\r\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-trailing",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-trailing",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-trailing",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save trailing",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Up  \ndown amber  \nend\n"
+    },
+    "expected": {
+      "markdown": "Up  \ndown amber  \nend\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-trailing",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-trailing",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-trailing",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit trailing",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Up  \ndown amber  \nend\n",
+      "edit": {
+        "start": 10,
+        "end": 15,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "Up  \ndown silver  \nend\n",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-no-final-lf",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-no-final-lf",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-no-final-lf",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save no final lf",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Header\n======\n\namber"
+    },
+    "expected": {
+      "markdown": "Header\n======\n\namber",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:edit-no-final-lf",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:edit-no-final-lf",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->edit->md",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "edit-no-final-lf",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "edit no final lf",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": "Header\n======\n\namber",
+      "edit": {
+        "start": 15,
+        "end": 20,
+        "replacement": "silver"
+      }
+    },
+    "expected": {
+      "markdown": "Header\n======\n\nsilver",
+      "preserve_unchanged_lines": true
+    }
+  },
+  {
+    "id": "t2:clean-room:save-empty",
+    "track": "T2",
+    "subtrack": "roundtrip-fidelity",
+    "dedup_key": "t2:clean-room:save-empty",
+    "dialect": "agnostic",
+    "required_features": [],
+    "direction": "md->md:roundtrip",
+    "equivalence_mode": "byte_exact",
+    "provenance": {
+      "upstream_repo": null,
+      "upstream_commit": null,
+      "upstream_path": "corpora/clean-room/t2-roundtrip-cleanroom.json",
+      "upstream_id": "save-empty",
+      "license": "MIT",
+      "clean_room": true
+    },
+    "section": "roundtrip-fidelity",
+    "title": "save empty",
+    "options": {},
+    "notes": "",
+    "input": {
+      "markdown": ""
+    },
+    "expected": {
+      "markdown": "",
+      "preserve_unchanged_lines": true
+    }
+  }
+]

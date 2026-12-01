@@ -1,0 +1,6 @@
+node_modules/
+dist/
+corpora/raw-cache/
+results/tmp/
+corpora/*/cases.jsonl
+corpora/built-index.json

@@ -1,0 +1,388 @@
+{
+  "schema_version": "1",
+  "run_id": "d43be8f3-eb42-4959-839b-643bb4f84d11",
+  "timestamp_utc": "2026-12-01T05:26:20.809Z",
+  "benchmark_version": "0.1.0",
+  "corpus_digest_sha256": "68e8e04ae886d1c80c99e7cec93101d70bce855f52af6fc30bcdae246257a19c",
+  "runtime": {
+    "node_version": "v22.23.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "adapter": {
+    "adapter_id": "prosemirror-markdown",
+    "name": "ProseMirror Markdown",
+    "package_name": "prosemirror-markdown",
+    "version": "1.14.0",
+    "category": "editor_serializer",
+    "tracks": [
+      "T2"
+    ],
+    "dialect": "commonmark",
+    "supported_features": [],
+    "equivalence_modes": [
+      "byte_exact",
+      "ast_semantic",
+      "html_semantic"
+    ],
+    "roundtrip_policy": "semantic_ast",
+    "known_divergences": []
+  },
+  "summary": {
+    "overall": {
+      "universe_total": 1163,
+      "declared_applicable": 31,
+      "coverage_rate": 0.026655202063628546,
+      "executed": 31,
+      "passed_strict": 1,
+      "strict_pass_rate": 0.03225806451612903,
+      "known_divergence": 0,
+      "failed": 30,
+      "errored": 0,
+      "timed_out": 0,
+      "skipped": 0
+    },
+    "per_track": {
+      "T1": {
+        "universe_total": 865,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "T2": {
+        "universe_total": 298,
+        "declared_applicable": 31,
+        "coverage_rate": 0.1040268456375839,
+        "executed": 31,
+        "passed_strict": 1,
+        "strict_pass_rate": 0.03225806451612903,
+        "known_divergence": 0,
+        "failed": 30,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    },
+    "per_subtrack": {
+      "commonmark": {
+        "universe_total": 652,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "gfm": {
+        "universe_total": 28,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "extensions": {
+        "universe_total": 165,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "format-canonical": {
+        "universe_total": 120,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "html-to-markdown": {
+        "universe_total": 147,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "roundtrip-fidelity": {
+        "universe_total": 31,
+        "declared_applicable": 31,
+        "coverage_rate": 1,
+        "executed": 31,
+        "passed_strict": 1,
+        "strict_pass_rate": 0.03225806451612903,
+        "known_divergence": 0,
+        "failed": 30,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      },
+      "dialect-probes": {
+        "universe_total": 20,
+        "declared_applicable": 0,
+        "coverage_rate": 0,
+        "executed": 0,
+        "passed_strict": 0,
+        "strict_pass_rate": null,
+        "known_divergence": 0,
+        "failed": 0,
+        "errored": 0,
+        "timed_out": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "accepted": true,
+  "rejection_reasons": [],
+  "failures": [
+    {
+      "case_id": "t2:asitis:01-pentest-findings.md",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "---\n\n## title: \"External Penetration Test: Acme Payments API\" client: Acme Payments Ltd engagement_id: PT-2026-0917 classification: CONFIDENTIAL authors: \\[a.rahman, j.lee\\] cvss_version: 3.1 date: 2026-09-17\n\n# External Penetration Test Report\n\nPrepared for **Acme Payments Ltd**  |  Engagement `PT-2026-0917`\n\n> \\[!CAUTION\\] This document contains exploitable vulnerability details. Handle as **CONFIDENTIAL** and do not forward outside the security distribution list.\n\n## Executive Summary\n\nDuring the testing window (2026-09-08 to 2026-09-15) we identified **11 findings**: 2 critical, 3 high, 4 medium and 2 low. The most severe issue allows an unauthenticated attacker to read any merchant's settlement report by changing a numeric identifier\\[^idor\\].\n\n| Severity  | Count | Fixed during test | CVSS range | |:----------|------:|:-----------------:|-----------:| | Critical  |     2 |         0         |  9.1 - 9.8 | | High      |     3 |         1         |  7.5 - 8.8 | | Medium    |     4 |         2         |  4.3 - 6.5 | | Low       |     2 |         2         |  2.0 - 3.1 | | **Total** | **11**|       **5**       |            |\n\n### Scope\n\n1. `api.acmepay.example` (production, read-only accounts)\n2. `sandbox.acmepay.example`\n3. Mobile backend `m.acmepay.example`\n   * Android build `4.12.0`\n   * iOS build `4.12.1`\n\nOut of scope: third-party processors, physical and social engineering.\n\n---\n\n## Findings\n\n### F-01: Insecure Direct Object Reference on settlement reports\n\n| Field      | Value | |------------|-------| | Severity   | Critical | | CVSS 3.1   | `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N` (7.5) upgraded to 9.1 due to PII | | Asset      | `GET /v2/merchants/{id}/settlements` | | Status     | Open | | Pipe test  | `a \\| b` and escaped | outside code |\n\n**Description.** The endpoint does not verify that the bearer token belongs to the merchant in the path. Iterating `id` from `100000` to `100500` returned 481 valid reports.\n\n**Reproduction:**\n\n```http\nGET /v2/merchants/100417/settlements?from=2026-08-01 HTTP/1.1\nHost: api.acmepay.example\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDEifQ.sig\nAccept: application/json\n```\n\nResponse (truncated):\n\n```json\n{\n  \"merchant_id\": 100417,\n  \"iban\": \"GB29 NWBK 6016 1331 9268 19\",\n  \"total\": \"184,220.17\",\n  \"currency\": \"GBP\"\n}\n```\n\n**Remediation**\n\n* \\[ \\] Enforce object-level authorization in `SettlementController#index`\n\n* \\[ \\] Replace sequential IDs with UUIDv7\n\n* \\[x\\] Add rate limiting (done 2026-09-12, verified)\n\n* \\[ \\] Add regression test:\n\n  ```\n  it(\"rejects cross-merchant access\", async () => {\n    await expect(get(other)).rejects.toThrow(403)\n  })\n  ```\n\n> \\[!IMPORTANT\\] Fixing the ID format alone is **not** sufficient; authorization must be checked server side.\n\n### F-02: SQL injection in report export filter\n\nSeverity: *Critical* — CVSS **9.8** Reported via hard break with backslash\\\nand with two trailing spaces\\\nto test line break preservation.\n\nThe `sort` parameter is concatenated into an `ORDER BY` clause:\n\n```python\n# reports/export.py, line 142\nquery = f\"SELECT * FROM txn WHERE merchant_id = %s ORDER BY {request.args['sort']}\"\ncursor.execute(query, (merchant_id,))\n```\n\nPayload used: `sort=(CASE WHEN (SELECT substr(version(),1,1))='P' THEN amount ELSE id END)`\n\n3. Parameterize or allow-list `sort`.\n4. Run the service with a read-only DB role.\n5. Add WAF rule `942100` as defense in depth.\n\n### F-03: JWT accepts `alg: none`\n\n* Library: `jsonwebtoken@8.5.1`\n\n* Affected services:\n\n  * `auth-gateway`\n  * `billing-worker`\n\n* Fix: pin algorithms to `[\"RS256\"]`.\n\n<details> <summary>Raw proof of concept (click to expand)</summary>\n\n```bash\nTOKEN=$(printf '%s' '{\"alg\":\"none\"}' | base64).$(printf '%s' '{\"sub\":\"admin\"}' | base64).\ncurl -H \"Authorization: Bearer $TOKEN\" https://api.acmepay.example/v2/admin/users\n```\n\n</details>\n\n### F-04: Verbose error messages\n\nStack traces leak framework versions (`Django 3.2.4`). See [OWASP error handling](https://owasp.org/www-community/Improper_Error_Handling \"OWASP: Improper Error Handling\") and <https://cwe.mitre.org/data/definitions/209.html>.\n\nEscaped markdown chars: \\*not bold\\*, \\_not italic\\_, 5 \\* 3 = 15, `C:\\Program Files\\App`.\n\n### F-05: Missing security headers\n\n| Header | Present | Expected | |---|---|---| | `Strict-Transport-Security` | no | `max-age=31536000; includeSubDomains` | | `Content-Security-Policy` | partial | no `unsafe-inline` | | `X-Content-Type-Options` | yes | `nosniff` |\n\n## Appendix A: Methodology\n\nWe followed the OWASP WSTG v4.2\\[^wstg\\] and PTES. Tools: Burp Suite Pro 2026.8, sqlmap 1.8, nuclei 3.3, custom scripts.\n\n```\nIndented code block (4 spaces):\nnuclei -u https://api.acmepay.example -t cves/ -severity critical,high\n```\n\n## Appendix B: Sign-off\n\n| Role | Name | Date | |------|------|------| | Lead tester | A. Rahman | 2026-09-16 | | QA reviewer | J. Lee | 2026-09-17 |\n\n\\[^idor\\]: Confirmed on 481 of 500 sampled IDs; 19 returned 404 because the merchants were closed. \\[^wstg\\]: Web Security Testing Guide, <https://owasp.org/www-project-web-security-testing-guide/>.",
+      "expected": "---\ntitle: \"External Penetration Test: Acme Payments API\"\nclient: Acme Payments Ltd\nengagement_id: PT-2026-0917\nclassification: CONFIDENTIAL\nauthors: [a.rahman, j.lee]\ncvss_version: 3.1\ndate: 2026-09-17\n---\n\nExternal Penetration Test Report\n================================\n\nPrepared for **Acme Payments Ltd** &nbsp;|&nbsp; Engagement `PT-2026-0917`\n\n> [!CAUTION]\n> This document contains exploitable vulnerability details. Handle as **CONFIDENTIAL** and do not forward outside the security distribution list.\n\nExecutive Summary\n-----------------\n\nDuring the testing window (2026-09-08 to 2026-09-15) we identified **11 findings**: 2 critical, 3 high, 4 medium and 2 low. The most severe issue allows an unauthenticated attacker to read any merchant's settlement report by changing a numeric identifier[^idor].\n\n| Severity  | Count | Fixed during test | CVSS range |\n|:----------|------:|:-----------------:|-----------:|\n| Critical  |     2 |         0         |  9.1 - 9.8 |\n| High      |     3 |         1         |  7.5 - 8.8 |\n| Medium    |     4 |         2         |  4.3 - 6.5 |\n| Low       |     2 |         2         |  2.0 - 3.1 |\n| **Total** | **11**|       **5**       |            |\n\n### Scope\n\n1. `api.acmepay.example` (production, read-only accounts)\n2. `sandbox.acmepay.example`\n3. Mobile backend `m.acmepay.example`\n   - Android build `4.12.0`\n   - iOS build `4.12.1`\n\nOut of scope: third-party processors, physical and social engineering.\n\n* * *\n\n## Findings\n\n### F-01: Insecure Direct Object Reference on settlement reports\n\n| Field      | Value |\n|------------|-------|\n| Severity   | Critical |\n| CVSS 3.1   | `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N` (7.5) upgraded to 9.1 due to PII |\n| Asset      | `GET /v2/merchants/{id}/settlements` |\n| Status     | Open |\n| Pipe test  | `a \\| b` and escaped \\| outside code |\n\n**Description.** The endpoint does not verify that the bearer token belongs to the merchant in the path. Iterating `id` from `100000` to `100500` returned 481 valid reports.\n\n**Reproduction:**\n\n```http\nGET /v2/merchants/100417/settlements?from=2026-08-01 HTTP/1.1\nHost: api.acmepay.example\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDEifQ.sig\nAccept: application/json\n```\n\nResponse (truncated):\n\n~~~json\n{\n  \"merchant_id\": 100417,\n  \"iban\": \"GB29 NWBK 6016 1331 9268 19\",\n  \"total\": \"184,220.17\",\n  \"currency\": \"GBP\"\n}\n~~~\n\n**Remediation**\n\n- [ ] Enforce object-level authorization in `SettlementController#index`\n- [ ] Replace sequential IDs with UUIDv7\n- [x] Add rate limiting (done 2026-09-12, verified)\n- [ ] Add regression test:\n\n      it(\"rejects cross-merchant access\", async () => {\n        await expect(get(other)).rejects.toThrow(403)\n      })\n\n> [!IMPORTANT]\n> Fixing the ID format alone is **not** sufficient; authorization must be checked server side.\n\n### F-02: SQL injection in report export filter\n\nSeverity: *Critical* &mdash; CVSS **9.8**\nReported via hard break with backslash\\\nand with two trailing spaces  \nto test line break preservation.\n\nThe `sort` parameter is concatenated into an `ORDER BY` clause:\n\n```python\n# reports/export.py, line 142\nquery = f\"SELECT * FROM txn WHERE merchant_id = %s ORDER BY {request.args['sort']}\"\ncursor.execute(query, (merchant_id,))\n```\n\nPayload used: `sort=(CASE WHEN (SELECT substr(version(),1,1))='P' THEN amount ELSE id END)`\n\n3) Parameterize or allow-list `sort`.\n4) Run the service with a read-only DB role.\n5) Add WAF rule `942100` as defense in depth.\n\n### F-03: JWT accepts `alg: none`\n\n+ Library: `jsonwebtoken@8.5.1`\n+ Affected services:\n    + `auth-gateway`\n    + `billing-worker`\n\n+ Fix: pin algorithms to `[\"RS256\"]`.\n\n<details>\n<summary>Raw proof of concept (click to expand)</summary>\n\n```bash\nTOKEN=$(printf '%s' '{\"alg\":\"none\"}' | base64).$(printf '%s' '{\"sub\":\"admin\"}' | base64).\ncurl -H \"Authorization: Bearer $TOKEN\" https://api.acmepay.example/v2/admin/users\n```\n\n</details>\n\n### F-04: Verbose error messages\n\nStack traces leak framework versions (`Django 3.2.4`). See [OWASP error handling][owasp-err] and <https://cwe.mitre.org/data/definitions/209.html>.\n\nEscaped markdown chars: \\*not bold\\*, \\_not italic\\_, 5 \\* 3 = 15, `C:\\Program Files\\App`.\n\n### F-05: Missing security headers\n\n| Header | Present | Expected |\n|---|---|---|\n| `Strict-Transport-Security` | no | `max-age=31536000; includeSubDomains` |\n| `Content-Security-Policy` | partial | no `unsafe-inline` |\n| `X-Content-Type-Options` | yes | `nosniff` |\n\n## Appendix A: Methodology\n\nWe followed the OWASP WSTG v4.2[^wstg] and PTES. Tools: Burp Suite Pro 2026.8, sqlmap 1.8, nuclei 3.3, custom scripts.\n\n    Indented code block (4 spaces):\n    nuclei -u https://api.acmepay.example -t cves/ -severity critical,high\n\n## Appendix B: Sign-off\n\n| Role | Name | Date |\n|------|------|------|\n| Lead tester | A. Rahman | 2026-09-16 |\n| QA reviewer | J. Lee | 2026-09-17 |\n\n[^idor]: Confirmed on 481 of 500 sampled IDs; 19 returned 404 because the merchants were closed.\n[^wstg]: Web Security Testing Guide, <https://owasp.org/www-project-web-security-testing-guide/>.\n\n[owasp-err]: https://owasp.org/www-community/Improper_Error_Handling \"OWASP: Improper Error Handling\"\n"
+    },
+    {
+      "case_id": "t2:asitis:02-ai-code-audit.md",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "﻿\\# Automated Security Review: `payments-service` @ `a3f9c1e`\n\n*Generated by audit-agent v2.4 on 2026-09-28 14:02 UTC. Model output, verify before acting.*\n\n<summary> Reviewed 214 files (38,112 lines). Found 7 issues: 1 high, 4 medium, 2 low. 3 previously reported issues are now fixed. </summary>\n\n## Findings overview\n\n| # | Sev | File | Line(s) | Rule | Confidence | Status | |--:|:---:|------|--------:|------|:----------:|--------| | 1 | 🔴 High | `src/auth/session.ts` | 142-158 | `ts/insecure-randomness` | 0.92 | new | | 2 | 🟠 Med | `src/api/upload.ts` | 57 | `ts/path-traversal` | 0.81 | new | | 3 | 🟠 Med | `src/db/query.ts` | 203 | `ts/sql-template-literal` | 0.77 | regressed | | 4 | 🟠 Med | `infra/terraform/s3.tf` | 12-19 | `tf/s3-public-read` | 0.95 | new | | 5 | 🟠 Med | `Dockerfile` | 1 | `docker/latest-tag` | 0.99 | open | | 6 | 🟢 Low | `src/util/log.ts` | 33 | `ts/log-injection` | 0.64 | new | | 7 | 🟢 Low | `package.json` | - | `deps/outdated` | 1.00 | open |\n\n<finding id=\"1\" severity=\"high\">\n\n### 1. Session tokens generated with `Math.random()`\n\n**Location:** [`src/auth/session.ts:142`](../src/auth/session.ts#L142)\n\n```diff\n- const token = Math.random().toString(36).slice(2) + Date.now().toString(36);\n+ import { randomBytes } from \"node:crypto\";\n+ const token = randomBytes(32).toString(\"base64url\");\n```\n\n**Why it matters.** `Math.random()` is not cryptographically secure; tokens are predictable after observing \\~600 samples (V8 xorshift128+ state recovery).\n\n**Suggested test**\n\n```ts\ntest(\"session tokens are 256-bit and unique\", () => {\n  const seen = new Set<string>();\n  for (let i = 0; i < 10_000; i++) seen.add(newSessionToken());\n  expect(seen.size).toBe(10_000);\n});\n```\n\n</finding>\n\n<finding id=\"2\" severity=\"medium\">\n\n### 2. Path traversal in upload handler\n\nUser-controlled `filename` flows into `path.join(UPLOAD_DIR, filename)` without normalization:\n\n> Taint flow:\n>\n> 1. `req.body.filename` (`src/api/upload.ts:41`)\n> 2. `sanitizeName()` only strips `\\0` (`src/util/fs.ts:12`)\n>\n>    > Nested note: the helper was added in PR #1182 and never tested on `..%2f`.\n> 3. `fs.writeFile(path.join(UPLOAD_DIR, filename))` (`src/api/upload.ts:57`)\n\nFix: resolve and verify the prefix:\n\n```ts\nconst target = path.resolve(UPLOAD_DIR, filename);\nif (!target.startsWith(path.resolve(UPLOAD_DIR) + path.sep)) throw new BadRequest();\n```\n\n</finding>\n\n<finding id=\"3\" severity=\"medium\">\n\n### 3. SQL built with template literal (regression of #412)\n\n```ts\n// src/db/query.ts:203\nconst rows = await db.query(`SELECT * FROM invoices WHERE status = '${status}' LIMIT ${limit}`);\n```\n\nPreviously fixed in `9b1e2d0`, reintroduced in `c77a0f4` (\"perf: inline query\").\n\n</finding>\n\n<finding id=\"4\" severity=\"medium\">\n\n### 4. S3 bucket allows public read\n\n```hcl\nresource \"aws_s3_bucket_acl\" \"exports\" {\n  bucket = aws_s3_bucket.exports.id\n  acl    = \"public-read\"   # <- finding\n}\n```\n\n</finding>\n\n## Fixed since last run\n\n* \\~\\~#398 Hardcoded AWS key in `scripts/deploy.sh`\\~\\~ (rotated, removed in `e41f2aa`)\n* \\~\\~#405 Open redirect on `/login?next=`\\~\\~\n* \\~\\~#409 Missing `HttpOnly` on `sid` cookie\\~\\~\n\n## Agent notes\n\n* Files skipped (binary or > 1 MB): `assets/*.png`, `vendor/pdfium.wasm`\n* Rules disabled by config: `ts/no-console`\n* Escaped newline artefacts from the model: `line one\\nline two` should render literally.\n* Unicode check: naïve café, 日本語のテスト, Ελληνικά, עברית, العربية, emoji 🔐✅⚠️\n\n<details><summary>Run metadata</summary>\n\n| Key | Value | |-----|-------| | duration | 4m 12s | | tokens in / out | 1,204,331 / 18,902 | | cost | $3.41 |\n\n</details>",
+      "expected": "﻿# Automated Security Review: `payments-service` @ `a3f9c1e`\r\n\r\n_Generated by audit-agent v2.4 on 2026-09-28 14:02 UTC. Model output, verify before acting._\r\n\r\n<summary>\r\nReviewed 214 files (38,112 lines). Found 7 issues: 1 high, 4 medium, 2 low. 3 previously reported issues are now fixed.\r\n</summary>\r\n\r\n## Findings overview\r\n\r\n| # | Sev | File | Line(s) | Rule | Confidence | Status |\r\n|--:|:---:|------|--------:|------|:----------:|--------|\r\n| 1 | 🔴 High | `src/auth/session.ts` | 142-158 | `ts/insecure-randomness` | 0.92 | new |\r\n| 2 | 🟠 Med | `src/api/upload.ts` | 57 | `ts/path-traversal` | 0.81 | new |\r\n| 3 | 🟠 Med | `src/db/query.ts` | 203 | `ts/sql-template-literal` | 0.77 | regressed |\r\n| 4 | 🟠 Med | `infra/terraform/s3.tf` | 12-19 | `tf/s3-public-read` | 0.95 | new |\r\n| 5 | 🟠 Med | `Dockerfile` | 1 | `docker/latest-tag` | 0.99 | open |\r\n| 6 | 🟢 Low | `src/util/log.ts` | 33 | `ts/log-injection` | 0.64 | new |\r\n| 7 | 🟢 Low | `package.json` | - | `deps/outdated` | 1.00 | open |\r\n\r\n<finding id=\"1\" severity=\"high\">\r\n\r\n### 1. Session tokens generated with `Math.random()`\r\n\r\n**Location:** [`src/auth/session.ts:142`](../src/auth/session.ts#L142)\r\n\r\n```diff\r\n- const token = Math.random().toString(36).slice(2) + Date.now().toString(36);\r\n+ import { randomBytes } from \"node:crypto\";\r\n+ const token = randomBytes(32).toString(\"base64url\");\r\n```\r\n\r\n**Why it matters.** `Math.random()` is not cryptographically secure; tokens are predictable after observing ~600 samples (V8 xorshift128+ state recovery).\r\n\r\n**Suggested test**\r\n\r\n```ts\r\ntest(\"session tokens are 256-bit and unique\", () => {\r\n  const seen = new Set<string>();\r\n  for (let i = 0; i < 10_000; i++) seen.add(newSessionToken());\r\n  expect(seen.size).toBe(10_000);\r\n});\r\n```\r\n\r\n</finding>\r\n\r\n<finding id=\"2\" severity=\"medium\">\r\n\r\n### 2. Path traversal in upload handler\r\n\r\nUser-controlled `filename` flows into `path.join(UPLOAD_DIR, filename)` without normalization:\r\n\r\n> Taint flow:\r\n> 1. `req.body.filename` (`src/api/upload.ts:41`)\r\n> 2. `sanitizeName()` only strips `\\0` (`src/util/fs.ts:12`)\r\n>    > Nested note: the helper was added in PR #1182 and never tested on `..%2f`.\r\n> 3. `fs.writeFile(path.join(UPLOAD_DIR, filename))` (`src/api/upload.ts:57`)\r\n\r\nFix: resolve and verify the prefix:\r\n\r\n```ts\r\nconst target = path.resolve(UPLOAD_DIR, filename);\r\nif (!target.startsWith(path.resolve(UPLOAD_DIR) + path.sep)) throw new BadRequest();\r\n```\r\n\r\n</finding>\r\n\r\n<finding id=\"3\" severity=\"medium\">\r\n\r\n### 3. SQL built with template literal (regression of #412)\r\n\r\n```ts\r\n// src/db/query.ts:203\r\nconst rows = await db.query(`SELECT * FROM invoices WHERE status = '${status}' LIMIT ${limit}`);\r\n```\r\n\r\nPreviously fixed in `9b1e2d0`, reintroduced in `c77a0f4` (\"perf: inline query\").\r\n\r\n</finding>\r\n\r\n<finding id=\"4\" severity=\"medium\">\r\n\r\n### 4. S3 bucket allows public read\r\n\r\n```hcl\r\nresource \"aws_s3_bucket_acl\" \"exports\" {\r\n  bucket = aws_s3_bucket.exports.id\r\n  acl    = \"public-read\"   # <- finding\r\n}\r\n```\r\n\r\n</finding>\r\n\r\n## Fixed since last run\r\n\r\n- ~~#398 Hardcoded AWS key in `scripts/deploy.sh`~~ (rotated, removed in `e41f2aa`)\r\n- ~~#405 Open redirect on `/login?next=`~~\r\n- ~~#409 Missing `HttpOnly` on `sid` cookie~~\r\n\r\n## Agent notes\r\n\r\n* Files skipped (binary or > 1 MB): `assets/*.png`, `vendor/pdfium.wasm`\r\n* Rules disabled by config: `ts/no-console`\r\n* Escaped newline artefacts from the model: `line one\\nline two` should render literally.\r\n* Unicode check: naïve café, 日本語のテスト, Ελληνικά, עברית, العربية, emoji 🔐✅⚠️\r\n\r\n<details><summary>Run metadata</summary>\r\n\r\n| Key | Value |\r\n|-----|-------|\r\n| duration | 4m 12s |\r\n| tokens in / out | 1,204,331 / 18,902 |\r\n| cost | $3.41 |\r\n\r\n</details>\r\n"
+    },
+    {
+      "case_id": "t2:asitis:03-soc2-audit.md",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "# SOC 2 Type II Readiness Assessment\n\n**Organisation:** Northwind Cloud Pte Ltd\\\n**Period:** 1 Mar 2026 to 31 Aug 2026\t **Trust Services Criteria:** Security, Availability, Confidentiality\n\n---\n\n## 1. Summary of results\n\nOf **64 controls** tested, 52 operated effectively, 9 had exceptions and 3 were not tested.\n\n## 2. Control matrix\n\n| Control ID | TSC | Control description | Test performed | Sample | Exceptions | Result | Owner | | :--- | :---: | --- | --- | ---: | ---: | :---: | --- | | CC1.1 | CC1 | Code of conduct acknowledged annually | Inspected HR system export | 25 | 0 | Pass | HR | | CC2.2 | CC2 | Security awareness training within 30 days of hire | Inspected LMS records | 25 | 3 | **Exception** | HR | | CC6.1 | CC6 | MFA enforced for production access | Inspected IdP policy + 10 login logs | 10 | 0 | Pass | IT | | CC6.2 | CC6 | Access provisioning approved by manager | Ticket sample | 40 | 2 | **Exception** | IT | | CC6.3 | CC6 | Quarterly access reviews | Inspected Q1, Q2 reviews | 2 | 1 | **Exception** | IT | | CC7.2 | CC7 | Security events monitored 24x7 | SIEM alert sample | 30 | 0 | Pass | SecOps | | CC8.1 | CC8 | Changes peer reviewed before merge | PR sample from `main` | 60 | 4 | **Exception** | Eng | | A1.2 | A1 | Backups tested quarterly | Restore test evidence | 2 | 0 | Pass | SRE | | C1.1 | C1 | Confidential data encrypted at rest (AES-256) | KMS config inspection | n/a | 0 | Pass | SRE | | C1.2 | C1 | Data disposal within 30 days of contract end | Disposal certificates | 5 | 1 | Exception | Legal |\n\n## 3. Exceptions detail\n\n### 3.1 CC2.2 Security awareness training\n\n1. Three of 25 new hires completed training after 30 days (41, 45, 62 days).\n\n2. Root cause: LMS enrolment was manual for contractors.\n\n   Management response: automate enrolment via the HRIS webhook by 30 Oct 2026.\n\n3. Auditor note: re-test in Q4.\n\n### 3.2 CC8.1 Change management\n\n* 4 of 60 PRs merged with admin override:\n  * `#8812` hotfix during incident INC-2291 (documented)\n  * `#8840`, `#8851`, `#8903` no documented justification\n* Branch protection allowed admins to bypass.\n\nRemediation plan:\n\n* \\[x\\] Remove admin bypass on `main` (done 2026-09-02)\n* \\[ \\] Add break-glass procedure with post-hoc review\n* \\[ \\] Monthly report of override merges to the CISO\n\n## 4. Evidence index\n\n| Ref | Evidence | Location | |---|---|---| | E-01 | HR export `hr_ack_2026.csv` | `evidence/cc1/` | | E-02 | IdP MFA policy screenshot | `evidence/cc6/mfa.png` | | E-03 | PR sample list | `evidence/cc8/pr_sample.xlsx` |\n\n![MFA policy screenshot](evidence/cc6/mfa.png \"Okta MFA policy, captured 2026-08-14\")\n\n## 5. Next steps\n\n* Schedule Type II fieldwork for **January 2027**.\n* Close all *exceptions* before **15 Dec 2026**.\n* Engage auditor for bridge letter.\n\n---\n\n*Prepared by Assurance Team. Draft v0.3, not for external distribution.*",
+      "expected": "SOC 2 Type II Readiness Assessment\r\n==================================\n\n**Organisation:** Northwind Cloud Pte Ltd   \r\n**Period:** 1 Mar 2026 to 31 Aug 2026\t\n**Trust Services Criteria:** Security, Availability, Confidentiality\n\r\n---\n\n## 1. Summary of results\r\n\nOf **64 controls** tested, 52 operated effectively, 9 had exceptions and 3 were not tested.\n\r\n## 2. Control matrix\n\n| Control ID | TSC | Control description | Test performed | Sample | Exceptions | Result | Owner |\r\n| :--- | :---: | --- | --- | ---: | ---: | :---: | --- |\n| CC1.1 | CC1 | Code of conduct acknowledged annually | Inspected HR system export | 25 | 0 | Pass | HR |\n| CC2.2 | CC2 | Security awareness training within 30 days of hire | Inspected LMS records | 25 | 3 | **Exception** | HR |\r\n| CC6.1 | CC6 | MFA enforced for production access | Inspected IdP policy + 10 login logs | 10 | 0 | Pass | IT |\n| CC6.2 | CC6 | Access provisioning approved by manager | Ticket sample | 40 | 2 | **Exception** | IT |\n| CC6.3 | CC6 | Quarterly access reviews | Inspected Q1, Q2 reviews | 2 | 1 | **Exception** | IT |\r\n| CC7.2 | CC7 | Security events monitored 24x7 | SIEM alert sample | 30 | 0 | Pass | SecOps |\n| CC8.1 | CC8 | Changes peer reviewed before merge | PR sample from `main` | 60 | 4 | **Exception** | Eng |\n| A1.2 | A1 | Backups tested quarterly | Restore test evidence | 2 | 0 | Pass | SRE |\r\n| C1.1 | C1 | Confidential data encrypted at rest (AES-256) | KMS config inspection | n/a | 0 | Pass | SRE |\n| C1.2 | C1 | Data disposal within 30 days of contract end | Disposal certificates | 5 | 1 | Exception | Legal |\n\r\n## 3. Exceptions detail\n\n### 3.1 CC2.2 Security awareness training\r\n\n1. Three of 25 new hires completed training after 30 days (41, 45, 62 days).\n2. Root cause: LMS enrolment was manual for contractors.\r\n\n    Management response: automate enrolment via the HRIS webhook by 30 Oct 2026.\n\r\n3. Auditor note: re-test in Q4.\n\n### 3.2 CC8.1 Change management\r\n\n* 4 of 60 PRs merged with admin override:\n\t* `#8812` hotfix during incident INC-2291 (documented)\r\n\t* `#8840`, `#8851`, `#8903` no documented justification\n* Branch protection allowed admins to bypass.\n\r\nRemediation plan:\n\n- [x] Remove admin bypass on `main` (done 2026-09-02)\r\n- [ ] Add break-glass procedure with post-hoc review\n- [ ] Monthly report of override merges to the CISO\n\r\n## 4. Evidence index\n\n| Ref | Evidence | Location |\r\n|---|---|---|\n| E-01 | HR export `hr_ack_2026.csv` | `evidence/cc1/` |\n| E-02 | IdP MFA policy screenshot | `evidence/cc6/mfa.png` |\r\n| E-03 | PR sample list | `evidence/cc8/pr_sample.xlsx` |\n\n![MFA policy screenshot](evidence/cc6/mfa.png \"Okta MFA policy, captured 2026-08-14\")\r\n\n## 5. Next steps\t\t\n\r\n- Schedule Type II fieldwork for **January 2027**.\n- Close all *exceptions* before **15 Dec 2026**.\n- Engage auditor for bridge letter.   \r\n\n---\n\r\n*Prepared by Assurance Team. Draft v0.3, not for external distribution.*\n"
+    },
+    {
+      "case_id": "t2:asitis:04-architecture-spec.md",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "+++ title = \"Ledger Service v3 Design\" status = \"RFC\" +++\n\n# Ledger Service v3: Design Specification\n\n**Status:** RFC · **Owners:** Platform Payments · **Last updated:** 2026-09-25\n\n## Contents\n\n1. [Goals](#goals)\n2. [Architecture](#architecture)\n3. [Consistency model](#consistency-model)\n4. [Capacity planning](#capacity-planning)\n\n## Goals\n\n* Double-entry correctness: every transaction satisfies $\\\\sum_i d_i = \\\\sum_j c_j$.\n* p99 write latency under **25 ms** at 12k TPS.\n* Zero data loss (RPO = 0), RTO under 5 minutes.\n\n## Architecture\n\n```mermaid\nflowchart LR\n    A[API Gateway] -->|gRPC| B(Ledger Writer)\n    B --> C{Idempotency check}\n    C -->|new| D[(Postgres primary)]\n    C -->|duplicate| E[Return cached result]\n    D -- WAL --> F[(Replica x2)]\n    D -. CDC .-> G[[Kafka: ledger.events]]\n    G --> H[Balance projector]\n```\n\n```mermaid\nsequenceDiagram\n    participant C as Client\n    participant L as Ledger\n    participant DB as Postgres\n    C->>L: PostTransaction(idempotency_key)\n    L->>DB: BEGIN; INSERT entries; COMMIT\n    DB-->>L: ok\n    L-->>C: 201 Created\n```\n\n## Consistency model\n\nBalances are derived, never stored as the source of truth:\n\n$$ B_a(t) = \\\\sum\\_{e \\\\in E_a,; t_e \\\\le t} \\\\operatorname{sign}(e)\\\\cdot \\\\text{amount}(e) $$\n\nInline math with a dollar sign in prose: the fee is $0.30 plus $2.9%$ of $x$.\n\n> **Note** Using `SERIALIZABLE` isolation costs roughly 18% throughput in our benchmark\\[^bench\\]; we accept this.\n\n## Capacity planning\n\n| Metric | Today | 2027 target | Growth | |--------|------:|------------:|-------:| | TPS (peak) | 3,100 | 12,000 | 3.9x | | Entries/day | 190M | 740M | 3.9x | | Storage/yr | 2.1 TB | 8.4 TB | 4.0x |\n\nEstimated storage: $S = N \\\\times 2 \\\\times 312\\\\ \\\\text{bytes} \\\\approx 8.4\\\\ \\\\text{TB}$.\n\n### Term definitions\n\n<dl> <dt>Entry</dt> <dd>A single debit or credit line.</dd> <dt>Posting</dt> <dd>A balanced set of entries.</dd> </dl>\n\n### Open questions\n\n* \\[ \\] Partition by `account_id` hash or by tenant?\n* \\[ \\] Do we need cross-region active-active in v3?\n  * \\[ \\] Legal input on data residency (EU, SG)\n  * \\[x\\] Latency budget measured (see [benchmarks](./bench/README.md \"Benchmark results\"))\n\nReference-style image: ![latency chart](./img/p99-latency.png)\n\n\\[^bench\\]: pgbench, 64 clients, `r6i.4xlarge`, 2026-09-10.\n\n<!-- reviewer: please check the RPO claim against the DR runbook -->",
+      "expected": "+++\ntitle = \"Ledger Service v3 Design\"\nstatus = \"RFC\"\n+++\n\n# Ledger Service v3: Design Specification\n\n**Status:** RFC &middot; **Owners:** Platform Payments &middot; **Last updated:** 2026-09-25\n\n## Contents\n\n1. [Goals](#goals)\n2. [Architecture](#architecture)\n3. [Consistency model](#consistency-model)\n4. [Capacity planning](#capacity-planning)\n\n## Goals\n\n- Double-entry correctness: every transaction satisfies $\\sum_i d_i = \\sum_j c_j$.\n- p99 write latency under **25 ms** at 12k TPS.\n- Zero data loss (RPO = 0), RTO under 5 minutes.\n\n## Architecture\n\n```mermaid\nflowchart LR\n    A[API Gateway] -->|gRPC| B(Ledger Writer)\n    B --> C{Idempotency check}\n    C -->|new| D[(Postgres primary)]\n    C -->|duplicate| E[Return cached result]\n    D -- WAL --> F[(Replica x2)]\n    D -. CDC .-> G[[Kafka: ledger.events]]\n    G --> H[Balance projector]\n```\n\n```mermaid\nsequenceDiagram\n    participant C as Client\n    participant L as Ledger\n    participant DB as Postgres\n    C->>L: PostTransaction(idempotency_key)\n    L->>DB: BEGIN; INSERT entries; COMMIT\n    DB-->>L: ok\n    L-->>C: 201 Created\n```\n\n## Consistency model\n\nBalances are derived, never stored as the source of truth:\n\n$$\nB_a(t) = \\sum_{e \\in E_a,\\; t_e \\le t} \\operatorname{sign}(e)\\cdot \\text{amount}(e)\n$$\n\nInline math with a dollar sign in prose: the fee is \\$0.30 plus $2.9\\%$ of $x$.\n\n> **Note**\n> Using `SERIALIZABLE` isolation costs roughly 18% throughput in our benchmark[^bench]; we accept this.\n\n## Capacity planning\n\n| Metric | Today | 2027 target | Growth |\n|--------|------:|------------:|-------:|\n| TPS (peak) | 3,100 | 12,000 | 3.9x |\n| Entries/day | 190M | 740M | 3.9x |\n| Storage/yr | 2.1 TB | 8.4 TB | 4.0x |\n\nEstimated storage: $S = N \\times 2 \\times 312\\ \\text{bytes} \\approx 8.4\\ \\text{TB}$.\n\n### Term definitions\n\n<dl>\n  <dt>Entry</dt>\n  <dd>A single debit or credit line.</dd>\n  <dt>Posting</dt>\n  <dd>A balanced set of entries.</dd>\n</dl>\n\n### Open questions\n\n- [ ] Partition by `account_id` hash or by tenant?\n- [ ] Do we need cross-region active-active in v3?\n  - [ ] Legal input on data residency (EU, SG)\n  - [x] Latency budget measured (see [benchmarks](./bench/README.md \"Benchmark results\"))\n\nReference-style image: ![latency chart][chart]\n\n[chart]: ./img/p99-latency.png\n[^bench]: pgbench, 64 clients, `r6i.4xlarge`, 2026-09-10.\n\n<!-- reviewer: please check the RPO claim against the DR runbook -->\n"
+    },
+    {
+      "case_id": "t2:asitis:05-llm-chat-export.md",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "# Chat export: \"Harden nginx config\"\n\nExported 2026-09-29 · 6 messages · model: assistant-large\n\n---\n\n**User:**\n\nCan you review this nginx config for security issues?\n\n```nginx\nserver {\n    listen 80;\n    server_name example.com;\n    location / {\n        proxy_pass http://127.0.0.1:3000;\n        autoindex on;\n    }\n}\n```\n\n---\n\n**Assistant:**\n\nHere are the issues, ordered by severity:\n\n1. **No TLS.** The server listens only on port 80.\n2. **`autoindex on`** exposes directory listings.\n3. **Missing headers:** `X-Frame-Options`, `Content-Security-Policy`.\n4. **No rate limiting.**\n\nA hardened version:\n\n```nginx\nlimit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;\n\nserver {\n    listen 443 ssl http2;\n    server_name example.com;\n\n    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;\n    ssl_protocols TLSv1.2 TLSv1.3;\n\n    add_header Strict-Transport-Security \"max-age=63072000\" always;\n    add_header X-Frame-Options DENY always;\n\n    location / {\n        limit_req zone=api burst=20 nodelay;\n        proxy_pass http://127.0.0.1:3000;\n    }\n}\n```\n\n| Setting | Before | After | Why | |---|---|---|---| | Port | 80 | 443 + redirect | Encrypt traffic | | `autoindex` | on | removed | Prevent listing | | HSTS | none | 2 years | Force HTTPS |\n\n---\n\n**User:**\n\nThanks! Also translate the summary into Japanese and Chinese for the ops team.\n\n---\n\n**Assistant:**\n\n**日本語:** TLS を有効にし、`autoindex` を無効化し、セキュリティヘッダーとレート制限を追加してください。\n\n**中文：** 启用 TLS，关闭 `autoindex`，并添加安全响应头和速率限制。\n\n**한국어:** TLS를 활성화하고 `autoindex`를 끄세요.\n\nMixed direction test: العربية English עברית.\n\nLiteral escape sequences the model emitted: \"Line 1\\\\nLine 2\\\\tTabbed\" and a Windows path `C:\\new\\table`.\n\n---\n\n**User:**\n\nWhat's the risk score?\n\n---\n\n**Assistant:**\n\nRisk before: **8.1 / 10**. After: **2.4 / 10**.\n\n* Remaining risk:\n  * Upstream app at `:3000` is not reviewed.\n  * Certificate renewal must be automated (`certbot renew --deploy-hook \"systemctl reload nginx\"`).\n\n> ⚠️ I can't verify your upstream application; please run a dedicated review.",
+      "expected": "# Chat export: \"Harden nginx config\"\n\nExported 2026-09-29 · 6 messages · model: assistant-large\n\n---\n\n**User:**\n\nCan you review this nginx config for security issues?\n\n```nginx\nserver {\n    listen 80;\n    server_name example.com;\n    location / {\n        proxy_pass http://127.0.0.1:3000;\n        autoindex on;\n    }\n}\n```\n\n---\n\n**Assistant:**\n\nHere are the issues, ordered by severity:\n\n1. **No TLS.** The server listens only on port 80.\n2. **`autoindex on`** exposes directory listings.\n3. **Missing headers:** `X-Frame-Options`, `Content-Security-Policy`.\n4. **No rate limiting.**\n\nA hardened version:\n\n```nginx\nlimit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;\n\nserver {\n    listen 443 ssl http2;\n    server_name example.com;\n\n    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;\n    ssl_protocols TLSv1.2 TLSv1.3;\n\n    add_header Strict-Transport-Security \"max-age=63072000\" always;\n    add_header X-Frame-Options DENY always;\n\n    location / {\n        limit_req zone=api burst=20 nodelay;\n        proxy_pass http://127.0.0.1:3000;\n    }\n}\n```\n\n| Setting | Before | After | Why |\n|---|---|---|---|\n| Port | 80 | 443 + redirect | Encrypt traffic |\n| `autoindex` | on | removed | Prevent listing |\n| HSTS | none | 2 years | Force HTTPS |\n\n---\n\n**User:**\n\nThanks! Also translate the summary into Japanese and Chinese for the ops team.\n\n---\n\n**Assistant:**\n\n**日本語:** TLS を有効にし、`autoindex` を無効化し、セキュリティヘッダーとレート制限を追加してください。\n\n**中文：** 启用 TLS，关闭 `autoindex`，并添加安全响应头和速率限制。\n\n**한국어:** TLS를 활성화하고 `autoindex`를 끄세요.\n\nMixed direction test: العربية English עברית.\n\nLiteral escape sequences the model emitted: \"Line 1\\nLine 2\\tTabbed\" and a Windows path `C:\\new\\table`.\n\n---\n\n**User:**\n\nWhat's the risk score?\n\n---\n\n**Assistant:**\n\nRisk before: **8.1 / 10**. After: **2.4 / 10**.\n\n* Remaining risk:\n  * Upstream app at `:3000` is not reviewed.\n  * Certificate renewal must be automated (`certbot renew --deploy-hook \"systemctl reload nginx\"`).\n\n> ⚠️ I can't verify your upstream application; please run a dedicated review.\n"
+    },
+    {
+      "case_id": "t2:asitis:06-edge-cases.md",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "# Edge case torture test\n\n## Setext H2\n\n#Not a heading (no space)\n\n# ATX heading with closing hashes\n\n## Extra spaces heading\n\n*Star emphasis* and *underscore emphasis*, **star strong** and **underscore strong**, ***both***.\n\nLists with different markers:\n\n* star item\n* star item\n\n\n* dash item\n* dash item\n\n\n* plus item\n* plus item\n\nLoose list:\n\n* item one\n\n* item two\n\nOrdered starting at 7 with paren:\n\n7. seven\n8. eight\n\nOrdered with all ones:\n\n1. one\n2. two\n3. three\n\nNested four-space indent:\n\n* parent\n  * child with 4 spaces\n    * grandchild\n\nTight list followed by paragraph\n\n* a\n* b Text right after list (lazy continuation).\n\nHard breaks: two spaces\\\nbackslash\\\nend.\n\nTrailing spaces on this line\\\nTab\tinside\ttext.\n\nHTML inline: <kbd>Ctrl</kbd>+<kbd>C</kbd>, <mark>highlight</mark>, <br> and <sup>1</sup>.\n\nEntities: © & <tag> — —  .\n\nAutolinks: <https://example.com> and bare https://example.org/path?q=1&r=2 and email [sec@example.com](mailto:sec@example.com).\n\nLinks: [inline](https://a.example \"Title\"), [ref](https://r1.example), [collapsed](https://collapsed.example), [shortcut](https://shortcut.example \"single quoted title\").\n\nCode spans: `` `backticks` inside ``, ` leading space`, `a|b`.\n\n````markdown\nFour-backtick fence containing a fence:\n```js\nconsole.log(\"nested\")\n```\n````\n\n```\ntilde fence with no language\n```\n\nTable without leading/trailing pipes:\n\nCol A | Col B | Col C :-- | :-: | --: left | center | right `x|y` | a | b | **bold**\n\nTable with uneven padding:\n\n|a|b| |-|-| |1|2| |  3  |    4|\n\nBlockquote with lazy continuation:\n\n> quoted line one continued lazily\n>\n> > nested quote\n\nHorizontal rules in three styles:\n\n---\n\n---\n\n---\n\nThematic break vs setext ambiguity:\n\nParagraph\n\n---\n\nFinal line without trailing newline",
+      "expected": "Edge case torture test\n======================\n\nSetext H2\n---------\n\n#Not a heading (no space)\n# ATX heading with closing hashes #\n##   Extra spaces heading\n\n*Star emphasis* and _underscore emphasis_, **star strong** and __underscore strong__, ***both***.\n\nLists with different markers:\n\n* star item\n* star item\n\n- dash item\n- dash item\n\n+ plus item\n+ plus item\n\nLoose list:\n\n- item one\n\n- item two\n\nOrdered starting at 7 with paren:\n\n7) seven\n8) eight\n\nOrdered with all ones:\n\n1. one\n1. two\n1. three\n\nNested four-space indent:\n\n- parent\n    - child with 4 spaces\n        - grandchild\n\nTight list followed by paragraph\n- a\n- b\nText right after list (lazy continuation).\n\nHard breaks: two spaces  \nbackslash\\\nend.\n\nTrailing spaces on this line   \nTab\tinside\ttext.\n\nHTML inline: <kbd>Ctrl</kbd>+<kbd>C</kbd>, <mark>highlight</mark>, <br> and <sup>1</sup>.\n\nEntities: &copy; &amp; &lt;tag&gt; &#8212; &#x2014; &nbsp;.\n\nAutolinks: <https://example.com> and bare https://example.org/path?q=1&r=2 and email <sec@example.com>.\n\nLinks: [inline](https://a.example \"Title\"), [ref][r1], [collapsed][], [shortcut].\n\n[r1]: https://r1.example\n[collapsed]: https://collapsed.example\n[shortcut]: <https://shortcut.example> 'single quoted title'\n\nCode spans: `` `backticks` inside ``, ` leading space`, `a|b`.\n\n````markdown\nFour-backtick fence containing a fence:\n```js\nconsole.log(\"nested\")\n```\n````\n\n~~~~\ntilde fence with no language\n~~~~\n\nTable without leading/trailing pipes:\n\nCol A | Col B | Col C\n:-- | :-: | --:\nleft | center | right\n`x|y` | a \\| b | **bold**\n\nTable with uneven padding:\n\n|a|b|\n|-|-|\n|1|2|\n|  3  |    4|\n\nBlockquote with lazy continuation:\n> quoted line one\ncontinued lazily\n> > nested quote\n\nHorizontal rules in three styles:\n\n***\n___\n- - -\n\nThematic break vs setext ambiguity:\n\nParagraph\n***\n\nFinal line without trailing newline"
+    },
+    {
+      "case_id": "t2:clean-room:save-nested",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "1. Outer\n   * inner amber\n     * drift",
+      "expected": "1. Outer\n   - inner amber\n     - drift\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-nested",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "1. Outer\n   * inner silver\n     * drift",
+      "expected": "1. Outer\n   - inner silver\n     - drift\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-escape",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "A \\*quiet\\* amber.\n\n---",
+      "expected": "A \\*quiet\\* amber.\n\n---\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-escape",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "A \\*quiet\\* silver.\n\n---",
+      "expected": "A \\*quiet\\* silver.\n\n---\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-fence",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "Before\n\n````txt\nuse ``` then amber\n````\n\nAfter",
+      "expected": "Before\n\n````txt\nuse ``` then amber\n````\n\nAfter\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-fence",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "Before\n\n````txt\nuse ``` then silver\n````\n\nAfter",
+      "expected": "Before\n\n````txt\nuse ``` then silver\n````\n\nAfter\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-table",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "| Hull | Mark | | :--- | ---: | | sea|sky | amber | | bay | calm |",
+      "expected": "| Hull | Mark |\n| :--- | ---: |\n| sea\\|sky | amber |\n| bay | calm |\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-table",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "| Hull | Mark | | :--- | ---: | | sea|sky | silver | | bay | calm |",
+      "expected": "| Hull | Mark |\n| :--- | ---: |\n| sea\\|sky | silver |\n| bay | calm |\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-tasks",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "* \\[X\\] Chart\n* \\[ \\] amber\n  * \\[x\\] below",
+      "expected": "- [X] Chart\n- [ ] amber\n  - [x] below\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-tasks",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "* \\[X\\] Chart\n* \\[ \\] silver\n  * \\[x\\] below",
+      "expected": "- [X] Chart\n- [ ] silver\n  - [x] below\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-quote",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "> Log\n>\n> > amber tide",
+      "expected": "> Log\n>\n> > amber\n> tide\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-quote",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "> Log\n>\n> > silver tide",
+      "expected": "> Log\n>\n> > silver\n> tide\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-frontmatter",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "---\n\n## title: \"Tide\" port: west\n\namber",
+      "expected": "---\ntitle: \"Tide\"\nport: west\n---\n\namber\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-frontmatter",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "---\n\n## title: \"Tide\" port: west\n\nsilver",
+      "expected": "---\ntitle: \"Tide\"\nport: west\n---\n\nsilver\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-reference",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "[amber](/dock \"Harbour\")",
+      "expected": "[amber][bay]\n\n[bay]: /dock \"Harbour\"\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-reference",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "[silver](/dock \"Harbour\")",
+      "expected": "[silver][bay]\n\n[bay]: /dock \"Harbour\"\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-unicode",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "港口 👩🏽‍🔬\n\n潮汐 amber ⚓",
+      "expected": "港口 👩🏽‍🔬\n\n潮汐 amber ⚓\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-unicode",
+      "status": "failed",
+      "reason": "Markdown bytes differ",
+      "actual": "港口 👩🏽‍🔬\n\n潮汐 银 ⚓",
+      "expected": "港口 👩🏽‍🔬\n\n潮汐 银 ⚓\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-crlf",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "Port\n\n* amber\n* west",
+      "expected": "Port\r\n\r\n- amber\r\n- west\r\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-crlf",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "Port\n\n* silver\n* west",
+      "expected": "Port\r\n\r\n- silver\r\n- west\r\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-trailing",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "Up\\\ndown amber\\\nend",
+      "expected": "Up  \ndown amber  \nend\n"
+    },
+    {
+      "case_id": "t2:clean-room:edit-trailing",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "Up\\\ndown silver\\\nend",
+      "expected": "Up  \ndown silver  \nend\n"
+    },
+    {
+      "case_id": "t2:clean-room:save-no-final-lf",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "# Header\n\namber",
+      "expected": "Header\n======\n\namber"
+    },
+    {
+      "case_id": "t2:clean-room:edit-no-final-lf",
+      "status": "failed",
+      "reason": "Unrelated source lines changed",
+      "actual": "# Header\n\nsilver",
+      "expected": "Header\n======\n\nsilver"
+    }
+  ],
+  "known_divergence_hits": [],
+  "metrics": {
+    "byte_exact_rate": 0.03225806451612903,
+    "idempotency_rate": 0.9354838709677419,
+    "unrelated_lines_preserved_rate": 0.06451612903225806,
+    "semantic_equiv_rate": 0.6774193548387096
+  }
+}

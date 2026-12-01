@@ -1,0 +1,654 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://markdown-bench.invalid/schemas/case.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ]
+    },
+    "subtrack": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dedup_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dialect": {
+      "type": "string",
+      "enum": [
+        "commonmark",
+        "gfm",
+        "ofm",
+        "myst",
+        "mdx",
+        "pandoc",
+        "mmd",
+        "agnostic"
+      ]
+    },
+    "required_features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "md->html",
+        "html->md",
+        "md->md:format",
+        "md->md:roundtrip",
+        "md->edit->md"
+      ]
+    },
+    "equivalence_mode": {
+      "type": "string",
+      "enum": [
+        "html_semantic",
+        "byte_exact",
+        "canonical_idempotent",
+        "ast_semantic",
+        "lossy_contract"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "upstream_repo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upstream_commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "upstream_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clean_room": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "upstream_repo",
+        "upstream_commit",
+        "upstream_path",
+        "upstream_id",
+        "license",
+        "clean_room"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "clean_room": {
+              "const": true
+            },
+            "upstream_repo": {
+              "type": "null"
+            },
+            "upstream_commit": {
+              "type": "null"
+            },
+            "license": {
+              "const": "MIT"
+            }
+          }
+        },
+        {
+          "properties": {
+            "clean_room": {
+              "const": false
+            },
+            "upstream_repo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "upstream_commit": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "markdown": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        },
+        "edit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "replacement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "replacement"
+          ]
+        }
+      },
+      "required": []
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "html": {
+          "type": "string"
+        },
+        "markdown": {
+          "type": "string"
+        },
+        "semantic_html": {
+          "type": "string"
+        },
+        "preserve_unchanged_lines": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    },
+    "options": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "track",
+    "subtrack",
+    "dedup_key",
+    "dialect",
+    "required_features",
+    "direction",
+    "equivalence_mode",
+    "provenance",
+    "section",
+    "title",
+    "input",
+    "expected",
+    "options",
+    "notes"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "md->html"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "markdown": {}
+            },
+            "required": [
+              "markdown"
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "html": {}
+                },
+                "required": [
+                  "html"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "semantic_html": {}
+                },
+                "required": [
+                  "semantic_html"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "html->md"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "html": {}
+            },
+            "required": [
+              "html"
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "markdown": {}
+                },
+                "required": [
+                  "markdown"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "semantic_html": {}
+                },
+                "required": [
+                  "semantic_html"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "md->md:format"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "markdown": {}
+            },
+            "required": [
+              "markdown"
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "markdown": {}
+                },
+                "required": [
+                  "markdown"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "semantic_html": {}
+                },
+                "required": [
+                  "semantic_html"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "md->md:roundtrip"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "markdown": {}
+            },
+            "required": [
+              "markdown"
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "markdown": {}
+                },
+                "required": [
+                  "markdown"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "semantic_html": {}
+                },
+                "required": [
+                  "semantic_html"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "md->edit->md"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "markdown": {},
+              "edit": {}
+            },
+            "required": [
+              "markdown",
+              "edit"
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "markdown": {}
+                },
+                "required": [
+                  "markdown"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "semantic_html": {}
+                },
+                "required": [
+                  "semantic_html"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "md->html"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "equivalence_mode": {
+            "type": "string",
+            "enum": [
+              "html_semantic",
+              "byte_exact"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "md->html"
+          },
+          "equivalence_mode": {
+            "const": "byte_exact"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "type": "object",
+            "properties": {
+              "html": {}
+            },
+            "required": [
+              "html"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "not": {
+              "const": "md->html"
+            }
+          },
+          "equivalence_mode": {
+            "type": "string",
+            "enum": [
+              "byte_exact",
+              "canonical_idempotent",
+              "ast_semantic"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "type": "object",
+            "properties": {
+              "markdown": {}
+            },
+            "required": [
+              "markdown"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "track": {
+            "const": "T1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "direction": {
+            "const": "md->html"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "track": {
+            "const": "T2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "direction": {
+            "not": {
+              "const": "md->html"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "html->md"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "not": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {}
+                  },
+                  "required": [
+                    "markdown"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "edit": {}
+                  },
+                  "required": [
+                    "edit"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "not": {
+              "const": "html->md"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "not": {
+              "type": "object",
+              "properties": {
+                "html": {}
+              },
+              "required": [
+                "html"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "not": {
+              "const": "md->edit->md"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "not": {
+              "type": "object",
+              "properties": {
+                "edit": {}
+              },
+              "required": [
+                "edit"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

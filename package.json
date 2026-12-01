@@ -1,0 +1,57 @@
+{
+  "name": "markdown-bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "corpora:sync": "tsx src/corpora/cli.ts sync",
+    "corpora:build": "tsx src/corpora/cli.ts build",
+    "audit:licenses": "tsx src/corpora/cli.ts audit",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "bench": "node bin/bench.mjs",
+    "bench:t1": "node bin/bench.mjs run --track T1 --adapter all --out results/t1",
+    "bench:t2": "node bin/bench.mjs run --track T2 --adapter all --out results/t2",
+    "bench:all": "node bin/bench.mjs run --track all --adapter all --out results/phase1",
+    "check": "npm run typecheck && npm run audit:licenses && npm test"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.1",
+    "@tiptap/markdown": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "commonmark": "0.31.2",
+    "entities": "6.0.1",
+    "markdown-it": "15.0.3",
+    "marked": "18.4.0",
+    "micromark": "4.0.3",
+    "micromark-extension-gfm": "3.0.0",
+    "parse5": "7.3.0",
+    "parse5-sax-parser": "7.0.0",
+    "prettier": "3.10.1",
+    "prosemirror-markdown": "1.14.0",
+    "rehype-stringify": "10.0.1",
+    "remark-frontmatter": "5.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "remark-stringify": "11.0.0",
+    "turndown": "7.2.5",
+    "unified": "11.0.5",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "bin": {
+    "bench": "bin/bench.mjs"
+  }
+}

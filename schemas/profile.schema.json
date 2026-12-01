@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://markdown-bench.invalid/schemas/profile.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "parser",
+        "formatter",
+        "html2md",
+        "editor_serializer",
+        "interactive_editor"
+      ]
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "dialect": {
+      "type": "string",
+      "enum": [
+        "commonmark",
+        "gfm",
+        "ofm",
+        "myst",
+        "mdx",
+        "pandoc",
+        "mmd",
+        "agnostic"
+      ]
+    },
+    "supported_features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "equivalence_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "html_semantic",
+          "byte_exact",
+          "canonical_idempotent",
+          "ast_semantic",
+          "lossy_contract"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "roundtrip_policy": {
+      "type": "string",
+      "enum": [
+        "lossless_source",
+        "canonical_format",
+        "semantic_ast",
+        "lossy_declared",
+        "n/a"
+      ]
+    },
+    "known_divergences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "case_id",
+          "reason",
+          "category"
+        ]
+      }
+    }
+  },
+  "required": [
+    "adapter_id",
+    "name",
+    "version",
+    "package_name",
+    "category",
+    "tracks",
+    "dialect",
+    "supported_features",
+    "equivalence_modes",
+    "roundtrip_policy",
+    "known_divergences"
+  ]
+}

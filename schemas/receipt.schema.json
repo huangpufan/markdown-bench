@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://markdown-bench.invalid/schemas/receipt.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "benchmark_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "corpus_digest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arch": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "node_version",
+        "platform",
+        "arch"
+      ]
+    },
+    "adapter": {
+      "$ref": "profile.schema.json"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "overall": {
+          "$ref": "#/definitions/counts"
+        },
+        "per_track": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/counts"
+          }
+        },
+        "per_subtrack": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/counts"
+          }
+        }
+      },
+      "required": [
+        "overall",
+        "per_track",
+        "per_subtrack"
+      ]
+    },
+    "accepted": {
+      "type": "boolean"
+    },
+    "rejection_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "byte_exact_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "idempotency_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "semantic_equiv_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unrelated_lines_preserved_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "byte_exact_rate",
+        "idempotency_rate",
+        "semantic_equiv_rate",
+        "unrelated_lines_preserved_rate"
+      ]
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "errored",
+              "timed_out",
+              "skipped"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "string"
+          },
+          "actual": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "status",
+          "reason"
+        ]
+      }
+    },
+    "known_divergence_hits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "string"
+          },
+          "actual": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "reason",
+          "category",
+          "expected",
+          "actual"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "timestamp_utc",
+    "benchmark_version",
+    "corpus_digest_sha256",
+    "runtime",
+    "adapter",
+    "summary",
+    "accepted",
+    "rejection_reasons",
+    "metrics",
+    "failures",
+    "known_divergence_hits"
+  ],
+  "definitions": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "universe_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "declared_applicable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "executed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed_strict": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "known_divergence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timed_out": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "strict_pass_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "universe_total",
+        "declared_applicable",
+        "executed",
+        "passed_strict",
+        "known_divergence",
+        "failed",
+        "errored",
+        "timed_out",
+        "skipped",
+        "coverage_rate",
+        "strict_pass_rate"
+      ]
+    }
+  }
+}
