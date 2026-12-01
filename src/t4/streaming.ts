@@ -8,27 +8,32 @@ import { percentile, streamArms } from './types.js';
 export const chunkSize = 24;
 type Sample = { ms: number; html: string };
 
-// The trace grammar uses column-zero triple backtick fences with a one-word language.
 function openBody(prefix: string) {
-  let bodyStart: number | null = null;
-  for (const match of prefix.matchAll(/^```(\w*)[ \t]*(\n|$)/gm)) {
-    if (bodyStart === null && match[2]) bodyStart = match.index + match[0].length;
-    else if (!match[1]) bodyStart = null;
+  let fence = '', bodyStart = 0;
+  for (const match of prefix.matchAll(/^ {0,3}(`{3,}|~{3,})([^\n]*)(?:\n|$)/gm)) {
+    const [, marker, info] = match;
+    if (fence) {
+      if (marker.startsWith(fence) && !info.trim()) fence = '';
+    } else if (!(marker[0] === '`' && info.includes('`'))) {
+      fence = marker;
+      bodyStart = match.index + match[0].length;
+    }
   }
-  return bodyStart === null ? '' : prefix.slice(bodyStart);
+  return fence ? prefix.slice(bodyStart) : '';
 }
 
 // Count only markup already present in the preceding prefix that became hidden in this step.
 function collapseAllowance(prefix: string, previousEnd: number) {
   let allowance = 0;
-  for (const match of prefix.matchAll(/\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^()\s]+\)/g)) {
+  for (const match of prefix.matchAll(/(?<!\\)(?:(\*\*|__|\*|_|`)(?!\s)[^*_\x60\n]+?(?<!\s)\1|\[[^\]\n]+\]\([^()\s]+\))/g)) {
     const end = match.index + match[0].length;
     if (end <= previousEnd || match.index >= previousEnd) continue;
-    if (match[0].startsWith('**')) {
-      allowance += Math.min(2, previousEnd - match.index) + Math.max(0, previousEnd - (end - 2));
+    if (match[1]) {
+      const width = match[1].length;
+      allowance += Math.min(width, previousEnd - match.index) + Math.max(0, previousEnd - (end - width));
     } else {
       const bracket = match.index + match[0].indexOf(']');
-      allowance += 1 + Math.max(0, previousEnd - bracket);
+      allowance += 1 + Array.from(prefix.slice(bracket, previousEnd)).length;
     }
   }
   return allowance;

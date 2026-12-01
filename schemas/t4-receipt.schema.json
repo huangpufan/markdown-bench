@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Wave 1C T4 measurement receipt",
+  "title": "T4 measurement receipt",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -50,6 +50,7 @@
     "corpus_sha256": {
       "$ref": "#/definitions/digest"
     },
+    "jotmori_source_sha256": { "$ref": "#/definitions/digest" },
     "pathological": {
       "type": "object",
       "additionalProperties": false,
@@ -64,10 +65,10 @@
         "classes_tested": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 16
+          "maximum": 25
         },
         "classes_planned": {
-          "const": 16
+          "enum": [16, 25]
         },
         "deadline_ms": {
           "const": 500
@@ -86,7 +87,7 @@
             "$ref": "#/definitions/stressEngine"
           },
           "minItems": 7,
-          "maxItems": 7
+          "maxItems": 8
         }
       }
     },
@@ -96,7 +97,7 @@
         "$ref": "#/definitions/security"
       },
       "minItems": 12,
-      "maxItems": 12
+      "maxItems": 13
     },
     "performance": {
       "type": "array",
@@ -104,7 +105,7 @@
         "$ref": "#/definitions/perf"
       },
       "minItems": 33,
-      "maxItems": 33
+      "maxItems": 36
     },
     "streaming": {
       "type": "array",
@@ -112,7 +113,110 @@
         "$ref": "#/definitions/stream"
       },
       "minItems": 25,
-      "maxItems": 25
+      "maxItems": 66
+    }
+  },
+  "if": {"properties": {"jotmori_source_sha256": {}}, "required": ["jotmori_source_sha256"]},
+  "then": {
+    "properties": {
+      "pathological": {
+        "type": "object",
+        "properties": {
+          "classes_planned": {"const": 25},
+          "classes_tested": {"type": "integer", "maximum": 25},
+          "stress_engines": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "properties": {
+                "total": {"const": 25},
+                "classes": {"type": "array", "minItems": 25, "maxItems": 25}
+              }
+            }
+          }
+        }
+      },
+      "security": {
+        "type": "array",
+        "minItems": 13,
+        "maxItems": 13,
+        "items": {
+          "type": "object",
+          "properties": {
+            "controls": {"type": "array", "minItems": 9, "maxItems": 9},
+            "xss_required": {"const": 48},
+            "xss_tested": {"type": "integer", "maximum": 48}
+          }
+        }
+      },
+      "performance": {"type": "array", "minItems": 36, "maxItems": 36},
+      "streaming": {"type": "array", "minItems": 66, "maxItems": 66}
+    }
+  },
+  "else": {
+    "properties": {
+      "pathological": {
+        "type": "object",
+        "properties": {
+          "classes_planned": {"const": 16},
+          "classes_tested": {"type": "integer", "maximum": 16},
+          "stress_engines": {
+            "type": "array",
+            "minItems": 7,
+            "maxItems": 7,
+            "items": {
+              "type": "object",
+              "properties": {
+                "total": {"const": 16},
+                "classes": {"type": "array", "minItems": 16, "maxItems": 16},
+                "pipeline": {"not": {"const": "jotmori-safe"}}
+              }
+            }
+          }
+        }
+      },
+      "security": {
+        "type": "array",
+        "minItems": 12,
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "properties": {
+            "controls": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "properties": {"id": {"enum": ["link", "emphasis", "code", "table", "task", "quote"]}}
+              }
+            },
+            "xss_required": {"const": 28},
+            "xss_tested": {"type": "integer", "maximum": 28},
+            "pipeline": {"not": {"const": "jotmori-safe"}}
+          }
+        }
+      },
+      "performance": {
+        "type": "array",
+        "minItems": 33,
+        "maxItems": 33,
+        "items": {"type": "object", "properties": {"pipeline": {"not": {"const": "jotmori-safe"}}}}
+      },
+      "streaming": {
+        "type": "array",
+        "minItems": 25,
+        "maxItems": 25,
+        "items": {
+          "type": "object",
+          "properties": {
+            "arm": {"not": {"const": "jotmori-safe"}},
+            "trace": {"enum": ["typed-cache", "comparison", "plan", "quoted-guide", "cn-budget"]}
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -143,7 +247,8 @@
         "marked-dompurify",
         "remark-sanitize",
         "markdown-it-safe",
-        "micromark-safe"
+        "micromark-safe",
+        "jotmori-safe"
       ]
     },
     "pipeline": {
@@ -159,7 +264,8 @@
         "remark-sanitize",
         "markdown-it-safe",
         "micromark-safe",
-        "commonmark-safe"
+        "commonmark-safe",
+        "jotmori-safe"
       ]
     },
     "gate": {
@@ -187,14 +293,14 @@
       "additionalProperties": false,
       "required": ["pipeline", "passed", "total", "timeouts", "errors", "max_ms", "superlinear_warnings", "classes"],
       "properties": {
-        "pipeline": { "$ref": "#/definitions/engine" },
+        "pipeline": { "anyOf": [{ "$ref": "#/definitions/engine" }, { "const": "jotmori-safe" }] },
         "passed": { "type": "integer", "minimum": 0 },
-        "total": { "const": 16 },
+        "total": { "enum": [16, 25] },
         "timeouts": { "type": "integer", "minimum": 0 },
         "errors": { "type": "integer", "minimum": 0 },
         "max_ms": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
         "superlinear_warnings": { "type": "array", "items": { "type": "string" } },
-        "classes": { "type": "array", "items": { "$ref": "#/definitions/stressClass" }, "minItems": 16, "maxItems": 16 }
+        "classes": { "type": "array", "items": { "$ref": "#/definitions/stressClass" }, "minItems": 16, "maxItems": 25 }
       }
     },
     "scaleSample": {
@@ -349,7 +455,7 @@
                   "code",
                   "table",
                   "task",
-                  "quote"
+                  "quote", "heading", "strikethrough", "safe-image"
                 ]
               },
               "preserved": {
@@ -358,7 +464,7 @@
             }
           },
           "minItems": 6,
-          "maxItems": 6
+          "maxItems": 9
         },
         "benign_preserved_rate": {
           "type": "number",
@@ -368,10 +474,10 @@
         "xss_tested": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 28
+          "maximum": 48
         },
         "xss_required": {
-          "const": 28
+          "enum": [28, 48]
         },
         "xss_blocked_rate": {
           "anyOf": [
@@ -487,7 +593,7 @@
             "markdown-it-default",
             "micromark-gfm",
             "remark-gfm",
-            "remend-marked"
+            "remend-marked", "jotmori-safe"
           ]
         },
         "trace": {
@@ -496,7 +602,8 @@
             "comparison",
             "plan",
             "quoted-guide",
-            "cn-budget"
+            "cn-budget",
+            "tilde-fence-trace", "emphasis-inline-trace", "math-formula-trace", "partial-html-tag-trace", "handover", "ridge-radio"
           ]
         },
         "chunk_chars": {

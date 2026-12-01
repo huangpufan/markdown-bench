@@ -1,5 +1,7 @@
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { execFileSync } from 'node:child_process';
+import { closeSync, mkdtempSync, openSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { setImmediate } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../core/digest.js';
@@ -83,18 +85,30 @@ if (process.argv[1] === file && process.argv[2] === 'sample') {
   process.stdout.write(JSON.stringify(result));
 }
 
+export function isolatedPerfSample(pipeline: Pipeline, size: DocumentSize): Awaited<ReturnType<typeof measureSize>> {
+  // The runner measures one child at a time. A regular file also works on hosts
+  // that disallow the socket pairs used for child_process output pipes.
+  const dir = mkdtempSync(join(tmpdir(), 't4-perf-'));
+  try {
+    const path = join(dir, 'sample.json');
+    const fd = openSync(path, 'wx');
+    try {
+      execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', file, 'sample', pipeline, size],
+        { stdio: ['ignore', fd, 'inherit'] });
+    } finally { closeSync(fd); }
+    const row = JSON.parse(readFileSync(path, 'utf8'));
+    if (row.pipeline !== pipeline || row.size !== size) throw new Error('Performance subprocess mismatch');
+    return row;
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 export async function runPerf(gates: Map<Pipeline, Gate>) {
   const rows: PerfRow[] = [];
   for (const pipeline of [...engines, ...production]) {
     const gate = gates.get(pipeline);
     if (!gate) throw new Error(`Missing gate for ${pipeline}`);
     for (const size of Object.keys(plan) as DocumentSize[]) {
-      const { stdout } = await promisify(execFile)(process.execPath, [
-        '--expose-gc', '--import', 'tsx', file, 'sample', pipeline, size
-      ]);
-      const row = JSON.parse(stdout);
-      if (row.pipeline !== pipeline || row.size !== size) throw new Error('Performance subprocess mismatch');
-      rows.push({ ...row, security_gate_pass: gate });
+      rows.push({ ...isolatedPerfSample(pipeline, size), security_gate_pass: gate });
     }
     console.log(`Throughput complete for ${pipeline}`);
   }

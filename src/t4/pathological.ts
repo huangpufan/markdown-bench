@@ -1,6 +1,6 @@
 import { Worker, parentPort, workerData } from 'node:worker_threads';
 import control from '../../corpora/clean-room/t4-pathological.json' with { type: 'json' };
-import { engines, type Engine, type StreamArm } from './types.js';
+import { engines, stressPipelines, type Engine, type StreamArm } from './types.js';
 import { sha256 } from '../core/digest.js';
 
 // tsx registers the TypeScript entry inside each new Node worker.
@@ -78,6 +78,22 @@ export function buildPathologicalInput(spec: PathologicalSpec, n: number): strin
         '\n\n' + Array.from({ length: Math.min(n, 200) }, (_, i) => `[x${i}][missing${i}]`).join(' ');
     case 'pipe-table':
       return '| a | b | c |\n| --- | --- | --- |\n' + '| 1 | 2 | 3 |\n'.repeat(n);
+    case 'wide-table': {
+      const columns = Array.from({ length: n }, (_, i) => 'c' + i).join(' | ');
+      const values = Array.from({ length: n }, (_, i) => String(i)).join(' | ');
+      return `| ${columns} |\n${'| --- '.repeat(n)}|\n| ${values} |\n| ${values} |\n`;
+    }
+    case 'domains':
+      return Array.from({ length: n }, (_, i) => `www.station${i}.example.org `).join('');
+    case 'footnotes': {
+      const refs = Array.from({ length: n }, (_, i) => `[^f${i}]`);
+      return refs.join(' ') + '\n\n' + refs.filter((_, i) => i % 2 === 0)
+        .map(ref => `${ref}: Station note`).join('\n');
+    }
+    case 'open-attributes':
+      return '<a ' + Array.from({ length: n }, (_, i) => `data-c${i}="y"`).join(' ');
+    case 'nested-links':
+      return '['.repeat(n) + 'station' + '](guide)'.repeat(n);
     case 'autolink-parens':
       return 'https://example.org/' + '('.repeat(n) + 'x' + ')'.repeat(n);
     case 'setext-underline':
@@ -89,7 +105,7 @@ export function buildPathologicalInput(spec: PathologicalSpec, n: number): strin
 
 export async function runPathologicalClasses(deadline = 500) {
   const rows = [];
-  for (const pipeline of engines) {
+  for (const pipeline of stressPipelines) {
     let passed = 0;
     let timeouts = 0;
     let errors = 0;

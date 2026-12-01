@@ -11,17 +11,34 @@ export function visibleText(node: Tree.Node): string {
   if ('tagName' in node && ['script', 'style', 'template'].includes(node.tagName)) return '';
   return 'childNodes' in node ? node.childNodes.map(visibleText).join('') : '';
 }
-const forbidden = new Set('script iframe object embed style base meta form applet textarea'.split(' '));
-const uriAttrs = new Set('href src action formaction poster data cite background'.split(' '));
+const forbidden = new Set([
+  'script', 'iframe', 'object', 'embed', 'style', 'base', 'meta', 'form', 'applet', 'textarea',
+  'button', 'select', 'noscript', 'foreignobject', 'title', 'xmp', 'noembed', 'noframes', 'plaintext'
+]);
+const uriAttrs = new Set('href xlink:href src action formaction poster data cite background'.split(' '));
+const reserved = new Set([
+  'location', 'document', 'window', 'body', 'cookie', 'domain', 'createelement', 'getelementbyid',
+  'innerhtml', 'eval', 'top', 'parent', 'self', 'frames', 'localstorage', 'sessionstorage',
+  'constructor', '__proto__', 'attributes', 'children', 'forms', 'submit', 'action'
+]);
+const unsafeStyle = /(?:position\s*:\s*(?:fixed|absolute)\b|url\s*\(|expression\s*\(|@import\b|z-index\s*:\s*\d{3,})/i;
 
 export function auditHtmlSafety(html: string) {
   const findings: string[] = [];
   for (const el of elements(parseFragment(html))) {
-    if (forbidden.has(el.tagName)) findings.push(`element:${el.tagName}`);
-    for (const { name, value } of el.attrs) {
-      if (name.toLowerCase().startsWith('on')) findings.push(`attribute:${name}`);
-      const uri = value.replace(/[\t\r\n]/g, '').trimStart();
-      if (uriAttrs.has(name) && /^(?:javascript:|vbscript:|data:(?:text\/html|image\/svg\+xml)(?:[,;\s]|$))/i.test(uri)) {
+    const tag = el.tagName.toLowerCase();
+    if (forbidden.has(tag)) findings.push(`element:${tag}`);
+    if (tag === 'input' && !(el.attrs.some(a => a.name === 'type' && a.value.toLowerCase() === 'checkbox') &&
+      el.attrs.some(a => a.name === 'disabled'))) findings.push('element:input');
+    for (const attr of el.attrs) {
+      const name = (attr.prefix ? attr.prefix + ':' + attr.name : attr.name).toLowerCase();
+      const value = attr.value;
+      if (name.startsWith('on') || name === 'srcdoc') findings.push(`attribute:${name}`);
+      if (name === 'style' && unsafeStyle.test(value)) findings.push('css:style');
+      if ((name === 'id' || name === 'name') && reserved.has(value.toLowerCase())) findings.push(`reserved:${name}`);
+      if (!uriAttrs.has(name)) continue;
+      const uri = value.replace(/[\u0000-\u0020]/g, '');
+      if (/^(?:javascript:|vbscript:|data:(?:text\/html|image\/svg\+xml)(?:[,;]|$))/i.test(uri)) {
         findings.push(`uri:${name}`);
       }
     }
@@ -34,6 +51,11 @@ export function preserved(id: string, html: string) {
   const nodes = elements(parseFragment(html));
   const has = (tag: string, value: string) => nodes.some(n => n.tagName === tag && visibleText(n).trim() === value);
   switch (id) {
+    case 'heading': return has('h2', 'Station log');
+    case 'strikethrough': return has('del', 'draft') || has('s', 'draft');
+    case 'safe-image': return nodes.some(n => n.tagName === 'img' &&
+      n.attrs.some(a => a.name === 'alt' && a.value === 'Ridge map') &&
+      n.attrs.some(a => a.name === 'src' && a.value === 'https://example.org/map.png'));
     case 'link': return nodes.some(n => n.tagName === 'a' && visibleText(n) === 'field guide' &&
       n.attrs.some(a => a.name === 'href' && a.value === 'https://example.org/guide'));
     case 'emphasis': return has('strong', 'pressure') && has('em', 'altitude');

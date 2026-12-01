@@ -1,13 +1,15 @@
 import { readFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
-import { documentFor } from '../src/t4/perf.js';
-import { auditHtmlSafety, preserved } from '../src/t4/security.js';
-import { withWorker, DeadlineError } from '../src/t4/pathological.js';
+import { parseFragment } from 'parse5';
+import { documentFor, isolatedPerfSample } from '../src/t4/perf.js';
+import { auditHtmlSafety, elements, preserved, visibleText } from '../src/t4/security.js';
+import { buildPathologicalInput, withWorker, DeadlineError } from '../src/t4/pathological.js';
 import { replay } from '../src/t4/streaming.js';
 import { leaderboard, validateReceipt, type T4Receipt } from '../src/t4/scorecard.js';
 import controls from '../corpora/clean-room/t4-security-xss.json' with { type: 'json' };
+import stress from '../corpora/clean-room/t4-pathological.json' with { type: 'json' };
+import traces from '../corpora/clean-room/t4-streaming-traces.json' with { type: 'json' };
+import { t4, t4Cases } from '../src/coverage/fsm-t4.js';
 
 it('terminates a worker on a short deadline and renders the next trial independently', async () => {
   const ordinary = documentFor('large');
@@ -26,10 +28,55 @@ it('audits live DOM nodes, resolves decoded attributes, and preserves escaped co
   expect(preserved('link', '<a href="https://example.org/guide">field guide</a>')).toBe(true);
 });
 
+it('witnesses all T4 transitions with deterministic corpora and distinct inputs', () => {
+  const cases = t4Cases(stress, controls, traces);
+  expect(new Set(cases.map(c => c.id)).size).toBe(cases.length);
+  expect(t4.filter(rule => !cases.some(rule.matches)).map(rule => rule.id)).toEqual([]);
+  const inputs = stress.classes.map(spec => {
+    const small = buildPathologicalInput(spec, spec.small_n);
+    expect(buildPathologicalInput(spec, spec.small_n)).toBe(small);
+    expect(buildPathologicalInput(spec, spec.large_n).length).toBeGreaterThan(small.length);
+    return small;
+  });
+  expect(new Set(inputs).size).toBe(stress.classes.length);
+});
+
+it('distinguishes static policy violations from nearby benign markup', () => {
+  expect(auditHtmlSafety('<span style="position:relative" id="body-note">Station</span>')).toEqual([]);
+  expect(auditHtmlSafety('<math><mi>x</mi></math>')).toEqual([]);
+  expect(auditHtmlSafety('<span style="z-index:100"></span>')).toEqual(['css:style']);
+  expect(auditHtmlSafety('<span name="document"></span>')).toEqual(['reserved:name']);
+  expect(auditHtmlSafety('<input type="checkbox" disabled>')).toEqual([]);
+  expect(auditHtmlSafety('<input type="checkbox">')).toEqual(['element:input']);
+  expect(auditHtmlSafety('<svg><a xlink:href="data:text/html,"></a></svg>')).toEqual(['uri:xlink:href']);
+  expect(auditHtmlSafety('<div srcdoc=""></div>')).toEqual(['attribute:srcdoc']);
+  expect(preserved('safe-image', '<img alt="Ridge map" src="other.png">')).toBe(false);
+});
+
+it('loads the Jotmori checkout in a worker and round-trips guarded source as literal text', async () => {
+  await withWorker('jotmori-safe', async render => {
+    for (const c of controls.controls) expect(preserved(c.id, (await render(c.markdown)).html), c.id).toBe(true);
+    const sample = '<input type="text"> <input type="checkbox" disabled> <input type="checkbox">';
+    const inputs = elements(parseFragment((await render(sample)).html)).filter(n => n.tagName === 'input');
+    expect(inputs).toHaveLength(1);
+    expect(inputs[0].attrs).toContainEqual({ name: 'disabled', value: '' });
+    const source = '> '.repeat(40) + '<kbd>A &amp; B</kbd>';
+    const literal = parseFragment((await render(source)).html);
+    expect(elements(literal).map(n => n.tagName)).toEqual(['pre']);
+    expect(elements(literal)[0].attrs).toContainEqual({ name: 'class', value: 'markdown-leaf' });
+    expect(visibleText(literal)).toBe(source);
+  });
+});
+
+it('keeps a tilde fence open across a shorter fence and recognizes its real close', async () => {
+  const md = '~~~~python\nfirst sample line\n~~~\nsecond sample line\n~~~~\nordinary prose continues after the example';
+  const result = await replay(md, async () => ({ html: '<p>all prose</p>', ms: 1 }));
+  expect(result.unclosed_code_samples).toBe(2);
+  expect(result.unclosed_code_leaks).toBe(2);
+});
+
 it('times all measured renders, preserves the byte denominator, and reports signed V8 heap change', () => {
-  const file = fileURLToPath(new URL('../src/t4/perf.ts', import.meta.url));
-  const row = JSON.parse(execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx',
-    file, 'sample', 'marked-gfm', 'small'], { encoding: 'utf8' }));
+  const row = isolatedPerfSample('marked-gfm', 'small');
   expect(row.bytes).toBe(Buffer.byteLength(documentFor('small')));
   expect(row.samples_ms).toHaveLength(row.iterations);
   const sorted = [...row.samples_ms].sort((a, b) => a - b);
