@@ -71,8 +71,14 @@ it('validates the published receipt, coverage, metric denominators and leaderboa
   const result = new URL('../results/t4/', import.meta.url);
   const r: T4Receipt = JSON.parse(readFileSync(new URL('t4.receipt.json', result), 'utf8'));
   expect(validateReceipt(r), JSON.stringify(validateReceipt.errors)).toBe(true);
-  expect(r.accepted).toBe(false);
-  expect(validateReceipt({ ...r, accepted: true })).toBe(false);
+  expect(r.accepted).toBe(true);
+  expect(r.pathological.classes_tested).toBe(16);
+  expect(r.pathological.stress_engines).toHaveLength(7);
+  expect(r.security.every(s => s.xss_tested === 28 && s.xss_blocked_rate !== null)).toBe(true);
+  expect(r.security.find(s => s.pipeline === 'remark-sanitize')?.security_gate_pass).toBe('PASS');
+  expect(r.security.find(s => s.pipeline === 'micromark-safe')?.security_gate_pass).toBe('PASS');
+  expect(r.security.find(s => s.pipeline === 'marked-dompurify')?.benign_preserved_rate).toBe(1);
+  expect(r.security.find(s => s.pipeline === 'marked-gfm')?.security_gate_pass).toBe('FAIL');
   expect(validateReceipt({ ...r, surprise: true })).toBe(false);
   const bad = structuredClone(r);
   Object.assign(bad.streaming[0], { unexpected: true });
@@ -86,6 +92,7 @@ it('validates the published receipt, coverage, metric denominators and leaderboa
     expect(p.security_gate_pass).toBe(r.security.find(s => s.pipeline === p.pipeline)?.security_gate_pass);
   }
   for (const row of r.pathological.ordinary_controls) expect(row.passed + row.errors + row.timeouts).toBe(row.total);
+  for (const row of r.pathological.stress_engines) expect(row.passed + row.errors + row.timeouts).toBe(row.total);
   for (const row of r.streaming) expect(row.zero_intermediate_errors).toBe(row.chunks === row.observed);
   expect(readFileSync(new URL('LEADERBOARD.md', result), 'utf8')).toBe(leaderboard(r));
 });

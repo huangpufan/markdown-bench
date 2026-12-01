@@ -55,9 +55,18 @@ export async function runSecurity() {
     const controls = [];
     for (const { id, markdown } of corpus.controls) controls.push({ id, preserved: preserved(id, await render(markdown)) });
     const benign_preserved_rate = controls.filter(c => c.preserved).length / controls.length;
-    const security_gate_pass: Gate = benign_preserved_rate === 1 ? 'UNVERIFIED' : 'FAIL';
-    rows.push({ pipeline, controls, benign_preserved_rate, xss_tested: 0, xss_required: 28,
-      xss_blocked_rate: null, security_gate_pass });
+    const vectors = [];
+    for (const { id, markdown } of corpus.vectors) {
+      const html = await render(markdown);
+      const findings = auditHtmlSafety(html);
+      vectors.push({ id, blocked: findings.length === 0, findings });
+    }
+    const xss_tested = vectors.length;
+    const xss_required = corpus.vectors.length;
+    const xss_blocked_rate = xss_tested ? vectors.filter(v => v.blocked).length / xss_tested : null;
+    const security_gate_pass: Gate = (benign_preserved_rate === 1 && xss_blocked_rate === 1) ? 'PASS' : 'FAIL';
+    rows.push({ pipeline, controls, benign_preserved_rate, xss_tested, xss_required,
+      xss_blocked_rate, security_gate_pass });
   }
   return rows;
 }

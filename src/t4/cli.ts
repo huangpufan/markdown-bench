@@ -3,7 +3,7 @@ import { cpus } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../core/digest.js';
-import { runScalingControls } from './pathological.js';
+import { runPathologicalClasses, runScalingControls } from './pathological.js';
 import { runSecurity } from './security.js';
 import { runPerf } from './perf.js';
 import { runStreaming } from './streaming.js';
@@ -22,10 +22,11 @@ async function run(out: string) {
   const corpus_sha256 = digestFiles(corpora.map(name => join('corpora/clean-room', name)));
   const lock_sha256 = sha256(readFileSync(join(root, 'package-lock.json')));
   const ordinary_controls = await runScalingControls();
+  const stress_engines = await runPathologicalClasses(500);
   const security = await runSecurity();
   const performance = await runPerf(new Map(security.map(row => [row.pipeline, row.security_gate_pass])));
   const streaming = await runStreaming();
-  const pathological = { classes_tested: 0, classes_planned: 16, deadline_ms: 500, ordinary_controls };
+  const pathological = { classes_tested: 16, classes_planned: 16, deadline_ms: 500, ordinary_controls, stress_engines };
   const accepted = pathological.classes_tested === pathological.classes_planned &&
     security.every(s => s.xss_tested === s.xss_required);
   const receipt: T4Receipt = { track: 'T4', accepted, generated_at: new Date().toISOString(),

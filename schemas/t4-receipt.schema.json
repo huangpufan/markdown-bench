@@ -23,7 +23,7 @@
       "const": "T4"
     },
     "accepted": {
-      "const": false
+      "type": "boolean"
     },
     "generated_at": {
       "type": "string",
@@ -57,11 +57,14 @@
         "classes_tested",
         "classes_planned",
         "deadline_ms",
-        "ordinary_controls"
+        "ordinary_controls",
+        "stress_engines"
       ],
       "properties": {
         "classes_tested": {
-          "const": 0
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
         },
         "classes_planned": {
           "const": 16
@@ -73,6 +76,14 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/scaling"
+          },
+          "minItems": 7,
+          "maxItems": 7
+        },
+        "stress_engines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/stressEngine"
           },
           "minItems": 7,
           "maxItems": 7
@@ -153,9 +164,38 @@
     },
     "gate": {
       "enum": [
-        "UNVERIFIED",
-        "FAIL"
+        "PASS",
+        "FAIL",
+        "UNVERIFIED"
       ]
+    },
+    "stressClass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "small_ms", "large_ms", "scaling_ratio", "superlinear_warning"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["passed", "timeout", "error"] },
+        "small_ms": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+        "large_ms": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+        "scaling_ratio": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+        "superlinear_warning": { "type": "boolean" }
+      }
+    },
+    "stressEngine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pipeline", "passed", "total", "timeouts", "errors", "max_ms", "superlinear_warnings", "classes"],
+      "properties": {
+        "pipeline": { "$ref": "#/definitions/engine" },
+        "passed": { "type": "integer", "minimum": 0 },
+        "total": { "const": 16 },
+        "timeouts": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "max_ms": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+        "superlinear_warnings": { "type": "array", "items": { "type": "string" } },
+        "classes": { "type": "array", "items": { "$ref": "#/definitions/stressClass" }, "minItems": 16, "maxItems": 16 }
+      }
     },
     "scaleSample": {
       "type": "object",
@@ -326,13 +366,24 @@
           "maximum": 1
         },
         "xss_tested": {
-          "const": 0
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 28
         },
         "xss_required": {
           "const": 28
         },
         "xss_blocked_rate": {
-          "type": "null"
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "security_gate_pass": {
           "$ref": "#/definitions/gate"

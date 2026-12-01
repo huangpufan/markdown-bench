@@ -63,6 +63,77 @@ function notes(sections: number) {
     `## Station ${i + 1}\n\n- Record the **bearing**.\n- Inspect the [map](https://example.org/map).\n`
   ).join('\n');
 }
+
+type PathologicalSpec = typeof control.classes[number];
+export function buildPathologicalInput(spec: PathologicalSpec, n: number): string {
+  switch (spec.kind) {
+    case 'repeat':
+      return (spec.unit ?? '').repeat(n) + (spec.suffix ?? '');
+    case 'stepped-list':
+      return Array.from({ length: n }, (_, i) => '  '.repeat(i) + '- item').join('\n') + '\n';
+    case 'backtick-ladder':
+      return Array.from({ length: n }, (_, i) => '`'.repeat((i % 20) + 1) + 'x').join(' ');
+    case 'link-refs':
+      return Array.from({ length: n }, (_, i) => `[r${i}]: https://example.org/${i}`).join('\n') +
+        '\n\n' + Array.from({ length: Math.min(n, 200) }, (_, i) => `[x${i}][missing${i}]`).join(' ');
+    case 'pipe-table':
+      return '| a | b | c |\n| --- | --- | --- |\n' + '| 1 | 2 | 3 |\n'.repeat(n);
+    case 'autolink-parens':
+      return 'https://example.org/' + '('.repeat(n) + 'x' + ')'.repeat(n);
+    case 'setext-underline':
+      return 'Heading\n' + '='.repeat(n) + '\n';
+    default:
+      throw new Error(`Unknown pathological kind: ${spec.kind}`);
+  }
+}
+
+export async function runPathologicalClasses(deadline = 500) {
+  const rows = [];
+  for (const pipeline of engines) {
+    let passed = 0;
+    let timeouts = 0;
+    let errors = 0;
+    let maxMs: number | null = null;
+    const warnings: string[] = [];
+    const results = [];
+    for (const spec of control.classes) {
+      const smallMd = buildPathologicalInput(spec, spec.small_n);
+      const largeMd = buildPathologicalInput(spec, spec.large_n);
+      let smallMs: number | null = null;
+      let largeMs: number | null = null;
+      let status: 'passed' | 'timeout' | 'error' = 'passed';
+      try {
+        await withWorker(pipeline, async render => {
+          await render(notes(1));
+          smallMs = (await render(smallMd)).ms;
+          largeMs = (await render(largeMd)).ms;
+        }, deadline);
+        passed++;
+        if (largeMs !== null) maxMs = maxMs === null ? largeMs : Math.max(maxMs, largeMs);
+      } catch (error) {
+        status = error instanceof DeadlineError ? 'timeout' : 'error';
+        if (status === 'timeout') timeouts++;
+        else errors++;
+      }
+      const ratio = largeMs !== null && smallMs !== null && smallMs > 0 ? largeMs / smallMs : null;
+      const superlinear = ratio !== null && largeMs !== null ? largeMs > 20 && ratio > 25 : false;
+      if (superlinear) warnings.push(spec.id);
+      results.push({ id: spec.id, status, small_ms: smallMs, large_ms: largeMs, scaling_ratio: ratio, superlinear_warning: superlinear });
+    }
+    rows.push({
+      pipeline,
+      passed,
+      total: control.classes.length,
+      timeouts,
+      errors,
+      max_ms: maxMs,
+      superlinear_warnings: warnings,
+      classes: results
+    });
+  }
+  return rows;
+}
+
 export async function runScalingControls() {
   const rows = [];
   for (const pipeline of engines) {

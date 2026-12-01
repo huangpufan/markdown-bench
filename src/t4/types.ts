@@ -9,7 +9,7 @@ export type Render = (markdown: string) => string | Promise<string>;
 export const streamArms = ['marked-gfm', 'markdown-it-default', 'micromark-gfm', 'remark-gfm', 'remend-marked'] as const;
 export type StreamArm = typeof streamArms[number];
 export type DocumentSize = 'small' | 'medium' | 'large';
-export type Gate = 'FAIL' | 'UNVERIFIED';
+export type Gate = 'PASS' | 'FAIL' | 'UNVERIFIED';
 
 export function percentile(samples: number[], fraction: number) {
   if (!samples.length) throw new Error('Empty timing sample');
