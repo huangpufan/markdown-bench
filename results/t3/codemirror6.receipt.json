@@ -1,0 +1,1317 @@
+{
+  "schema_version": "1",
+  "run_id": "6926f665-7ebd-489b-a508-a0937da23249",
+  "timestamp_utc": "2026-12-01T06:50:12.584Z",
+  "node_version": "v22.23.1",
+  "browser_version": "159.0.8154.6",
+  "driver_digest_sha256": "fb1820fb9b67e6547ece2e08d6afe6ee258c96c7cec8bc4e717349265ce45c3d",
+  "corpus_digest_sha256": "880d99ec89fe449e6489b023900cb833ea2f838fe22a02b815b334e9b24d7e17",
+  "adapter": {
+    "adapter_id": "codemirror6",
+    "name": "CodeMirror 6",
+    "version": "6.44.2",
+    "package_name": "@codemirror/view",
+    "paradigm": "source",
+    "roundtrip_policy": "lossless_source",
+    "capabilities": [
+      "basic_typing",
+      "clipboard_paste",
+      "zero_jump_geometry",
+      "cjk_ime",
+      "table_editing",
+      "codeblock_editing",
+      "undo_redo",
+      "reopen_persistence",
+      "state_machine_fuzz"
+    ]
+  },
+  "accepted": true,
+  "rejection_reasons": [],
+  "summary": {
+    "total": 28,
+    "passed": 25,
+    "failed": 3,
+    "skipped": 0,
+    "timed_out": 0,
+    "errored": 0
+  },
+  "per_dimension": {
+    "D1": {
+      "total": 9,
+      "passed": 6,
+      "failed": 3,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D2": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D3": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D4": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D5": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D6": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    }
+  },
+  "outcomes": [
+    {
+      "case_id": "t3:d1:bullet-mid-enter",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "- North south",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- North\n- south",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- North\n- NEWsouth",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- North\n- NEWsouth",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d1:ordered-mid-enter",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "1. East west",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "1. East\n2. west",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "1. East\n2. NEXTwest",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "1. East\n2. NEXTwest",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d1:checked-task-mid-enter",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "- [x] Done half",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [x] Done\n- [ ] half",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [x] Done\n- [ ] TODOhalf",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [x] Done\n- [ ] TODOhalf",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d1:quote-mid-enter",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "> Quote alpha beta",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> Quote alpha\n> beta",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> Quote alpha\n> gammabeta",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> Quote alpha\n> gammabeta",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d1:heading-start-backspace",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "## Heading text",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "##Heading text",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"exact\",\"value\":\"Heading text\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:list-start-backspace",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "- List item",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "List item",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d1:ordered-tab-indent",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "1. Parent\n2. Child",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "1. Parent\n  2. Child",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "1. Parent\n  2. ChildX",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "1. Parent\n2. ChildX",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"sameStructure\",\"value\":\"1. Parent\\n   1. ChildX\",\"at\":3}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:inline-bold-toggle",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "woven",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "woven",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "woven",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "woven",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"pattern\",\"value\":\"^(?:\\\\*\\\\*woven\\\\*\\\\*|__woven__)$\",\"at\":3}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:arrow-vertical-traversal",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "# A\nBravo\n- Charlie",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# A\nBravo\n- Charlie",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# A\nBravo\n- Charlie",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# A\nBravo\n- CXharlie",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:paste-multiblock-and-undo",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Dock\n\n",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Dock\n\n",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Dock\n\n# Port\n\n- Skiff\n\n```ts\n42\n```\n\n| A |\n| --- |\n| B |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Dock\n\n",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:paste-crlf-normalization",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Port",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Port\nEast\nWest",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:paste-unclosed-fence",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Pier",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Pier\n```js\nconst x = 1;",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Pier\n```js\nconst x = 1; END",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:paste-cjk-zwj-emoji",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Label ",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Label 随手测试 👨‍👩‍👧‍👦 café",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Label 随手测试 👨‍👩‍👧‍👦 café",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:paste-xss-non-executing",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Paste ",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Paste <img src=x onerror=\"window.__XSS_PWNED__=1\"><script>window.__XSS_PWNED__=2</script>SafeText",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:copy-paste-roundtrip",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "One\nTwo",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "One\nTwo",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "One\nTwo",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "One\nTwo",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "One\nTwoOne\nTwo",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "One\nTwoOne\nTwo",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d3:narrow-360-no-overflow",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "# Port\n\n## Log\n\nMiddle block\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Port\n\n## Log\n\nMiddle blockX\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d3:wide-960-no-overflow",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "# Port\n\n## Log\n\nMiddle block\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Port\n\n## Log\n\nMiddle blockX\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d3:scroll-anchor-stability",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Paragraph 1 beside the quay.\n\nParagraph 2 beside the quay.\n\nParagraph 3 beside the quay.\n\nParagraph 4 beside the quay.\n\nParagraph 5 beside the quay.\n\nParagraph 6 beside the quay.\n\nParagraph 7 beside the quay.\n\nParagraph 8 beside the quay.\n\nParagraph 9 beside the quay.\n\nParagraph 10 beside the quay.\n\nParagraph 11 beside the quay.\n\nParagraph 12 beside the quay.\n\nParagraph 13 beside the quay.\n\nParagraph 14 beside the quay.\n\nParagraph 15 beside the quay.\n\nParagraph 16 beside the quay.\n\nParagraph 17 beside the quay.\n\nParagraph 18 beside the quay.\n\nParagraph 19 beside the quay.\n\nParagraph 20 beside the quay.\n\nParagraph 21 beside the quay.\n\nParagraph 22 beside the quay.\n\nParagraph 23 beside the quay.\n\nParagraph 24 beside the quay.\n\nParagraph 25 beside the quay.\n\nParagraph 26 beside the quay.\n\nParagraph 27 beside the quay.\n\nParagraph 28 beside the quay.\n\nParagraph 29 beside the quay.\n\nParagraph 30 beside the quay.\n\nParagraph 31 beside the quay.\n\nParagraph 32 beside the quay.\n\nParagraph 33 beside the quay.\n\nParagraph 34 beside the quay.\n\nParagraph 35 beside the quay.\n\nParagraph 36 beside the quay.\n\nParagraph 37 beside the quay.\n\nParagraph 38 beside the quay.\n\nParagraph 39 beside the quay.\n\nParagraph 40 beside the quay.\n\nParagraph 41 beside the quay.\n\nParagraph 42 beside the quay.\n\nParagraph 43 beside the quay.\n\nParagraph 44 beside the quay.\n\nParagraph 45 beside the quay.\n\nParagraph 46 beside the quay.\n\nParagraph 47 beside the quay.\n\nParagraph 48 beside the quay.\n\nParagraph 49 beside the quay.\n\nParagraph 50 beside the quay.\n\nParagraph 51 beside the quay.\n\nParagraph 52 beside the quay.\n\nParagraph 53 beside the quay.\n\nParagraph 54 beside the quay.\n\nParagraph 55 beside the quay.\n\nParagraph 56 beside the quay.\n\nParagraph 57 beside the quay.\n\nParagraph 58 beside the quay.\n\nParagraph 59 beside the quay.\n\nParagraph 60 beside the quay.\n\nParagraph 61 beside the quay.\n\nParagraph 62 beside the quay.\n\nParagraph 63 beside the quay.\n\nParagraph 64 beside the quay.\n\nParagraph 65 beside the quay.\n\nParagraph 66 beside the quay.\n\nParagraph 67 beside the quay.\n\nParagraph 68 beside the quay.\n\nParagraph 69 beside the quay.\n\nParagraph 70 beside the quay.\n\nParagraph 71 beside the quay.\n\nParagraph 72 beside the quay.\n\nParagraph 73 beside the quay.\n\nParagraph 74 beside the quay.\n\nParagraph 75 beside the quay.\n\nParagraph 76 beside the quay.\n\nParagraph 77 beside the quay.\n\nParagraph 78 beside the quay.\n\nParagraph 79 beside the quay.\n\nParagraph 80 beside the quay.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": true,
+          "scrollDelta": 0,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Paragraph 1 beside the quay.\n\nParagraph 2 beside the quay.\n\nParagraph 3 beside the quay.\n\nParagraph 4 beside the quay.\n\nParagraph 5 beside the quay.\n\nParagraph 6 beside the quay.\n\nParagraph 7 beside the quay.\n\nParagraph 8 beside the quay.\n\nParagraph 9 beside the quay.\n\nParagraph 10 beside the quay.\n\nParagraph 11 beside the quay.\n\nParagraph 12 beside the quay.\n\nParagraph 13 beside the quay.\n\nParagraph 14 beside the quay.\n\nParagraph 15 beside the quay.\n\nParagraph 16 beside the quay.\n\nParagraph 17 beside the quay.\n\nParagraph 18 beside the quay.\n\nParagraph 19 beside the quay.\n\nParagraph 20 beside the quay.\n\nParagraph 21 beside the quay.\n\nParagraph 22 beside the quay.\n\nParagraph 23 beside the quay.\n\nParagraph 24 beside the quay.\n\nParagraph 25 beside the quay.\n\nParagraph 26 beside the quay.\n\nParagraph 27 beside the quay.\n\nParagraph 28 beside the quay.\n\nParagraph 29 beside the quay.\n\nParagraph 30 beside the quay.\n\nParagraph 31 beside the quay.\n\nParagraph 32 beside the quay.\n\nParagraph 33 beside the quay.\n\nParagraph 34 beside the quay.\n\nParagraph 35 beside the quay.\n\nParagraph 36 beside the quay.\n\nParagraph 37 beside the quay.\n\nParagraph 38 beside the quay.\n\nParagraph 39 beside the quay.\n\nParagraph 40 beside the quay.\n\nParagraph 41 beside the quay.\n\nParagraph 42 beside the quay.\n\nParagraph 43 beside the quay.\n\nParagraph 44 beside the quay.\n\nParagraph 45 beside the quay.\n\nParagraph 46 beside the quay.\n\nParagraph 47 beside the quay.\n\nParagraph 48X beside the quay.\n\nParagraph 49 beside the quay.\n\nParagraph 50 beside the quay.\n\nParagraph 51 beside the quay.\n\nParagraph 52 beside the quay.\n\nParagraph 53 beside the quay.\n\nParagraph 54 beside the quay.\n\nParagraph 55 beside the quay.\n\nParagraph 56 beside the quay.\n\nParagraph 57 beside the quay.\n\nParagraph 58 beside the quay.\n\nParagraph 59 beside the quay.\n\nParagraph 60 beside the quay.\n\nParagraph 61 beside the quay.\n\nParagraph 62 beside the quay.\n\nParagraph 63 beside the quay.\n\nParagraph 64 beside the quay.\n\nParagraph 65 beside the quay.\n\nParagraph 66 beside the quay.\n\nParagraph 67 beside the quay.\n\nParagraph 68 beside the quay.\n\nParagraph 69 beside the quay.\n\nParagraph 70 beside the quay.\n\nParagraph 71 beside the quay.\n\nParagraph 72 beside the quay.\n\nParagraph 73 beside the quay.\n\nParagraph 74 beside the quay.\n\nParagraph 75 beside the quay.\n\nParagraph 76 beside the quay.\n\nParagraph 77 beside the quay.\n\nParagraph 78 beside the quay.\n\nParagraph 79 beside the quay.\n\nParagraph 80 beside the quay.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": true,
+          "scrollDelta": 0,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Paragraph 1 beside the quay.\n\nParagraph 2 beside the quay.\n\nParagraph 3 beside the quay.\n\nParagraph 4 beside the quay.\n\nParagraph 5 beside the quay.\n\nParagraph 6 beside the quay.\n\nParagraph 7 beside the quay.\n\nParagraph 8 beside the quay.\n\nParagraph 9 beside the quay.\n\nParagraph 10 beside the quay.\n\nParagraph 11 beside the quay.\n\nParagraph 12 beside the quay.\n\nParagraph 13 beside the quay.\n\nParagraph 14 beside the quay.\n\nParagraph 15 beside the quay.\n\nParagraph 16 beside the quay.\n\nParagraph 17 beside the quay.\n\nParagraph 18 beside the quay.\n\nParagraph 19 beside the quay.\n\nParagraph 20 beside the quay.\n\nParagraph 21 beside the quay.\n\nParagraph 22 beside the quay.\n\nParagraph 23 beside the quay.\n\nParagraph 24 beside the quay.\n\nParagraph 25 beside the quay.\n\nParagraph 26 beside the quay.\n\nParagraph 27 beside the quay.\n\nParagraph 28 beside the quay.\n\nParagraph 29 beside the quay.\n\nParagraph 30 beside the quay.\n\nParagraph 31 beside the quay.\n\nParagraph 32 beside the quay.\n\nParagraph 33 beside the quay.\n\nParagraph 34 beside the quay.\n\nParagraph 35 beside the quay.\n\nParagraph 36 beside the quay.\n\nParagraph 37 beside the quay.\n\nParagraph 38 beside the quay.\n\nParagraph 39 beside the quay.\n\nParagraph 40 beside the quay.\n\nParagraph 41 beside the quay.\n\nParagraph 42 beside the quay.\n\nParagraph 43 beside the quay.\n\nParagraph 44 beside the quay.\n\nParagraph 45 beside the quay.\n\nParagraph 46 beside the quay.\n\nParagraph 47 beside the quay.\n\nParagraph 48X beside the quay.\n\nParagraph 49 beside the quay.\n\nParagraph 50 beside the quay.\n\nParagraph 51 beside the quay.\n\nParagraph 52 beside the quay.\n\nParagraph 53 beside the quay.\n\nParagraph 54 beside the quay.\n\nParagraph 55 beside the quay.\n\nParagraph 56 beside the quay.\n\nParagraph 57 beside the quay.\n\nParagraph 58 beside the quay.\n\nParagraph 59 beside the quay.\n\nParagraph 60 beside the quay.\n\nParagraph 61 beside the quay.\n\nParagraph 62 beside the quay.\n\nParagraph 63 beside the quay.\n\nParagraph 64 beside the quay.\n\nParagraph 65 beside the quay.\n\nParagraph 66 beside the quay.\n\nParagraph 67 beside the quay.\n\nParagraph 68 beside the quay.\n\nParagraph 69 beside the quay.\n\nParagraph 70 beside the quay.\n\nParagraph 71 beside the quay.\n\nParagraph 72 beside the quay.\n\nParagraph 73 beside the quay.\n\nParagraph 74 beside the quay.\n\nParagraph 75 beside the quay.\n\nParagraph 76 beside the quay.\n\nParagraph 77 beside the quay.\n\nParagraph 78 beside the quay.\n\nParagraph 79 beside the quay.\n\nParagraph 80 beside the quay.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": true,
+          "scrollDelta": 0,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Paragraph 1 beside the quay.\n\nParagraph 2 beside the quay.\n\nParagraph 3 beside the quay.\n\nParagraph 4 beside the quay.\n\nParagraph 5 beside the quay.\n\nParagraph 6 beside the quay.\n\nParagraph 7 beside the quay.\n\nParagraph 8 beside the quay.\n\nParagraph 9 beside the quay.\n\nParagraph 10 beside the quay.\n\nParagraph 11 beside the quay.\n\nParagraph 12 beside the quay.\n\nParagraph 13 beside the quay.\n\nParagraph 14 beside the quay.\n\nParagraph 15 beside the quay.\n\nParagraph 16 beside the quay.\n\nParagraph 17 beside the quay.\n\nParagraph 18 beside the quay.\n\nParagraph 19 beside the quay.\n\nParagraph 20 beside the quay.\n\nParagraph 21 beside the quay.\n\nParagraph 22 beside the quay.\n\nParagraph 23 beside the quay.\n\nParagraph 24 beside the quay.\n\nParagraph 25 beside the quay.\n\nParagraph 26 beside the quay.\n\nParagraph 27 beside the quay.\n\nParagraph 28 beside the quay.\n\nParagraph 29 beside the quay.\n\nParagraph 30 beside the quay.\n\nParagraph 31 beside the quay.\n\nParagraph 32 beside the quay.\n\nParagraph 33 beside the quay.\n\nParagraph 34 beside the quay.\n\nParagraph 35 beside the quay.\n\nParagraph 36 beside the quay.\n\nParagraph 37 beside the quay.\n\nParagraph 38 beside the quay.\n\nParagraph 39 beside the quay.\n\nParagraph 40 beside the quay.\n\nParagraph 41 beside the quay.\n\nParagraph 42 beside the quay.\n\nParagraph 43 beside the quay.\n\nParagraph 44 beside the quay.\n\nParagraph 45 beside the quay.\n\nParagraph 46 beside the quay.\n\nParagraph 47 beside the quay.\n\nParagraph 48X beside the quay.\n\nParagraph 49 beside the quay.\n\nParagraph 50 beside the quay.\n\nParagraph 51 beside the quay.\n\nParagraph 52 beside the quay.\n\nParagraph 53 beside the quay.\n\nParagraph 54 beside the quay.\n\nParagraph 55 beside the quay.\n\nParagraph 56 beside the quay.\n\nParagraph 57 beside the quay.\n\nParagraph 58 beside the quay.\n\nParagraph 59 beside the quay.\n\nParagraph 60 beside the quay.\n\nParagraph 61 beside the quay.\n\nParagraph 62 beside the quay.\n\nParagraph 63 beside the quay.\n\nParagraph 64 beside the quay.\n\nParagraph 65 beside the quay.\n\nParagraph 66 beside the quay.\n\nParagraph 67 beside the quay.\n\nParagraph 68 beside the quay.\n\nParagraph 69 beside the quay.\n\nParagraph 70 beside the quay.\n\nParagraph 71 beside the quay.\n\nParagraph 72 beside the quay.\n\nParagraph 73 beside the quay.\n\nParagraph 74 beside the quay.\n\nParagraph 75 beside the quay.\n\nParagraph 76 beside the quay.\n\nParagraph 77 beside the quay.\n\nParagraph 78 beside the quay.\n\nParagraph 79 beside the quay.\n\nParagraph 80 beside the quay.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": true,
+          "scrollDelta": 0,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:ime-commit-paragraph",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Hello ",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Hello 你好",
+          "compositions": [
+            "nihao",
+            "你好"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Hello 你好",
+          "compositions": [
+            "nihao",
+            "你好"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:ime-cancel-no-leak",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Still here",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Stillceshi here",
+          "compositions": [
+            "ceshi"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Still here",
+          "compositions": [
+            "ceshi",
+            ""
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:ime-commit-in-list",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "- A\n- B",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- A清单项\n- B",
+          "compositions": [
+            "qingdan",
+            "清单项"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:ime-commit-single-undo",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Left right",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Left撤销测试 right",
+          "compositions": [
+            "chexiao",
+            "撤销测试"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Left right",
+          "compositions": [
+            "chexiao",
+            "撤销测试"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:zwj-emoji-backspace",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "😀👨‍👩‍👧‍👦汉",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "😀汉",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d5:table-cell-edit-reopen",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 7 |\n| Lime | 3 |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 7 |\n| Lime | 3 |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d5:codeblock-multiline-backticks",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "```ts\nlet a = 1;\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "```ts\nlet a = 1;\n\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "```ts\nlet a = 1;\nconst s = `hi`;\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "```ts\nlet a = 1;\nconst s = `hi`;\n```",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d5:unrelated-source-preservation",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "# Log\n\nFirst paragraph.\n\nSecond entry.\n\n- Item\n\n> Quote\n\n| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |\n\nFooter.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Log\n\nFirst paragraph.\n\nSecond entry.\n\n- Item\n\n> Quote\n\n| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |\n\nFooter.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Log\n\nFirst paragraph.\n\nSecond record.\n\n- Item\n\n> Quote\n\n| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |\n\nFooter.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d6:seed-1709",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Note",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\n",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nAZ",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA海",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA海 PAD",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA海",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA海 PAD",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA海 PADEND727",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA海 PADEND727",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Noteblue\nA海 PADEND727",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d6:seed-4211",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "# Header\n\n- Item\n\n> Quote",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n\n> Quote",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- \n\n> Quote",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- AZ\n\n> Quote",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A\n\n> Quote",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A海\n\n> Quote",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A海\n\n# H\n\n- L\n\n> Q\n\n> Quote",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A海\n\n> Quote",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A海\n\n# H\n\n- L\n\n> Q\n\n> Quote",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A海\n\n# H\n\n- L\n\n> QEND445\n\n> Quote",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A海\n\n# H\n\n- L\n\n> QEND445\n\n> Quote",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Header\n\n- Itemgreen\n- A海\n\n# H\n\n- L\n\n> QEND445\n\n> Quote",
+          "compositions": [
+            "hai",
+            "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    }
+  ]
+}

@@ -1,0 +1,1121 @@
+[
+  {
+    "id": "t3:d1:bullet-mid-enter",
+    "dimension": "D1",
+    "title": "Continue bullet at the caret",
+    "required_capabilities": [
+      "structured_block_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "- North south",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "North ",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "NEW"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^[-*+] North\\s*\\n[-*+] NEWsouth$",
+        "at": 3
+      },
+      {
+        "kind": "same",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:ordered-mid-enter",
+    "dimension": "D1",
+    "title": "Continue ordered at the caret",
+    "required_capabilities": [
+      "structured_block_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "1. East west",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "East ",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "NEXT"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^1[.)] East\\s*\\n[12][.)] NEXTwest$",
+        "at": 3
+      },
+      {
+        "kind": "same",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:checked-task-mid-enter",
+    "dimension": "D1",
+    "title": "Continue checked at the caret",
+    "required_capabilities": [
+      "structured_block_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "- [x] Done half",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Done ",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "TODO"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^[-*+] \\[[xX]\\] Done\\s*\\n[-*+] \\[ \\] TODOhalf$",
+        "at": 3
+      },
+      {
+        "kind": "same",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:quote-mid-enter",
+    "dimension": "D1",
+    "title": "Continue quote at the caret",
+    "required_capabilities": [
+      "structured_block_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "> Quote alpha beta",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "alpha ",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "gamma"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^> Quote alpha\\s*\\n> gammabeta$",
+        "at": 3
+      },
+      {
+        "kind": "same",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:heading-start-backspace",
+    "dimension": "D1",
+    "title": "Unwrap heading at content start",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "## Heading text",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Heading text",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Heading text"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:list-start-backspace",
+    "dimension": "D1",
+    "title": "Unwrap list at content start",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "- List item",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "List item",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "List item"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:ordered-tab-indent",
+    "dimension": "D1",
+    "title": "Indent and lift an ordered child",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "1. Parent\n2. Child",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Child",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Tab"
+      },
+      {
+        "op": "type",
+        "text": "X"
+      },
+      {
+        "op": "press",
+        "text": "Shift+Tab"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "1. Parent\n   1. ChildX",
+        "at": 3
+      },
+      {
+        "kind": "sameStructure",
+        "value": "1. Parent\n2. ChildX"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:inline-bold-toggle",
+    "dimension": "D1",
+    "title": "Toggle bold twice on a selected word",
+    "required_capabilities": [
+      "inline_shortcuts"
+    ],
+    "initial_markdown": "woven",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "woven",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+ArrowRight"
+      },
+      {
+        "op": "press",
+        "text": "Control+b"
+      },
+      {
+        "op": "press",
+        "text": "Control+b"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^(?:\\*\\*woven\\*\\*|__woven__)$",
+        "at": 3
+      },
+      {
+        "kind": "exact",
+        "value": "woven"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:arrow-vertical-traversal",
+    "dimension": "D1",
+    "title": "Move across a heading and paragraph into a list",
+    "required_capabilities": [
+      "basic_typing"
+    ],
+    "initial_markdown": "# A\nBravo\n- Charlie",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "A",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "ArrowDown"
+      },
+      {
+        "op": "press",
+        "text": "ArrowDown"
+      },
+      {
+        "op": "type",
+        "text": "X"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^# A\\nBravo\\n- (?:XCharlie|CXharlie|ChXarlie|ChaXrlie|CharXlie|CharlXie|CharliXe|CharlieX)$"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-multiblock-and-undo",
+    "dimension": "D2",
+    "title": "Paste four blocks and undo once",
+    "required_capabilities": [
+      "clipboard_paste",
+      "undo_redo"
+    ],
+    "initial_markdown": "Dock\n\n",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Dock",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Control+End"
+      },
+      {
+        "op": "paste",
+        "text": "# Port\n\n- Skiff\n\n```ts\n42\n```\n\n| A |\n| --- |\n| B |"
+      },
+      {
+        "op": "press",
+        "text": "Control+z"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Dock\n\n# Port\n\n- Skiff\n\n```ts\n42\n```\n\n| A |\n| --- |\n| B |",
+        "at": 3
+      },
+      {
+        "kind": "exact",
+        "value": "Dock\n\n"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-crlf-normalization",
+    "dimension": "D2",
+    "title": "Normalize CRLF during paste",
+    "required_capabilities": [
+      "clipboard_paste"
+    ],
+    "initial_markdown": "Port",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Port",
+        "position": "end"
+      },
+      {
+        "op": "paste",
+        "text": "\r\nEast\r\nWest"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Port\nEast\nWest"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-unclosed-fence",
+    "dimension": "D2",
+    "title": "Continue typing after an open fence",
+    "required_capabilities": [
+      "clipboard_paste"
+    ],
+    "initial_markdown": "Pier",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Pier",
+        "position": "end"
+      },
+      {
+        "op": "paste",
+        "text": "\n```js\nconst x = 1;"
+      },
+      {
+        "op": "type",
+        "text": " END"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Pier\n```js\nconst x = 1; END"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-cjk-zwj-emoji",
+    "dimension": "D2",
+    "title": "Preserve multilingual clipboard text on reopen",
+    "required_capabilities": [
+      "clipboard_paste",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "Label ",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Label ",
+        "position": "end"
+      },
+      {
+        "op": "paste",
+        "text": "随手测试 👨‍👩‍👧‍👦 café"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Label 随手测试 👨‍👩‍👧‍👦 café"
+      },
+      {
+        "kind": "same",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-xss-non-executing",
+    "dimension": "D2",
+    "title": "Paste active markup as clipboard text",
+    "required_capabilities": [
+      "clipboard_paste"
+    ],
+    "initial_markdown": "Paste ",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Paste ",
+        "position": "end"
+      },
+      {
+        "op": "paste",
+        "text": "<img src=x onerror=\"window.__XSS_PWNED__=1\"><script>window.__XSS_PWNED__=2</script>SafeText"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "safe"
+      },
+      {
+        "kind": "contains",
+        "value": "SafeText"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:copy-paste-roundtrip",
+    "dimension": "D2",
+    "title": "Copy two lines and paste the selection at document end",
+    "required_capabilities": [
+      "clipboard_paste",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "One\nTwo",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "One",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+End"
+      },
+      {
+        "op": "press",
+        "text": "Control+c"
+      },
+      {
+        "op": "press",
+        "text": "Control+End"
+      },
+      {
+        "op": "press",
+        "text": "Control+v"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "One\nTwoOne\nTwo"
+      },
+      {
+        "kind": "same",
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "t3:d3:narrow-360-no-overflow",
+    "dimension": "D3",
+    "title": "Edit the middle block at 360 px",
+    "required_capabilities": [
+      "zero_jump_geometry",
+      "basic_typing"
+    ],
+    "initial_markdown": "# Port\n\n## Log\n\nMiddle block\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Middle block",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": "X"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "noOverflow",
+        "at": 1
+      },
+      {
+        "kind": "noOverflow"
+      },
+      {
+        "kind": "exact",
+        "value": "# Port\n\n## Log\n\nMiddle blockX\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```"
+      }
+    ],
+    "viewport": {
+      "width": 360,
+      "height": 700
+    }
+  },
+  {
+    "id": "t3:d3:wide-960-no-overflow",
+    "dimension": "D3",
+    "title": "Edit the middle block at 960 px",
+    "required_capabilities": [
+      "zero_jump_geometry",
+      "basic_typing"
+    ],
+    "initial_markdown": "# Port\n\n## Log\n\nMiddle block\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Middle block",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": "X"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "noOverflow",
+        "at": 1
+      },
+      {
+        "kind": "noOverflow"
+      },
+      {
+        "kind": "exact",
+        "value": "# Port\n\n## Log\n\nMiddle blockX\n\n### Soundings\n\n> Note\n\n- Rope\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```\nlongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCodelongCode\n```"
+      }
+    ],
+    "viewport": {
+      "width": 960,
+      "height": 720
+    }
+  },
+  {
+    "id": "t3:d3:scroll-anchor-stability",
+    "dimension": "D3",
+    "title": "Keep a mid-document anchor visible through blur",
+    "required_capabilities": [
+      "zero_jump_geometry"
+    ],
+    "initial_markdown": "Paragraph 1 beside the quay.\n\nParagraph 2 beside the quay.\n\nParagraph 3 beside the quay.\n\nParagraph 4 beside the quay.\n\nParagraph 5 beside the quay.\n\nParagraph 6 beside the quay.\n\nParagraph 7 beside the quay.\n\nParagraph 8 beside the quay.\n\nParagraph 9 beside the quay.\n\nParagraph 10 beside the quay.\n\nParagraph 11 beside the quay.\n\nParagraph 12 beside the quay.\n\nParagraph 13 beside the quay.\n\nParagraph 14 beside the quay.\n\nParagraph 15 beside the quay.\n\nParagraph 16 beside the quay.\n\nParagraph 17 beside the quay.\n\nParagraph 18 beside the quay.\n\nParagraph 19 beside the quay.\n\nParagraph 20 beside the quay.\n\nParagraph 21 beside the quay.\n\nParagraph 22 beside the quay.\n\nParagraph 23 beside the quay.\n\nParagraph 24 beside the quay.\n\nParagraph 25 beside the quay.\n\nParagraph 26 beside the quay.\n\nParagraph 27 beside the quay.\n\nParagraph 28 beside the quay.\n\nParagraph 29 beside the quay.\n\nParagraph 30 beside the quay.\n\nParagraph 31 beside the quay.\n\nParagraph 32 beside the quay.\n\nParagraph 33 beside the quay.\n\nParagraph 34 beside the quay.\n\nParagraph 35 beside the quay.\n\nParagraph 36 beside the quay.\n\nParagraph 37 beside the quay.\n\nParagraph 38 beside the quay.\n\nParagraph 39 beside the quay.\n\nParagraph 40 beside the quay.\n\nParagraph 41 beside the quay.\n\nParagraph 42 beside the quay.\n\nParagraph 43 beside the quay.\n\nParagraph 44 beside the quay.\n\nParagraph 45 beside the quay.\n\nParagraph 46 beside the quay.\n\nParagraph 47 beside the quay.\n\nParagraph 48 beside the quay.\n\nParagraph 49 beside the quay.\n\nParagraph 50 beside the quay.\n\nParagraph 51 beside the quay.\n\nParagraph 52 beside the quay.\n\nParagraph 53 beside the quay.\n\nParagraph 54 beside the quay.\n\nParagraph 55 beside the quay.\n\nParagraph 56 beside the quay.\n\nParagraph 57 beside the quay.\n\nParagraph 58 beside the quay.\n\nParagraph 59 beside the quay.\n\nParagraph 60 beside the quay.\n\nParagraph 61 beside the quay.\n\nParagraph 62 beside the quay.\n\nParagraph 63 beside the quay.\n\nParagraph 64 beside the quay.\n\nParagraph 65 beside the quay.\n\nParagraph 66 beside the quay.\n\nParagraph 67 beside the quay.\n\nParagraph 68 beside the quay.\n\nParagraph 69 beside the quay.\n\nParagraph 70 beside the quay.\n\nParagraph 71 beside the quay.\n\nParagraph 72 beside the quay.\n\nParagraph 73 beside the quay.\n\nParagraph 74 beside the quay.\n\nParagraph 75 beside the quay.\n\nParagraph 76 beside the quay.\n\nParagraph 77 beside the quay.\n\nParagraph 78 beside the quay.\n\nParagraph 79 beside the quay.\n\nParagraph 80 beside the quay.",
+    "steps": [
+      {
+        "op": "anchor",
+        "needle": "Paragraph 48",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": "X"
+      },
+      {
+        "op": "press",
+        "text": "Escape"
+      },
+      {
+        "op": "blur"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "anchorStable",
+        "at": 1
+      },
+      {
+        "kind": "anchorStable",
+        "at": 2
+      },
+      {
+        "kind": "anchorStable",
+        "at": 3
+      },
+      {
+        "kind": "anchorStable",
+        "at": 4
+      },
+      {
+        "kind": "contains",
+        "value": "Paragraph 48X"
+      }
+    ]
+  },
+  {
+    "id": "t3:d4:ime-commit-paragraph",
+    "dimension": "D4",
+    "title": "Commit Chinese composition in a paragraph",
+    "required_capabilities": [
+      "cjk_ime",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "Hello ",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Hello ",
+        "position": "end"
+      },
+      {
+        "op": "ime",
+        "composing": "nihao",
+        "commit": "你好"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Hello 你好"
+      },
+      {
+        "kind": "same",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "t3:d4:ime-cancel-no-leak",
+    "dimension": "D4",
+    "title": "Cancel an active composition",
+    "required_capabilities": [
+      "cjk_ime"
+    ],
+    "initial_markdown": "Still here",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Still",
+        "position": "end"
+      },
+      {
+        "op": "compose",
+        "text": "ceshi"
+      },
+      {
+        "op": "compose",
+        "text": ""
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "composition",
+        "value": "ceshi",
+        "at": 2
+      },
+      {
+        "kind": "exact",
+        "value": "Still here"
+      }
+    ]
+  },
+  {
+    "id": "t3:d4:ime-commit-in-list",
+    "dimension": "D4",
+    "title": "Commit Chinese text inside a list",
+    "required_capabilities": [
+      "cjk_ime"
+    ],
+    "initial_markdown": "- A\n- B",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "A",
+        "position": "end"
+      },
+      {
+        "op": "ime",
+        "composing": "qingdan",
+        "commit": "清单项"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "- A清单项\n- B"
+      }
+    ]
+  },
+  {
+    "id": "t3:d4:ime-commit-single-undo",
+    "dimension": "D4",
+    "title": "Remove one IME commit with one undo",
+    "required_capabilities": [
+      "cjk_ime",
+      "undo_redo"
+    ],
+    "initial_markdown": "Left right",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Left",
+        "position": "end"
+      },
+      {
+        "op": "ime",
+        "composing": "chexiao",
+        "commit": "撤销测试"
+      },
+      {
+        "op": "press",
+        "text": "Control+z"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Left撤销测试 right",
+        "at": 2
+      },
+      {
+        "kind": "exact",
+        "value": "Left right"
+      }
+    ]
+  },
+  {
+    "id": "t3:d4:zwj-emoji-backspace",
+    "dimension": "D4",
+    "title": "Delete one family grapheme between neighbors",
+    "required_capabilities": [
+      "cjk_ime"
+    ],
+    "initial_markdown": "😀👨‍👩‍👧‍👦汉",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "汉",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "😀汉"
+      },
+      {
+        "kind": "validText"
+      }
+    ]
+  },
+  {
+    "id": "t3:d5:table-cell-edit-reopen",
+    "dimension": "D5",
+    "title": "Fill an empty table cell and reopen",
+    "required_capabilities": [
+      "table_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Pear | ",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": "7"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "| Fruit | Qty |\n| --- | --- |\n| Pear | 7 |\n| Lime | 3 |"
+      },
+      {
+        "kind": "same",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "t3:d5:codeblock-multiline-backticks",
+    "dimension": "D5",
+    "title": "Insert a template literal inside a fence",
+    "required_capabilities": [
+      "codeblock_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "```ts\nlet a = 1;\n```",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "let a = 1;",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "const s = `hi`;"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "```ts\nlet a = 1;\nconst s = `hi`;\n```"
+      },
+      {
+        "kind": "same",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "t3:d5:unrelated-source-preservation",
+    "dimension": "D5",
+    "title": "Observe the edited paragraph and all unrelated lines independently",
+    "required_capabilities": [
+      "basic_typing"
+    ],
+    "initial_markdown": "# Log\n\nFirst paragraph.\n\nSecond entry.\n\n- Item\n\n> Quote\n\n| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |\n\nFooter.",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "entry",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+ArrowRight"
+      },
+      {
+        "op": "type",
+        "text": "record"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "(?:^|\\n)Second record\\.(?:\\n|$)"
+      },
+      {
+        "kind": "unrelated",
+        "value": "Second entry."
+      }
+    ]
+  },
+  {
+    "id": "t3:d6:seed-1709",
+    "dimension": "D6",
+    "title": "Replay the twelve-step edit route for seed 1709",
+    "required_capabilities": [
+      "state_machine_fuzz",
+      "clipboard_paste",
+      "undo_redo",
+      "cjk_ime",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "Note",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Note",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": "blue"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "AZ"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      },
+      {
+        "op": "ime",
+        "composing": "hai",
+        "commit": "海"
+      },
+      {
+        "op": "paste",
+        "text": " PAD"
+      },
+      {
+        "op": "press",
+        "text": "Control+z"
+      },
+      {
+        "op": "press",
+        "text": "Control+y"
+      },
+      {
+        "op": "type",
+        "text": "END727"
+      },
+      {
+        "op": "export"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "contains",
+        "value": "A海",
+        "at": 6
+      },
+      {
+        "kind": "contains",
+        "value": " PAD",
+        "at": 7
+      },
+      {
+        "kind": "same",
+        "value": "6",
+        "at": 8
+      },
+      {
+        "kind": "same",
+        "value": "7",
+        "at": 9
+      },
+      {
+        "kind": "contains",
+        "value": "END727"
+      },
+      {
+        "kind": "validText"
+      },
+      {
+        "kind": "noErrors"
+      },
+      {
+        "kind": "same",
+        "value": "11"
+      }
+    ],
+    "seed": 1709
+  },
+  {
+    "id": "t3:d6:seed-4211",
+    "dimension": "D6",
+    "title": "Replay the twelve-step edit route for seed 4211",
+    "required_capabilities": [
+      "state_machine_fuzz",
+      "clipboard_paste",
+      "undo_redo",
+      "cjk_ime",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "# Header\n\n- Item\n\n> Quote",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Item",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": "green"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "AZ"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      },
+      {
+        "op": "ime",
+        "composing": "hai",
+        "commit": "海"
+      },
+      {
+        "op": "paste",
+        "text": "\n\n# H\n\n- L\n\n> Q"
+      },
+      {
+        "op": "press",
+        "text": "Control+z"
+      },
+      {
+        "op": "press",
+        "text": "Control+y"
+      },
+      {
+        "op": "type",
+        "text": "END445"
+      },
+      {
+        "op": "export"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "contains",
+        "value": "A海",
+        "at": 6
+      },
+      {
+        "kind": "contains",
+        "value": "\n\n# H\n\n- L\n\n> Q",
+        "at": 7
+      },
+      {
+        "kind": "same",
+        "value": "6",
+        "at": 8
+      },
+      {
+        "kind": "same",
+        "value": "7",
+        "at": 9
+      },
+      {
+        "kind": "contains",
+        "value": "END445"
+      },
+      {
+        "kind": "validText"
+      },
+      {
+        "kind": "noErrors"
+      },
+      {
+        "kind": "same",
+        "value": "11"
+      }
+    ],
+    "seed": 4211
+  }
+]
