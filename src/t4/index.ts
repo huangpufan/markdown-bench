@@ -3,6 +3,8 @@ import type { Pipeline, Render } from './types.js';
 // Import only the selected pipeline so that other engines do not retain state in the timed process.
 export async function renderer(id: Pipeline): Promise<Render> {
   switch (id) {
+    case 'jotmori-safe':
+      return (await import('./jotmori.js')).jotmoriRenderer();
     case 'markdown-it-safe': {
       const { default: MarkdownIt } = await import('markdown-it');
       const parser = new MarkdownIt('default', { html: false, linkify: true });

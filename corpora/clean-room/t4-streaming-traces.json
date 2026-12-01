@@ -20,6 +20,12 @@
     {
       "id": "cn-budget",
       "markdown": "## 野外观测预算\n\n基础套件价格为 $100，备用电池每组 $12。用 `cost` 记录实际金额。\n\n```ts\nconst cost = 100 + 12;\nconsole.log(cost);\n```\n\n### 交付清单\n\n- 核对 **电池数量** 和单价。\n- 将结果写入 `budget.md`。"
-    }
+    },
+    {"id": "tilde-fence-trace", "markdown": "First collect two readings.\n\n~~~python\nreadings = [18, 21]\nprint(sum(readings))\n~~~\n\nReport the total."},
+    {"id": "emphasis-inline-trace", "markdown": "Record the *estimated altitude* and _horizontal distance_ before logging the **barometric pressure correction** and the `calibrated station reading` field."},
+    {"id": "math-formula-trace", "markdown": "For this sample use $E = mc^2$ in the notes. Then sum the observations:\n\n$$\\sum_{i=1}^n x_i$$\n\nThe paper log costs $42."},
+    {"id": "partial-html-tag-trace", "markdown": "Open the field notes: <details><summary>Info</summary>Use <kbd>Ctrl</kbd> to select readings.</details>"},
+    {"id": "handover", "markdown": "> Night shift checklist\n>\n> 1. Review the notebook.\n>    - [x] Mark the last reading.\n>    - [ ] Compare the table.\n\n| Shift | Count |\n| --- | ---: |\n| Night | 12 |"},
+    {"id": "ridge-radio", "markdown": "山脊观测记录：请先核对北站时间，然后确认罗盘。🧑‍🔬 在东坡记录风向，📡 收到回复后再出发。\n\n- 北站：就绪\n- 东站：等待复核"}
   ]
 }

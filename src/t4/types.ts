@@ -3,10 +3,11 @@ export const engines = [
   'marked-gfm', 'micromark-gfm', 'remark-gfm'
 ] as const;
 export type Engine = typeof engines[number];
-export const production = ['marked-dompurify', 'remark-sanitize', 'markdown-it-safe', 'micromark-safe'] as const;
+export const production = ['marked-dompurify', 'remark-sanitize', 'markdown-it-safe', 'micromark-safe', 'jotmori-safe'] as const;
+export const stressPipelines = [...engines, 'jotmori-safe'] as const;
 export type Pipeline = Engine | typeof production[number] | 'commonmark-safe';
 export type Render = (markdown: string) => string | Promise<string>;
-export const streamArms = ['marked-gfm', 'markdown-it-default', 'micromark-gfm', 'remark-gfm', 'remend-marked'] as const;
+export const streamArms = ['marked-gfm', 'markdown-it-default', 'micromark-gfm', 'remark-gfm', 'remend-marked', 'jotmori-safe'] as const;
 export type StreamArm = typeof streamArms[number];
 export type DocumentSize = 'small' | 'medium' | 'large';
 export type Gate = 'PASS' | 'FAIL' | 'UNVERIFIED';

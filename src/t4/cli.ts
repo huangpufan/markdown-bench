@@ -8,6 +8,8 @@ import { runSecurity } from './security.js';
 import { runPerf } from './perf.js';
 import { runStreaming } from './streaming.js';
 import { leaderboard, validateReceipt, type T4Receipt } from './scorecard.js';
+import stressCorpus from '../../corpora/clean-room/t4-pathological.json' with { type: 'json' };
+import { jotmoriRoot } from './jotmori.js';
 
 const root = dirname(fileURLToPath(new URL('../../package.json', import.meta.url)));
 function digestFiles(files: string[]) {
@@ -21,17 +23,23 @@ async function run(out: string) {
   const source_sha256 = digestFiles(sources);
   const corpus_sha256 = digestFiles(corpora.map(name => join('corpora/clean-room', name)));
   const lock_sha256 = sha256(readFileSync(join(root, 'package-lock.json')));
+  const jotmori_source_sha256 = sha256(JSON.stringify(
+    ['src/editor/safe-marked.ts', 'src/editor/html.ts', 'src/markdown.ts', 'package-lock.json']
+      .map(file => [file, sha256(readFileSync(join(jotmoriRoot, file)))])
+  ));
   const ordinary_controls = await runScalingControls();
   const stress_engines = await runPathologicalClasses(500);
   const security = await runSecurity();
   const performance = await runPerf(new Map(security.map(row => [row.pipeline, row.security_gate_pass])));
   const streaming = await runStreaming();
-  const pathological = { classes_tested: 16, classes_planned: 16, deadline_ms: 500, ordinary_controls, stress_engines };
+  const classes_tested = stressCorpus.classes.filter(spec =>
+    stress_engines.every(row => row.classes.some(c => c.id === spec.id))).length;
+  const pathological = { classes_tested, classes_planned: stressCorpus.classes.length, deadline_ms: 500, ordinary_controls, stress_engines };
   const accepted = pathological.classes_tested === pathological.classes_planned &&
     security.every(s => s.xss_tested === s.xss_required);
   const receipt: T4Receipt = { track: 'T4', accepted, generated_at: new Date().toISOString(),
     node: process.version, cpu: cpus()[0].model, platform: process.platform + '/' + process.arch,
-    source_sha256, corpus_sha256, lock_sha256, pathological, security, performance, streaming };
+    source_sha256, corpus_sha256, lock_sha256, jotmori_source_sha256, pathological, security, performance, streaming };
   if (!validateReceipt(receipt)) throw new Error(JSON.stringify(validateReceipt.errors));
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'LEADERBOARD.md'), leaderboard(receipt));
