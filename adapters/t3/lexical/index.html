@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lexical</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 12px; font: 16px/1.5 system-ui, sans-serif }
+    #editor { height: calc(100vh - 24px); overflow: auto; border: 1px solid #aaa }
+    #editor-root { min-height: 100%; padding: 8px; white-space: pre-wrap; overflow-wrap: anywhere }
+    #editor-root p { margin: 0 0 .5em }
+    #editor-root .code { display: block; white-space: pre-wrap }
+    #editor-root li[aria-checked="true"]::marker { content: "☑ " }
+    #editor-root li[aria-checked="false"]::marker { content: "☐ " }
+  </style>
+</head>
+<body>
+  <main id="editor"></main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

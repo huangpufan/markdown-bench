@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { T3Profile, Capability } from '../../src/t3/types.js';
+import { lexicalAdapter } from './lexical-entry.js';
 
 const sourceCapabilities: Capability[] = ['basic_typing', 'clipboard_paste', 'zero_jump_geometry',
   'cjk_ime', 'table_editing', 'codeblock_editing', 'undo_redo', 'reopen_persistence', 'state_machine_fuzz'];
@@ -11,5 +12,6 @@ export const adapters: T3Adapter[] = [
     paradigm: 'source', roundtrip_policy: 'lossless_source', capabilities: [...sourceCapabilities] } },
   { page: 'textarea-baseline/index.html', profile: { adapter_id: 'textarea-baseline', name: 'Textarea Baseline',
     version: '1', package_name: 'native-textarea', paradigm: 'source', roundtrip_policy: 'lossless_source',
-    capabilities: [...sourceCapabilities] } }
+    capabilities: [...sourceCapabilities] } },
+  lexicalAdapter,
 ];
