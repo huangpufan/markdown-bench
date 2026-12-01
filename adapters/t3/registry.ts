@@ -1,3 +1,4 @@
+import { jotmoriAdapter } from './jotmori-entry.js';
 import { readFileSync } from 'node:fs';
 import type { T3Profile, Capability } from '../../src/t3/types.js';
 
@@ -11,5 +12,6 @@ export const adapters: T3Adapter[] = [
     paradigm: 'source', roundtrip_policy: 'lossless_source', capabilities: [...sourceCapabilities] } },
   { page: 'textarea-baseline/index.html', profile: { adapter_id: 'textarea-baseline', name: 'Textarea Baseline',
     version: '1', package_name: 'native-textarea', paradigm: 'source', roundtrip_policy: 'lossless_source',
-    capabilities: [...sourceCapabilities] } }
+    capabilities: [...sourceCapabilities] } },
+  ...(jotmoriAdapter ? [jotmoriAdapter] : [])
 ];
