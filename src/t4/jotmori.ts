@@ -8,27 +8,20 @@ export const jotmoriRoot = resolve(process.env.JOTMORI_ROOT || '/home/hpf/projec
 export async function jotmoriRenderer() {
   const fromEditor = createRequire(resolve(jotmoriRoot, 'package.json'));
   const lexerModule = pathToFileURL(resolve(jotmoriRoot, 'src/editor/safe-marked.ts')).href;
+  const htmlModule = pathToFileURL(resolve(jotmoriRoot, 'src/editor/html.ts')).href;
   const { safeMarkedLexer }: { safeMarkedLexer: (source: string) => TokensList | null } = await import(lexerModule);
+  const { sanitizeReadingFragment }: {
+    sanitizeReadingFragment: (html: string, purifier?: unknown) => DocumentFragment;
+  } = await import(htmlModule);
   const { marked }: typeof import('marked') = await import(pathToFileURL(fromEditor.resolve('marked')).href);
   const { default: purifier } = await import('isomorphic-dompurify');
-  // The editor's sanitizedFragment policy, executed against an isolated DOM.
-  const FORBID_TAGS = ['style', 'textarea', 'form', 'iframe', 'object', 'embed', 'base', 'meta',
-    'applet', 'script', 'title', 'xmp', 'noembed', 'noframes', 'plaintext'];
   return (markdown: string) => {
     const tokens = safeMarkedLexer(markdown);
     if (tokens === null) {
       const literal = markdown.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
       return `<pre class="markdown-leaf">${literal}</pre>`;
     }
-    const fragment = purifier.sanitize(marked.parser(tokens), { RETURN_DOM_FRAGMENT: true, FORBID_TAGS });
-    for (const input of fragment.querySelectorAll('input')) {
-      if (input.type !== 'checkbox' || !input.disabled) input.remove();
-    }
-    fragment.normalize();
-    for (const el of fragment.querySelectorAll('[data-edit-start],[data-edit-end],[data-source]')) {
-      for (const name of ['data-edit-start', 'data-edit-end', 'data-source']) el.removeAttribute(name);
-    }
-    for (const link of fragment.querySelectorAll('a')) link.draggable = false;
+    const fragment = sanitizeReadingFragment(marked.parser(tokens), purifier);
     const container = fragment.ownerDocument.createElement('div');
     container.append(fragment);
     return container.innerHTML;

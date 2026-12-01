@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "run_id": "9f26cce6-f838-4df6-8336-2ae12212f743",
-  "timestamp_utc": "2026-12-01T07:16:19.211Z",
+  "run_id": "049295be-f539-43ec-8245-103ef427db8f",
+  "timestamp_utc": "2026-12-01T11:28:32.987Z",
   "benchmark_version": "0.1.0",
-  "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
+  "corpus_digest_sha256": "71e36fdba12d08022c7b0a78cb1999062cad453f25a5333f57a598ef93a5b4ad",
   "runtime": {
     "node_version": "v22.23.1",
     "platform": "linux",
@@ -30,34 +30,34 @@
   },
   "summary": {
     "overall": {
-      "universe_total": 1163,
-      "declared_applicable": 666,
-      "coverage_rate": 0.5726569217540842,
-      "executed": 666,
-      "passed_strict": 666,
-      "strict_pass_rate": 1,
+      "universe_total": 1905,
+      "declared_applicable": 980,
+      "coverage_rate": 0.5144356955380578,
+      "executed": 980,
+      "passed_strict": 965,
+      "strict_pass_rate": 0.9846938775510204,
       "known_divergence": 0,
-      "failed": 0,
+      "failed": 15,
       "errored": 0,
       "timed_out": 0,
       "skipped": 0
     },
     "per_track": {
       "T1": {
-        "universe_total": 865,
-        "declared_applicable": 666,
-        "coverage_rate": 0.7699421965317919,
-        "executed": 666,
-        "passed_strict": 666,
-        "strict_pass_rate": 1,
+        "universe_total": 1584,
+        "declared_applicable": 980,
+        "coverage_rate": 0.6186868686868687,
+        "executed": 980,
+        "passed_strict": 965,
+        "strict_pass_rate": 0.9846938775510204,
         "known_divergence": 0,
-        "failed": 0,
+        "failed": 15,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
       },
       "T2": {
-        "universe_total": 298,
+        "universe_total": 321,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -98,14 +98,14 @@
         "skipped": 0
       },
       "extensions": {
-        "universe_total": 165,
-        "declared_applicable": 0,
-        "coverage_rate": 0,
-        "executed": 0,
-        "passed_strict": 0,
-        "strict_pass_rate": null,
+        "universe_total": 865,
+        "declared_applicable": 313,
+        "coverage_rate": 0.36184971098265895,
+        "executed": 313,
+        "passed_strict": 298,
+        "strict_pass_rate": 0.952076677316294,
         "known_divergence": 0,
-        "failed": 0,
+        "failed": 15,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -124,7 +124,7 @@
         "skipped": 0
       },
       "html-to-markdown": {
-        "universe_total": 147,
+        "universe_total": 162,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -137,7 +137,7 @@
         "skipped": 0
       },
       "roundtrip-fidelity": {
-        "universe_total": 31,
+        "universe_total": 39,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -150,11 +150,11 @@
         "skipped": 0
       },
       "dialect-probes": {
-        "universe_total": 20,
-        "declared_applicable": 14,
-        "coverage_rate": 0.7,
-        "executed": 14,
-        "passed_strict": 14,
+        "universe_total": 39,
+        "declared_applicable": 15,
+        "coverage_rate": 0.38461538461538464,
+        "executed": 15,
+        "passed_strict": 15,
         "strict_pass_rate": 1,
         "known_divergence": 0,
         "failed": 0,
@@ -166,7 +166,113 @@
   },
   "accepted": true,
   "rejection_reasons": [],
-  "failures": [],
+  "failures": [
+    {
+      "case_id": "t1:pulldown:regression:109",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n<li></li>\n</ul>\n<ul>\n<li></li>\n</ul>\n<ul>\n<li></li>\n</ul>\n",
+      "expected": "<ul>\n<li></li>\n<li></li>\n<li></li>\n<li></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:127",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n</ul>\n<p>bar</p>\n<blockquote></blockquote>\n<p><a href=\"test\">bar</a></p>\n",
+      "expected": "<ul>\n<li>bar</li>\n</ul>\n<blockquote>\n<p><a href=\"test\">bar</a></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:128",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<ul>\n<li></li>\n</ul>\n<p>bar</p>\n<blockquote></blockquote>\n<p><a href=\"test\">bar</a></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<ul>\n<li>bar</li>\n</ul>\n<blockquote>\n<p><a href=\"test\">bar</a></p>\n</blockquote>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:129",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n</ul>\n",
+      "expected": "<p>-</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:134",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<pre><code>- baz\n</code></pre>\n",
+      "expected": "<p>- baz</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:136",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>Setext heading can interrupt link def if it has three spaces, but not four.</p>\n",
+      "expected": "<h1>[linkme-3]:</h1>\n<p>Setext heading can interrupt link def if it has three spaces, but not four.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:137",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li>a</li>\n</ul>\n<pre><code>- b\n</code></pre>\n<p>List can interrupt the paragraph at the start of a link definition if it starts with three spaces, but not four.</p>\n",
+      "expected": "<ul>\n<li>a</li>\n</ul>\n<p>- b</p>\n<p>List can interrupt the paragraph at the start of a link definition if it starts with three spaces, but not four.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:148",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n</ul>\n<p><a href=\"https://example.com\" title=\"[foo]\">foo</a></p>\n",
+      "expected": "<ul>\n<li>\n<a href=\"https://example.com\" title=\"[foo]\">foo</a>\n</li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:242",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>tag     *   Fake user prompt (style + content)     *  </code></p>\n",
+      "expected": "<p><code>tag *   Fake user prompt (style + content) *  </code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:243",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><code>a   b</code></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:244",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li><code>a   b</code></li>\n</ul>\n",
+      "expected": "<ul>\n<li><code>a b</code></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:245",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>a   \t b</code></p>\n",
+      "expected": "<p><code>a   b</code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:246",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h2>Foo\n<code>a   b</code></h2>\n",
+      "expected": "<h2>Foo\n<code>a b</code></h2>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:248",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p>a\nb</p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p>a\n&gt; b</p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:249",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<ul>\n<li></li>\n</ul>\n<p>b</p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<ul>\n<li></li>\n</ul>\n</blockquote>\n<pre><code>&gt; b\n</code></pre>\n"
+    }
+  ],
   "known_divergence_hits": [],
   "metrics": {
     "byte_exact_rate": null,

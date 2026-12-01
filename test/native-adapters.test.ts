@@ -28,9 +28,9 @@ it('tags markdown-it substitutions before deduplication and preserves the canoni
 
 // Strict passes / declared applicable, with a fixed GFM configuration for each full run.
 const scores: Record<string, string[]> = {
-  'comrak-gfm': ['642/652', '26/28', '33/121', '13/17'],
-  'pulldown-cmark-gfm': ['649/652', '11/13', '118/145', '12/16'],
-  'goldmark-gfm': ['647/652', '23/27', '27/45', '14/15'],
+  'comrak-gfm': ['642/652', '26/28', '403/546', '15/19'],
+  'pulldown-cmark-gfm': ['649/652', '11/13', '472/570', '13/18'],
+  'goldmark-gfm': ['647/652', '23/27', '362/458', '15/17'],
 };
 
 for (const { profile, module } of nativeAdapters) {
@@ -53,7 +53,7 @@ for (const { profile, module } of nativeAdapters) {
     const receipt = await runBenchmark(cases, profile, module, { corpus_digest });
     expect(receipt.accepted, receipt.rejection_reasons.join('\n')).toBe(true);
     const { overall, per_subtrack } = receipt.summary;
-    expect(overall).toMatchObject({ universe_total: 1163, executed: overall.declared_applicable,
+    expect(overall).toMatchObject({ universe_total: 1905, executed: overall.declared_applicable,
       skipped: 0, errored: 0, timed_out: 0 });
     const subtracks = ['commonmark', 'gfm', 'extensions', 'dialect-probes'];
     expect(subtracks.map(key => {

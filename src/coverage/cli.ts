@@ -7,6 +7,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     out: { type: 'string', default: 'results/coverage' },
+    root: { type: 'string', default: process.cwd() },
     'min-transition-rate': { type: 'string', default: '0' }
   }
 });
@@ -18,8 +19,8 @@ if (
   minimum < 0 ||
   minimum > 1
 )
-  throw Error('Usage: coverage:audit [--out directory] [--min-transition-rate 0..1]');
-const receipt = runCoverageAudit();
+  throw Error('Usage: coverage:audit [--root directory] [--out directory] [--min-transition-rate 0..1]');
+const receipt = runCoverageAudit(resolve(values.root!));
 if (!validateCoverageReceipt(receipt)) throw Error(JSON.stringify(validateCoverageReceipt.errors));
 const dir = resolve(values.out!);
 mkdirSync(dir, { recursive: true });

@@ -106,13 +106,13 @@ it('requires a streaming chunk boundary inside the markup', () => {
 
 it('runs the CLI, reads both artifacts, and enforces the overall floor', () => {
   const dir = directory();
-  function run(min: string) {
+  function run(min: string, rootDir = process.cwd()) {
     const path = join(dir, 'cli.log'),
       output = openSync(path, 'w');
     try {
       const result = spawnSync(
         process.execPath,
-        ['--import', 'tsx', 'src/coverage/cli.ts', 'audit', '--out', dir, '--min-transition-rate', min],
+        ['--import', 'tsx', 'src/coverage/cli.ts', 'audit', '--root', rootDir, '--out', dir, '--min-transition-rate', min],
         { stdio: ['ignore', output, output] }
       );
       if (result.error) throw result.error;
@@ -121,12 +121,28 @@ it('runs the CLI, reads both artifacts, and enforces the overall floor', () => {
       closeSync(output);
     }
   }
-  const result = run('0');
+  const result = run('1');
   expect(result.status, result.log).toBe(0);
   const receipt = JSON.parse(readFileSync(join(dir, 'coverage.receipt.json'), 'utf8'));
   expect(validateCoverageReceipt(receipt)).toBe(true);
   expect(receipt).toEqual(baseline);
   expect(readFileSync(join(dir, 'COVERAGE.md'), 'utf8')).toBe(renderCoverageMarkdown(receipt));
   expect(result.log).toContain('| Overall |');
-  expect(run('1')).toMatchObject({ status: 1, log: expect.stringContaining('below') });
+
+  // Verify the floor fails non-zero when a witness is missing.
+  const reducedRoot = directory();
+  copyFileSync('package.json', join(reducedRoot, 'package.json'));
+  for (const registry of ['cc-by-sa-4.0', 'permissive', 'clean-room']) {
+    const path = 'corpora/' + registry;
+    mkdirSync(join(reducedRoot, path), { recursive: true });
+    copyFileSync(path + '/cases.jsonl', join(reducedRoot, path, 'cases.jsonl'));
+  }
+  for (const name of ['t4-streaming-traces', 't4-security-xss', 't4-pathological', 't3-interactive-cases']) {
+    const file = 'corpora/clean-room/' + name + '.json';
+    copyFileSync(file, join(reducedRoot, file));
+  }
+  const t3Path = join(reducedRoot, 'corpora/clean-room/t3-interactive-cases.json');
+  const t3Rows: T3Case[] = JSON.parse(readFileSync(t3Path, 'utf8'));
+  writeFileSync(t3Path, JSON.stringify(t3Rows.filter((c) => c.viewport?.width !== 360)));
+  expect(run('1', reducedRoot)).toMatchObject({ status: 1, log: expect.stringContaining('below') });
 }, 15000);

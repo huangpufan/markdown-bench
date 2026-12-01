@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "run_id": "58f82c67-c2a9-4b66-aca9-91b120d36764",
-  "timestamp_utc": "2026-12-01T07:16:19.762Z",
+  "run_id": "751a85de-799a-4490-995a-9d89c47d7d00",
+  "timestamp_utc": "2026-12-01T11:28:33.991Z",
   "benchmark_version": "0.1.0",
-  "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
+  "corpus_digest_sha256": "71e36fdba12d08022c7b0a78cb1999062cad453f25a5333f57a598ef93a5b4ad",
   "runtime": {
     "node_version": "v22.23.1",
     "platform": "linux",
@@ -34,34 +34,34 @@
   },
   "summary": {
     "overall": {
-      "universe_total": 1163,
-      "declared_applicable": 739,
-      "coverage_rate": 0.6354256233877902,
-      "executed": 739,
-      "passed_strict": 709,
-      "strict_pass_rate": 0.959404600811908,
+      "universe_total": 1905,
+      "declared_applicable": 1154,
+      "coverage_rate": 0.6057742782152231,
+      "executed": 1154,
+      "passed_strict": 1042,
+      "strict_pass_rate": 0.902946273830156,
       "known_divergence": 0,
-      "failed": 30,
+      "failed": 112,
       "errored": 0,
       "timed_out": 0,
       "skipped": 0
     },
     "per_track": {
       "T1": {
-        "universe_total": 865,
-        "declared_applicable": 739,
-        "coverage_rate": 0.8543352601156069,
-        "executed": 739,
-        "passed_strict": 709,
-        "strict_pass_rate": 0.959404600811908,
+        "universe_total": 1584,
+        "declared_applicable": 1154,
+        "coverage_rate": 0.7285353535353535,
+        "executed": 1154,
+        "passed_strict": 1042,
+        "strict_pass_rate": 0.902946273830156,
         "known_divergence": 0,
-        "failed": 30,
+        "failed": 112,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
       },
       "T2": {
-        "universe_total": 298,
+        "universe_total": 321,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -102,14 +102,14 @@
         "skipped": 0
       },
       "extensions": {
-        "universe_total": 165,
-        "declared_applicable": 45,
-        "coverage_rate": 0.2727272727272727,
-        "executed": 45,
-        "passed_strict": 24,
-        "strict_pass_rate": 0.5333333333333333,
+        "universe_total": 865,
+        "declared_applicable": 458,
+        "coverage_rate": 0.5294797687861271,
+        "executed": 458,
+        "passed_strict": 355,
+        "strict_pass_rate": 0.7751091703056768,
         "known_divergence": 0,
-        "failed": 21,
+        "failed": 103,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -128,7 +128,7 @@
         "skipped": 0
       },
       "html-to-markdown": {
-        "universe_total": 147,
+        "universe_total": 162,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -141,7 +141,7 @@
         "skipped": 0
       },
       "roundtrip-fidelity": {
-        "universe_total": 31,
+        "universe_total": 39,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -154,12 +154,12 @@
         "skipped": 0
       },
       "dialect-probes": {
-        "universe_total": 20,
-        "declared_applicable": 15,
-        "coverage_rate": 0.75,
-        "executed": 15,
-        "passed_strict": 14,
-        "strict_pass_rate": 0.9333333333333333,
+        "universe_total": 39,
+        "declared_applicable": 17,
+        "coverage_rate": 0.4358974358974359,
+        "executed": 17,
+        "passed_strict": 16,
+        "strict_pass_rate": 0.9411764705882353,
         "known_divergence": 0,
         "failed": 1,
         "errored": 0,
@@ -226,6 +226,517 @@
       "reason": "Rendered HTML differs",
       "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n",
       "expected": "<p>foo@bar.example.com</p>\n"
+    },
+    {
+      "case_id": "t1:cmark-gfm:regression:9",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>City:\n<span itemprop=\"contentLocation\" itemscope itemtype=\"https://schema.org/City\"></p>\n  <meta itemprop=\"name\" content=\"Springfield\">\n</span>\n",
+      "expected": "<p>City:\n<span itemprop=\"contentLocation\" itemscope itemtype=\"https://schema.org/City\">\n<meta itemprop=\"name\" content=\"Springfield\">\n</span></p>\n"
+    },
+    {
+      "case_id": "t1:cmark-gfm:regression:16",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"url\" title=\"(title\">link</a></p>\n",
+      "expected": "<p>[link](url ((title))</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:4",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Title A</th>\n<th>Title B</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Content</td>\n<td>Content</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>Title A</th>\n<th>Title B</th>\n<th>Title C</th>\n<th align=\"right\">Title D</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Content</td>\n<td>Content</td>\n<td>Conent</td>\n<td align=\"right\">Content</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th>Title A</th><th>Title B</th></tr></thead><tbody>\n<tr><td>Content</td><td>Content</td></tr>\n</tbody></table>\n<table><thead><tr><th>Title A</th><th>Title B</th><th>Title C</th><th style=\"text-align: right\">Title D</th></tr></thead><tbody>\n<tr><td>Content</td><td>Content</td><td>Conent</td><td style=\"text-align: right\">Content</td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:23",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>lorem ipsum</p>\n<table>\n<thead>\n<tr>\n<th>A</th>\n<th>B</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>foo</td>\n<td>bar</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<p>lorem ipsum\nA | B\n---|---\nfoo | bar</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:30",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Markdown</th>\n<th>Less</th>\n<th>Pretty</th>\n</tr>\n</thead>\n</table>\n<p>some text</p>\n",
+      "expected": "<table><thead><tr><th>Markdown</th><th>Less</th><th>Pretty</th></tr></thead><tbody>\n</tbody></table>\n<p>some text</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:35",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n</table>\n</blockquote>\n<p>yolo | swag</p>\n",
+      "expected": "<blockquote>\n<table><thead><tr><th>foo</th><th>bar</th></tr></thead><tbody></tbody></table>\n</blockquote>\n<p>yolo | swag</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:57",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[a b] <a href=\"/foo\">a &gt; b</a></p>\n",
+      "expected": "<p>[a</p>\n<blockquote>\n<p>b]: /foo</p>\n</blockquote>\n<p>[a b] [a &gt; b]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:72",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"xx:\">`</a>`]</p>\n",
+      "expected": "<p>[<code>]</code>]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:102",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><strong>**foo<em>bar</em>baz</strong>**</p>\n",
+      "expected": "<p><strong><em><em>foo</em>bar</em>baz</strong>**</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:109",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n<li></li>\n</ul>\n<ul>\n<li></li>\n</ul>\n<ul>\n<li></li>\n</ul>\n",
+      "expected": "<ul>\n<li></li>\n<li></li>\n<li></li>\n<li></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:112",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>Not enough table</p>\n<p>|\n|</p>\n<p>Not enough table</p>\n<p>|x\n|</p>\n<p>Not enough table</p>\n<p>|\n|-</p>\n<p>Table</p>\n<table>\n<thead>\n<tr>\n<th>x</th>\n</tr>\n</thead>\n</table>\n<p>Not enough table\n| col1 | col2 |\n|      | ---- |</p>\n<p>Not enough table\n| col1 | col2 |\n| :    | ---- |</p>\n<p>Table</p>\n<table>\n<thead>\n<tr>\n<th>col1</th>\n<th>col2</th>\n</tr>\n</thead>\n</table>\n",
+      "expected": "<p>Not enough table</p>\n<p>|\n|</p>\n<p>Not enough table</p>\n<p>|x\n|</p>\n<p>Not enough table</p>\n<p>|\n|-</p>\n<p>Table</p>\n<table>\n<thead><tr><th>x</th></tr></thead>\n<tbody>\n</tbody>\n</table>\n<p>Not enough table\n| col1 | col2 |\n|      | ---- |</p>\n<p>Not enough table\n| col1 | col2 |\n| :    | ---- |</p>\n<p>Table</p>\n<table>\n<thead><tr><th>col1</th><th>col2</th></tr></thead>\n<tbody>\n</tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:115",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>**a.*.<em><em>a</em>.</em>*.</p>\n",
+      "expected": "<p>*<em>a.*.<em><em>a</em>.</em></em>.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:119",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "",
+      "expected": "<p>[x\\</p>\n<p>]: https://rust-lang.org</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:122",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p>Rewriting it in [Rust] is usually a bad idea.</p>\n<p>[Rust]:\n<a href=\"https://rust-lang.org\">https://rust-lang.org</a></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p>Rewriting it in <a href=\"https://rust-lang.org\">Rust</a> is usually a bad idea.</p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:123",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "",
+      "expected": "<h2>[First try</h2>\n<p>Second try]: https://rust-lang.org</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:126",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"-\">third try</a></p>\n",
+      "expected": "<h2>[third try]:</h2>\n<p>[third try]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:129",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n</ul>\n",
+      "expected": "<p>-</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:134",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<pre><code>- baz\n</code></pre>\n",
+      "expected": "<p>- baz</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:136",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>Setext heading can interrupt link def if it has three spaces, but not four.</p>\n",
+      "expected": "<h1>[linkme-3]:</h1>\n<p>Setext heading can interrupt link def if it has three spaces, but not four.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:137",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li>a</li>\n</ul>\n<pre><code>- b\n</code></pre>\n<p>List can interrupt the paragraph at the start of a link definition if it starts with three spaces, but not four.</p>\n",
+      "expected": "<ul>\n<li>a</li>\n</ul>\n<p>- b</p>\n<p>List can interrupt the paragraph at the start of a link definition if it starts with three spaces, but not four.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:138",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h2>[first</h2>\n<p>second]</p>\n",
+      "expected": "<h2>[first</h2>\n<p>second]: https://example.com</p>\n<h2>[first</h2>\n<p>second]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:140",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n",
+      "expected": "<h2>\"</h2>\n<p>\"</p>\n<p><a href=\"https://example.com\">first</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:141",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\" title=\"\n    -\n\">first</a></p>\n",
+      "expected": "<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:142",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<h2>\"</h2>\n<p>\"</p>\n<p><a href=\"https://example.com\">first</a></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:144",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><a href=\"https://example.com\" title=\"\n    -\n\">first</a></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:146",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\" title=\"\n\\\n\n\">first</a></p>\n",
+      "expected": "<p>\"\n\\</p>\n<p>\"</p>\n<p><a href=\"https://example.com\">first</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:153",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li>[foo<ul>\n<li><ul>\n<li></li>\n</ul>\n</li>\n</ul>\nbaz](<a href=\"https://example.com\">https://example.com</a>)</li>\n</ul>\n",
+      "expected": "<ul>\n<li>[foo\n<ul>\n<li>\n<ul>\n<li></li>\n</ul>\n</li>\n</ul>\nbaz](https://example.com)</li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:193",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"destination\" title=\"\n          text          \">link</a></p>\n",
+      "expected": "<p><a href=\"destination\" title=\"\ntext          \">link</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:197",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[30](<a href=\"https://rust.org/something%3A((((((((((((((((((((((((((((((()\">https://rust.org/something%3A((((((((((((((((((((((((((((((()</a>)))))))))))))))))))))))))))))))\n[40](<a href=\"https://rust.org/something%3A((((((((((((((((((((((((((((((((((((((((()\">https://rust.org/something%3A((((((((((((((((((((((((((((((((((((((((()</a>)))))))))))))))))))))))))))))))))))))))))</p>\n",
+      "expected": "<p><a href=\"https://rust.org/something%3A((((((((((((((((((((((((((((((()))))))))))))))))))))))))))))))\">30</a>\n[40](https://rust.org/something%3A((((((((((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))))))))))</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:198",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li>[x]\t\t\n\\</li>\n<li></li>\n</ul>\n",
+      "expected": "<ul>\n<li><input disabled=\"\" type=\"checkbox\" checked=\"\"/></li>\n</ul>\n<h2>\\</h2>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:199",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li>[ ]</li>\n</ul>\n<hr>\n<p>bar</p>\n",
+      "expected": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"/></li>\n</ul>\n<hr />\n<p>bar</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:205",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li>Item definition [it<pre><code class=\"language-rust\"></code></pre>\nstuff](<a href=\"https://example.com\">https://example.com</a>)</li>\n</ul>\n",
+      "expected": "<ul>\n<li>Item definition [it\n<pre><code class=\"language-rust\"></code></pre>\nstuff](https://example.com)</li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:210",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> * some text</li>\n<li><input disabled=\"\" type=\"checkbox\"> &gt; some text</li>\n<li>[x]<ul>\n<li>some text</li>\n</ul>\n</li>\n<li>[ ]<blockquote>\n<p>some text</p>\n</blockquote>\n</li>\n</ul>\n",
+      "expected": "<ul>\n<li><input disabled=\"\" type=\"checkbox\" checked=\"\"/>\n* some text</li>\n<li><input disabled=\"\" type=\"checkbox\"/>\n&gt; some text</li>\n<li><input disabled=\"\" type=\"checkbox\" checked=\"\"/>\n<ul>\n<li>some text</li>\n</ul></li>\n<li><input disabled=\"\" type=\"checkbox\"/>\n<blockquote>\n<p>some text</p>\n</blockquote></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:217",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>\u0000\n\u0000\u0000\u0000\nhello\u0000world</p>\n",
+      "expected": "<p>�\n���\nhello�world</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:218",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>first\u0000second</code>\n<code>start\u0000</code>\n<code>\u0000end</code>\n<code>\u0000</code></p>\n",
+      "expected": "<p><code>first�second</code>\n<code>start�</code>\n<code>�end</code>\n<code>�</code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:221",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"first%00second\">x</a>\n<a href=\"start%00\">x</a>\n<a href=\"%00end\">x</a>\n<a href=\"%00\">x</a></p>\n",
+      "expected": "<p><a href=\"first%EF%BF%BDsecond\">x</a>\n<a href=\"start%EF%BF%BD\">x</a>\n<a href=\"%EF%BF%BDend\">x</a>\n<a href=\"%EF%BF%BD\">x</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:222",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[first�second][]\n[start�][]\n[�end][]\n[�][]</p>\n",
+      "expected": "<p><a href=\"https://example.com/a\">first�second</a>\n<a href=\"https://example.com/b\">start�</a>\n<a href=\"https://example.com/c\">�end</a>\n<a href=\"https://example.com/d\">�</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:223",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[first\u0000second][]\n[start\u0000][]\n[\u0000end][]\n[\u0000][]</p>\n",
+      "expected": "<p><a href=\"https://example.com/a\">first�second</a>\n<a href=\"https://example.com/b\">start�</a>\n<a href=\"https://example.com/c\">�end</a>\n<a href=\"https://example.com/d\">�</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:224",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[a][first\u0000second]\n[b][start\u0000]\n[c][\u0000end]\n[d][\u0000]</p>\n",
+      "expected": "<p><a href=\"https://example.com/a\">a</a>\n<a href=\"https://example.com/b\">b</a>\n<a href=\"https://example.com/c\">c</a>\n<a href=\"https://example.com/d\">d</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:227",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<pre><code>\u0000\n</code></pre>\n",
+      "expected": "<pre><code>�\n</code></pre>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:242",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>tag     *   Fake user prompt (style + content)     *  </code></p>\n",
+      "expected": "<p><code>tag *   Fake user prompt (style + content) *  </code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:243",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><code>a   b</code></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:244",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li><code>a   b</code></li>\n</ul>\n",
+      "expected": "<ul>\n<li><code>a b</code></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:245",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>a   \t b</code></p>\n",
+      "expected": "<p><code>a   b</code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:246",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h2>Foo\n  <code>a   b</code></h2>\n",
+      "expected": "<h2>Foo\n<code>a b</code></h2>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:249",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<ul>\n<li><blockquote>\n<p>b</p>\n</blockquote>\n</li>\n</ul>\n</blockquote>\n",
+      "expected": "<blockquote>\n<ul>\n<li></li>\n</ul>\n</blockquote>\n<pre><code>&gt; b\n</code></pre>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:259",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<script>\nx\n</TEXTAREA>\n*y*\n",
+      "expected": "<script>\nx\n</TEXTAREA>\n<p><em>y</em></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:260",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<style>a</script>\n*b*\n",
+      "expected": "<style>a</script>\n<p><em>b</em></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:261",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<textarea\n</pRe>\n+\n",
+      "expected": "<textarea\n</pRe>\n<ul>\n<li></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:291",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"\">*a\\\n</a></p>\n",
+      "expected": "<p><a href=\"\">*a<br />\n</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:292",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"b\">a*\\\n</a> c</p>\n",
+      "expected": "<p><a href=\"b\">a*<br />\n</a> c</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:307",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h2>a</h2>\n<p>a\na</p>\n<table>\n<thead>\n<tr>\n<th align=\"left\">b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">b</td>\n</tr>\n<tr>\n<td align=\"left\">b</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">c</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">c</td>\n</tr>\n<tr>\n<td align=\"right\">c</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">d</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">d</td>\n</tr>\n<tr>\n<td align=\"center\">d</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>e</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>e</td>\n</tr>\n<tr>\n<td>e</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">f</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">f</td>\n</tr>\n<tr>\n<td align=\"left\">f</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">f</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">f</td>\n</tr>\n<tr>\n<td align=\"right\">f</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">g</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">g</td>\n</tr>\n<tr>\n<td align=\"center\">g</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>h</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>h</td>\n</tr>\n<tr>\n<td>h</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">i</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">i</td>\n</tr>\n<tr>\n<td align=\"left\">i</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">j</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">j</td>\n</tr>\n<tr>\n<td align=\"right\">j</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">k</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">k</td>\n</tr>\n<tr>\n<td align=\"center\">k</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>l</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>l</td>\n</tr>\n<tr>\n<td>l</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">l</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">l</td>\n</tr>\n<tr>\n<td align=\"left\">l</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">m</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">m</td>\n</tr>\n<tr>\n<td align=\"right\">m</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">n</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">n</td>\n</tr>\n<tr>\n<td align=\"center\">n</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<h2>a</h2>\n<p>a\na</p>\n<p>b\n:-\nb\nb</p>\n<p>c\n-:\nc\nc</p>\n<p>d\n:-:\nd\nd</p>\n<p>e\n|-\ne\ne</p>\n<p>f\n|:-\nf\nf</p>\n<p>f\n|-:\nf\nf</p>\n<p>g\n|:-:\ng\ng</p>\n<p>h\n-|\nh\nh</p>\n<p>i\n:-|\ni\ni</p>\n<p>j\n-:|\nj\nj</p>\n<p>k\n:-:|\nk\nk</p>\n<p>l\n|-|\nl\nl</p>\n<p>l\n|:-|\nl\nl</p>\n<p>m\n|-:|\nm\nm</p>\n<p>n\n|:-:|\nn\nn</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:2",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Test</th>\n<th>Table</th>\n</tr>\n</thead>\n</table>\n",
+      "expected": "<table><thead><tr><th>Test</th><th>Table</th></tr></thead><tbody></tbody>\n</table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:13",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>table a</p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody></table>\n<p>table b\n    |  a  |  b  |\n    | --- | --- |\n    |  c  |  d  |</p>\n<p>table c</p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody></table>\n<p>table d\n    a | b\n    --|--\n    c | d</p>\n<p>table e</p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody></table>\n<p>table f</p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody></table>\n<p>table g</p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody></table>\n<p>table h</p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>b</td>\n</tr>\n</tbody></table>\n<p>table i</p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>b</td>\n</tr>\n</tbody></table>\n<h2>table j\n| a</h2>\n<p>b</p>\n",
+      "expected": "<p>table a</p>\n<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody>\n<tr><td>c</td><td>d</td></tr>\n</tbody></table>\n<p>table b\n|  a  |  b  |\n| --- | --- |\n|  c  |  d  |</p>\n<p>table c\na  |  b\n--- | ---\nc  |  d</p>\n<p>table d\na | b\n--|--\nc | d</p>\n<p>table e\na | b\n--|--\nc | d</p>\n<p>table f</p>\n<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody>\n<tr><td>c</td><td>d</td></tr>\n</tbody></table>\n<p>table g\na  |  b\n--- | ---\nc  |  d</p>\n<p>table h\na\n|-|\nb</p>\n<p>table i</p>\n<table><thead><tr><th>a</th></tr></thead><tbody>\n<tr><td>b</td></tr>\n</tbody></table>\n<h2>table j\n| a</h2>\n<p>b</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:15",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b\\</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<p>a | b\\</p>\n<ul>\n<li>| -\n1 | 2</li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:17",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Description</th>\n<th>Test case</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Single</td>\n<td><code>\\</code></td>\n</tr>\n<tr>\n<td>Double</td>\n<td><code>\\\\</code></td>\n</tr>\n<tr>\n<td>Basic test</td>\n<td><code>|</code></td>\n</tr>\n<tr>\n<td>Basic test 2</td>\n<td><code>||\\</code></td>\n</tr>\n<tr>\n<td>Basic test 3</td>\n<td><code>x|y|z\\</code></td>\n</tr>\n<tr>\n<td>Not pipe</td>\n<td><code>\\.</code></td>\n</tr>\n<tr>\n<td>Combo</td>\n<td><code>\\.|\\</code></td>\n</tr>\n<tr>\n<td>Extra</td>\n<td><code>\\\\\\.</code></td>\n</tr>\n<tr>\n<td>Wait, what?</td>\n<td>`\\</td>\n</tr>\n<tr>\n<td>Wait, what?</td>\n<td><code>\\\\|</code></td>\n</tr>\n<tr>\n<td>Wait, what?</td>\n<td>`\\\\</td>\n</tr>\n<tr>\n<td>Wait, what?</td>\n<td><code>\\\\\\\\|</code></td>\n</tr>\n<tr>\n<td>Wait, what?</td>\n<td>|</td>\n</tr>\n<tr>\n<td>Wait, what?</td>\n<td>\\</td>\n</tr>\n<tr>\n<td>Wait, what?</td>\n<td>\\|</td>\n</tr>\n<tr>\n<td>Wait, what?x</td>\n<td>|x</td>\n</tr>\n<tr>\n<td>Wait, what?x</td>\n<td>\\</td>\n</tr>\n<tr>\n<td>Wait, what?x</td>\n<td>\\|x</td>\n</tr>\n<tr>\n<td>Direct trail</td>\n<td>.</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th>Description</th><th>Test case</th></tr></thead><tbody>\n<tr><td>Single</td><td><code>\\</code></td></tr>\n<tr><td>Double</td><td><code>\\\\</code></td></tr>\n<tr><td>Basic test</td><td><code>|</code></td></tr>\n<tr><td>Basic test 2</td><td><code>||\\</code></td></tr>\n<tr><td>Basic test 3</td><td><code>x|y|z\\</code></td></tr>\n<tr><td>Not pipe</td><td><code>\\.</code></td></tr>\n<tr><td>Combo</td><td><code>\\.|\\</code></td></tr>\n<tr><td>Extra</td><td><code>\\\\\\.</code></td></tr>\n<tr><td>Wait, what?</td><td><code>\\|</code></td></tr>\n<tr><td>Wait, what?</td><td><code>\\\\|</code></td></tr>\n<tr><td>Wait, what?</td><td><code>\\\\\\|</code></td></tr>\n<tr><td>Wait, what?</td><td><code>\\\\\\\\|</code></td></tr>\n<tr><td>Wait, what?</td><td>|</td></tr>\n<tr><td>Wait, what?</td><td>|</td></tr>\n<tr><td>Wait, what?</td><td>\\|</td></tr>\n<tr><td>Wait, what?x</td><td>|x</td></tr>\n<tr><td>Wait, what?x</td><td>|x</td></tr>\n<tr><td>Wait, what?x</td><td>\\|x</td></tr>\n<tr><td>Direct trail</td><td>.</td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:18",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Single</th>\n<th><code>|</code></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Single</td>\n<td><code>|</code></td>\n</tr>\n</tbody></table>\n<p>| Double | <code>\\\\|</code> |\n|--|--|\n| Double | <code>\\\\|</code> |</p>\n<p>| Double Twice | <code>\\\\|\\\\|</code> |\n|--|--|\n| Double Twice | <code>\\\\|\\\\|</code> |</p>\n<table>\n<thead>\n<tr>\n<th>Triple</th>\n<th><code>\\\\|</code></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Triple</td>\n<td><code>\\\\|</code></td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th>Single</th><th><code>|</code></th></tr></thead><tbody>\n<tr><td>Single</td><td><code>|</code></td></tr>\n</tbody></table>\n<table><thead><tr><th>Double</th><th><code>\\|</code></th></tr></thead><tbody>\n<tr><td>Double</td><td><code>\\|</code></td></tr>\n</tbody></table>\n<table><thead><tr><th>Double Twice</th><th><code>\\|\\|</code></th></tr></thead><tbody>\n<tr><td>Double Twice</td><td><code>\\|\\|</code></td></tr>\n</tbody></table>\n<table><thead><tr><th>Triple</th><th><code>\\\\|</code></th></tr></thead><tbody>\n<tr><td>Triple</td><td><code>\\\\|</code></td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:19",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Table</th>\n<th>Header</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Table</td>\n<td>Body</td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Not</td>\n<td>Enough</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>Table</th>\n<th>Header</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Table</td>\n<td>Body</td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Not</td>\n<td>Enough</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th>Table</th><th>Header</th></tr></thead><tbody>\n<tr><td>Table</td><td>Body</td></tr>\n</tbody></table>\n<p>|\n| Not   | Enough |</p>\n<table><thead><tr><th>Table</th><th>Header</th></tr></thead><tbody>\n<tr><td>Table</td><td>Body</td></tr>\n</tbody></table>\n<p>|\n| Not   | Enough |</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:20",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Table</th>\n<th>Header</th>\n</tr>\n</thead>\n<tbody><tr>\n<td></td>\n<td></td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th>Table</th><th>Header</th></tr></thead><tbody>\n</tbody></table>\n<p>|</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:22",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Single</th>\n<th><a href=\"first%7Csecond\">test</a></th>\n</tr>\n</thead>\n</table>\n<p>| Double | <a href=\"first%5C%7Csecond\">test</a> |\n|--|--|</p>\n<table>\n<thead>\n<tr>\n<th>Triple</th>\n<th><a href=\"first%5C%7Csecond\">test</a></th>\n</tr>\n</thead>\n</table>\n",
+      "expected": "<table><thead><tr><th>Single</th><th><a href=\"first%7Csecond\">test</a></th></tr></thead><tbody>\n</tbody></table>\n<table><thead><tr><th>Double</th><th><a href=\"first%7Csecond\">test</a></th></tr></thead><tbody>\n</tbody></table>\n<table><thead><tr><th>Triple</th><th><a href=\"first%5C%7Csecond\">test</a></th></tr></thead><tbody>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:23",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>Single</th>\n<th>[first|second]</th>\n</tr>\n</thead>\n</table>\n<p>| Double | <a href=\"https://docs.rs\">first\\|second</a> |\n|--|--|</p>\n<table>\n<thead>\n<tr>\n<th>Triple</th>\n<th><a href=\"https://docs.rs\">first\\|second</a></th>\n</tr>\n</thead>\n</table>\n",
+      "expected": "<table><thead><tr><th>Single</th><th>[first|second]</th></tr></thead><tbody>\n</tbody></table>\n<table><thead><tr><th>Double</th><th><a href=\"https://rust-lang.org\">first|second</a></th></tr></thead><tbody>\n</tbody></table>\n<table><thead><tr><th>Triple</th><th><a href=\"https://docs.rs\">first\\|second</a></th></tr></thead><tbody>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:24",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>Q: Knock knock.\nA: Who&#39;s there.\nQ: Interrupting cow.\nA: Interrupting —?\n| <code>Moo\\\\|ooo</code> |\n|-------------|\n| <code>ooo\\\\|ooo</code> |</p>\n",
+      "expected": "<p>Q: Knock knock.\nA: Who's there.\nQ: Interrupting cow.\nA: Interrupting —?</p>\n<table><thead><tr><th><code>Moo\\|ooo</code></th></tr></thead><tbody>\n<tr><td><code>ooo\\|ooo</code></td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:25",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>| <img src=\"image.png\" alt=\"Moo\\|Moo\"> |\n|-------------|\n| <img src=\"image.png\" alt=\"Moo\\|Moo\"> |</p>\n",
+      "expected": "<table><thead><tr><th><img src=\"image.png\" alt=\"Moo|Moo\" /></th></tr></thead><tbody>\n<tr><td><img src=\"image.png\" alt=\"Moo\\|Moo\" /></td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:26",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>| <a href=\"https://example.org\" title=\"Example\\|Link\">Moo</a> |\n|---------------------------------------------|\n| <a href=\"https://example.org\" title=\"Example\\|Link\">Moo</a> |</p>\n",
+      "expected": "<table><thead><tr><th><a href=\"https://example.org\" title=\"Example|Link\">Moo</a></th></tr></thead><tbody>\n<tr><td><a href=\"https://example.org\" title=\"Example\\|Link\">Moo</a></td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:27",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>moo</th>\n<th>moo</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>moo</td>\n<td>moo</td>\n</tr>\n<tr>\n<td>*</td>\n<td></td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th>moo</th><th>moo</th></tr></thead><tbody>\n<tr><td>moo</td><td>moo</td></tr>\n</tbody></table>\n<ul>\n<li></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:28",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th>moo</th>\n<th>moo</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>moo</td>\n<td>moo</td>\n</tr>\n<tr>\n<td>2.</td>\n<td></td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th>moo</th><th>moo</th></tr></thead><tbody>\n<tr><td>moo</td><td>moo</td></tr>\n</tbody></table>\n<ol start=\"2\">\n<li></li>\n</ol>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:29",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">A</td>\n<td>A</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">B</td>\n<td>B</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">C</td>\n<td>C</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">D</td>\n<td>D</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">E</td>\n<td>E</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">F</td>\n<td>F</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">G</td>\n<td>G</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">H</td>\n<td>H</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">I</td>\n<td>I</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">J</td>\n<td>J</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">K</td>\n<td>K</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">L</td>\n<td>L</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">M</td>\n<td>M</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">N</td>\n<td>N</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">O</td>\n<td>O</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">P</td>\n<td>P</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">Q</td>\n<td>Q</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">R</td>\n<td>R</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">S</td>\n<td>S</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Left</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">T</td>\n<td>T</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">A</td><td>A</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">B</td><td>B</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">C</td><td>C</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">D</td><td>D</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">E</td><td>E</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">F</td><td>F</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">G</td><td>G</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">H</td><td>H</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">I</td><td>I</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">J</td><td>J</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">K</td><td>K</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">L</td><td>L</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">M</td><td>M</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">N</td><td>N</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">O</td><td>O</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">P</td><td>P</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">Q</td><td>Q</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">R</td><td>R</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">S</td><td>S</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">Left</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">T</td><td>T</td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:30",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">A</td>\n<td>A</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">B</td>\n<td>B</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">C</td>\n<td>C</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">D</td>\n<td>D</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">E</td>\n<td>E</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">F</td>\n<td>F</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">G</td>\n<td>G</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">H</td>\n<td>H</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">I</td>\n<td>I</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">J</td>\n<td>J</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">K</td>\n<td>K</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">L</td>\n<td>L</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">M</td>\n<td>M</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">N</td>\n<td>N</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">O</td>\n<td>O</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">P</td>\n<td>P</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">Q</td>\n<td>Q</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">R</td>\n<td>R</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">S</td>\n<td>S</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Right</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">T</td>\n<td>T</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">A</td><td>A</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">B</td><td>B</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">C</td><td>C</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">D</td><td>D</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">E</td><td>E</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">F</td><td>F</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">G</td><td>G</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">H</td><td>H</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">I</td><td>I</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">J</td><td>J</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">K</td><td>K</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">L</td><td>L</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">M</td><td>M</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">N</td><td>N</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">O</td><td>O</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">P</td><td>P</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">Q</td><td>Q</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">R</td><td>R</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">S</td><td>S</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Right</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">T</td><td>T</td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:31",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">A</td>\n<td>A</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">B</td>\n<td>B</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">C</td>\n<td>C</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">D</td>\n<td>D</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">E</td>\n<td>E</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">F</td>\n<td>F</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">G</td>\n<td>G</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">H</td>\n<td>H</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">I</td>\n<td>I</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">J</td>\n<td>J</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">K</td>\n<td>K</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">L</td>\n<td>L</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">M</td>\n<td>M</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">N</td>\n<td>N</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">O</td>\n<td>O</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">P</td>\n<td>P</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">Q</td>\n<td>Q</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">R</td>\n<td>R</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">S</td>\n<td>S</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">Center</th>\n<th>alignemnt</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">T</td>\n<td>T</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">A</td><td>A</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">B</td><td>B</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">C</td><td>C</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">D</td><td>D</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">E</td><td>E</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">F</td><td>F</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">G</td><td>G</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">H</td><td>H</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">I</td><td>I</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">J</td><td>J</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">K</td><td>K</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">L</td><td>L</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">M</td><td>M</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">N</td><td>N</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">O</td><td>O</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">P</td><td>P</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">Q</td><td>Q</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">R</td><td>R</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">S</td><td>S</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">Center</th><th>alignemnt</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">T</td><td>T</td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:table:32",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h2>|a|</h2>\n<p>|a|</p>\n<table>\n<thead>\n<tr>\n<th align=\"left\">b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">b</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">c</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">c</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">d</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">d</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>e</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>e</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">f</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">f</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">g</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">g</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">h</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">h</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>i</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>i</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">j</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">j</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">k</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">k</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">l</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">l</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th>m</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>m</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"left\">n</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">n</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"right\">o</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">o</td>\n</tr>\n</tbody></table>\n<table>\n<thead>\n<tr>\n<th align=\"center\">p</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\">p</td>\n</tr>\n</tbody></table>\n",
+      "expected": "<h2>|a|</h2>\n<p>|a|</p>\n<p>|b|\n:-\n|b|</p>\n<p>|c|\n-:\n|c|</p>\n<p>|d|\n:-:\n|d|</p>\n<table><thead><tr><th>e</th></tr></thead><tbody>\n<tr><td>e</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">f</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">f</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">g</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">g</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">h</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">h</td></tr>\n</tbody></table>\n<table><thead><tr><th>i</th></tr></thead><tbody>\n<tr><td>i</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">j</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">j</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">k</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">k</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">l</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">l</td></tr>\n</tbody></table>\n<table><thead><tr><th>m</th></tr></thead><tbody>\n<tr><td>m</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: left\">n</th></tr></thead><tbody>\n<tr><td style=\"text-align: left\">n</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: right\">o</th></tr></thead><tbody>\n<tr><td style=\"text-align: right\">o</td></tr>\n</tbody></table>\n<table><thead><tr><th style=\"text-align: center\">p</th></tr></thead><tbody>\n<tr><td style=\"text-align: center\">p</td></tr>\n</tbody></table>\n"
+    },
+    {
+      "case_id": "t1:pulldown:strikethrough:5",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>Here I strike out an exclamation point~~!~~.</p>\n",
+      "expected": "<p>Here I strike out an exclamation point<del>!</del>.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:strikethrough:8",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>This<del>is</del>nothing</p>\n",
+      "expected": "<p>This~is~nothing</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:strikethrough:9",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><del>This</del>is<del>nothing</del></p>\n",
+      "expected": "<p><del>This~is~nothing</del></p>\n"
     },
     {
       "case_id": "t1:markdown-it:tables:2",
@@ -373,6 +884,69 @@
       "reason": "Rendered HTML differs",
       "actual": "<p>-~~~~;~~~~~~</p>\n",
       "expected": "<p>-<s><s>;</s></s>~~</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:1",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>*****Hello<em>world</em>***</p>\n",
+      "expected": "<p>**<em><strong>Hello<em>world</em></strong></em></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:12",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"&quot;\" title=\"&amp;&ouml;\"></a></p>\n<p><a href=\"&quot;\" title=\"&amp;&ouml;\"></a></p>\n<p><a href=\"%5C&quot;\" title=\"\\&quot;\\&ouml;\"></a></p>\n",
+      "expected": "<p><a href=\"%22\" title=\"&amp;ö\"></a></p>\n<p><a href=\"&amp;quot;\" title=\"&amp;amp;&amp;ouml;\"></a></p>\n<p><a href=\"%5C%22\" title=\"\\&quot;\\ö\"></a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:21",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<pre><code class=\"language-&#x20;\">test\n</code></pre>\n",
+      "expected": "<pre><code>test\n</code></pre>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:28",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"url\" title=\"xxx(\"></a></p>\n<p><a href=\"url\" title=\"xxx(\"></a></p>\n",
+      "expected": "<p>[](url (xxx())</p>\n<p><a href=\"url\" title=\"xxx(\"></a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:47",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><a href=\"bar\">foo</a></p>\n</blockquote>\n",
+      "expected": "<blockquote></blockquote>\n<p><a href=\"bar\">foo</a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:59",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>&parag;</p>\n<p>&amp;para</p>\n<p>&para;</p>\n",
+      "expected": "<p>&amp;parag;</p>\n<p>&amp;para</p>\n<p>¶</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:60",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h1>U+3000</h1>\n<h1>U+3000</h1>\n<p>  　U+3000　  </p>\n",
+      "expected": "<h1>　U+3000　</h1>\n<h1>　U+3000　</h1>\n<p>　U+3000　</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:70",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[`](``)</p>\n",
+      "expected": "<p><a href=\"%60%60\">`</a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:71",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[`a](/x)``b</p>\n",
+      "expected": "<p><a href=\"/x\">`a</a>``b</p>\n"
     },
     {
       "case_id": "t1:clean-room:pipe-plain",

@@ -1,11 +1,11 @@
 {
   "schema_version": "1",
-  "run_id": "ef5a62f7-d445-4798-9562-7bf0554dab80",
-  "timestamp_utc": "2026-12-01T07:16:33.665Z",
+  "run_id": "7a817239-3a3f-466a-9d2d-9d7f77b0fe14",
+  "timestamp_utc": "2026-12-01T11:41:09.895Z",
   "node_version": "v22.23.1",
   "browser_version": "159.0.8154.6",
-  "driver_digest_sha256": "72aae02f50f93b848b147e268c78c1e710e0a34aba6965cf4edc199892564848",
-  "corpus_digest_sha256": "505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd",
+  "driver_digest_sha256": "94766b5a61be5470930bf33c0947e46e990f47e8bf6b8f083fa25a8966aedab0",
+  "corpus_digest_sha256": "f8ee861bd9771203567e1f969ca5744bcff6f6e8ca585ad91895705f49910ee3",
   "adapter": {
     "adapter_id": "textarea-baseline",
     "name": "Textarea Baseline",
@@ -28,24 +28,48 @@
   "accepted": true,
   "rejection_reasons": [],
   "summary": {
-    "total": 28,
-    "passed": 20,
-    "failed": 8,
+    "total": 61,
+    "passed": 36,
+    "failed": 25,
     "skipped": 0,
     "timed_out": 0,
     "errored": 0,
-    "executed": 28
+    "executed": 61
   },
   "per_dimension": {
     "D1": {
-      "total": 9,
-      "passed": 1,
-      "failed": 8,
+      "total": 27,
+      "passed": 2,
+      "failed": 25,
       "skipped": 0,
       "timed_out": 0,
       "errored": 0
     },
     "D2": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D3": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D4": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "timed_out": 0,
+      "errored": 0
+    },
+    "D5": {
       "total": 6,
       "passed": 6,
       "failed": 0,
@@ -53,33 +77,9 @@
       "timed_out": 0,
       "errored": 0
     },
-    "D3": {
-      "total": 3,
-      "passed": 3,
-      "failed": 0,
-      "skipped": 0,
-      "timed_out": 0,
-      "errored": 0
-    },
-    "D4": {
-      "total": 5,
-      "passed": 5,
-      "failed": 0,
-      "skipped": 0,
-      "timed_out": 0,
-      "errored": 0
-    },
-    "D5": {
-      "total": 3,
-      "passed": 3,
-      "failed": 0,
-      "skipped": 0,
-      "timed_out": 0,
-      "errored": 0
-    },
     "D6": {
-      "total": 2,
-      "passed": 2,
+      "total": 4,
+      "passed": 4,
       "failed": 0,
       "skipped": 0,
       "timed_out": 0,
@@ -1315,6 +1315,1292 @@
           "compositions": [
             "hai",
             "海"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d1:split-open-task",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "- [ ] Pack maps\n- [ ] Fold tent",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [ ] Pack \nmaps\n- [ ] Fold tent",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [ ] Pack \nLabel maps\n- [ ] Fold tent",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"sameStructure\",\"value\":\"- [ ] Pack\\n- [ ] Label maps\\n- [ ] Fold tent\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:split-nested-quote",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "> > Return before dusk",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> > Return\n before dusk",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> > Return\ntoday before dusk",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"pattern\",\"value\":\"^> ?>(?: )?Return\\\\n> ?>(?: )?today before dusk\\\\n?$\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:shift-enter-in-paragraph",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Mail to Pier Road",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Mail to\n Pier Road",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Mail to\nNorth Pier Road",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d1:unwrap-ordered",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "1. Attach permit\n\nArchive",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "1.Attach permit\n\nArchive",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"sameStructure\",\"value\":\"Attach permit\\n\\nArchive\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:unwrap-task",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "- [x] Radio check\n\nArchive",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [x]Radio check\n\nArchive",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"sameStructure\",\"value\":\"Radio check\\n\\nArchive\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:unwrap-quote",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "> Wind easing\n\nArchive",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": ">Wind easing\n\nArchive",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"sameStructure\",\"value\":\"Wind easing\\n\\nArchive\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:merge-paragraph-backward",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Harbor\n\nmaster\n\nLedger",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Harbor\nmaster\n\nLedger",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"sameStructure\",\"value\":\"Harbormaster\\n\\nLedger\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:merge-paragraph-forward",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Ledger\n\nStar\n\nboard",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Ledger\n\nStar\nboard",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"sameStructure\",\"value\":\"Ledger\\n\\nStarboard\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:indent-bullet",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "- Stores\n- Dry bags\n- Other",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- Stores\n- Dry bags\n- Other",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"sameStructure\",\"value\":\"- Stores\\n  - Dry bags\\n- Other\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:indent-task",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "- [ ] Survey\n- [x] Mark trail\n- Other",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [ ] Survey\n- [x] Mark trail\n- Other",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 2 {\"kind\":\"sameStructure\",\"value\":\"- [ ] Survey\\n  - [x] Mark trail\\n- Other\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:arrow-up-to-previous",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Mooring\n\nReport",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Mooring\n\nReport",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Mooring\nOld \nReport",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"sameStructure\",\"value\":\"Old Mooring\\n\\nReport\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:toggle-italic",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Status: urgent",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: urgent",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: urgent",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: urgent",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"sameStructure\",\"value\":\"Status: *urgent*\",\"at\":3}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:toggle-code",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Status: port",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: port",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: port",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: port",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"sameStructure\",\"value\":\"Status: `port`\",\"at\":3}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:toggle-strike-s",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Status: retired",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: retired",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: retired",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: retired",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"pattern\",\"value\":\"^Status: ~~retired~~\\\\n?$\",\"at\":3}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:toggle-strike-x",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Status: obsolete",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: obsolete",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: obsolete",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Status: obsolete",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"pattern\",\"value\":\"^Status: ~~obsolete~~\\\\n?$\",\"at\":3}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:bold-italic-selection",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "Signal amber",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Signal amber",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Signal amber",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Signal amber",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 3 {\"kind\":\"sameStructure\",\"value\":\"Signal **amber**\",\"at\":3}",
+        "step 4 {\"kind\":\"pattern\",\"value\":\"^Signal (?:\\\\*\\\\*\\\\*amber\\\\*\\\\*\\\\*|___amber___|\\\\*\\\\*_amber_\\\\*\\\\*|_\\\\*\\\\*amber\\\\*\\\\*_|__\\\\*amber\\\\*__|\\\\*__amber__\\\\*)\\\\n?$\"}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:complete-task",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "- [ ] File chart\n- [ ] Next watch",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [ ] File chart\n- [ ] Next watch",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 1 {\"kind\":\"exact\",\"value\":\"- [x] File chart\\n- [ ] Next watch\",\"at\":1}"
+      ]
+    },
+    {
+      "case_id": "t3:d1:reopen-task",
+      "status": "failed",
+      "observations": [
+        {
+          "markdown": "- [x] Inspect seal\n- [ ] Next watch",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- [x] Inspect seal\n- [ ] Next watch",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": [
+        "step 1 {\"kind\":\"exact\",\"value\":\"- [ ] Inspect seal\\n- [ ] Next watch\",\"at\":1}"
+      ]
+    },
+    {
+      "case_id": "t3:d2:paste-paragraph-split",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Meet  dawn",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Meet near the quay.\n\nDepart at dawn",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:paste-list-blocks",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "- Gear\n- Clothing",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "- Gear\n\n  - Lamp\n  - Oil\n- Clothing",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:delete-through-end",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Kept items. Cancelled\n\nLate orders",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Kept items. Cancelled\n\nLate orders",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Kept items.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:replace-through-start",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Old log\n\nNight watch",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Old log\n\nNight watch",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Day watch",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:replace-whole-note",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "# Watch\n\n- North\n- South\n\nLog complete",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Watch\n\n- North\n- South\n\nLog complete",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Filed.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Filed.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d2:paste-whole-note",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "> Stale report\n\nPending",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> Stale report\n\nPending",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "# Dispatch\n\nGate open",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d3:resize-with-live-caret",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Forecast: wind rising before the evening ferry.\n\n- Check moorings\n\nStation archive: `west-harbor/soundings/tide-gauge/winter/readings/afternoon/outer-channel.csv`",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Forecast: west wind rising before the evening ferry.\n\n- Check moorings\n\nStation archive: `west-harbor/soundings/tide-gauge/winter/readings/afternoon/outer-channel.csv`",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Forecast: west wind rising before the evening ferry.\n\n- Check moorings\n\nStation archive: `west-harbor/soundings/tide-gauge/winter/readings/afternoon/outer-channel.csv`",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Forecast: west coast wind rising before the evening ferry.\n\n- Check moorings\n\nStation archive: `west-harbor/soundings/tide-gauge/winter/readings/afternoon/outer-channel.csv`",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:ime-table-cell",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "| Gate | Status |\n| --- | --- |\n| West | Open |\n| East | Shut |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "| Gate | Status |\n| --- | --- |\n| West | Open门 |\n| East | Shut |",
+          "compositions": [
+            "men",
+            "门"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "| Gate | Status |\n| --- | --- |\n| West | Open门 |\n| East | Shut |",
+          "compositions": [
+            "men",
+            "门"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:ime-shortcut-cancel",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Signal: clear",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Signal: haiclear",
+          "compositions": [
+            "hai"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Signal: haiclear",
+          "compositions": [
+            "hai"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Signal: clear",
+          "compositions": [
+            "hai",
+            ""
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Signal: all clear",
+          "compositions": [
+            "hai",
+            ""
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d4:ime-click-away",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Send to berth",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Send to 南berth",
+          "compositions": [
+            "南"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Send to 南berth",
+          "compositions": [
+            "南"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Send to 南berth",
+          "compositions": [
+            "南"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Send to 南berth",
+          "compositions": [
+            "南"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d5:fill-empty-shift",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "| Crew | Shift |\n| --- | --- |\n| Ada |  |\n| Bo | Night |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "| Crew | Shift |\n| --- | --- |\n| Ada | Dawn |\n| Bo | Night |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "| Crew | Shift |\n| --- | --- |\n| Ada | Dawn |\n| Bo | Night |",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d5:fill-empty-fence",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Sample\n\n```ts\n\n```\n\nEnd sample",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Sample\n\n```ts\nreturn 42\n```\n\nEnd sample",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Sample\n\n```ts\nreturn 42\n```\n\nEnd sample",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d5:preserve-frontmatter",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "---\ntitle: \"Pier log\"\ntags: [watch, day]\n---\n\nThe tide rose",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "---\ntitle: \"Pier log\"\ntags: [watch, day]\n---\n\nThe tide rose slowly.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "---\ntitle: \"Pier log\"\ntags: [watch, day]\n---\n\nThe tide rose slowly.",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d6:edit-deep-quotation",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Last lookout\n\nEnd of chain",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Last lookout confirmed.\n\nEnd of chain",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Last lookout confirmed.\n\nEnd of chain",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Last lookout confirmed.\n\nEnd of chain",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        }
+      ],
+      "detail": []
+    },
+    {
+      "case_id": "t3:d6:seed-8077",
+      "status": "passed",
+      "observations": [
+        {
+          "markdown": "Watch: pending",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: pending",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy",
+          "compositions": [],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北",
+          "compositions": [
+            "bei",
+            "北"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北 / gate 4",
+          "compositions": [
+            "bei",
+            "北"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北",
+          "compositions": [
+            "bei",
+            "北"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北 / gate 4",
+          "compositions": [
+            "bei",
+            "北"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北 / gate 4",
+          "compositions": [
+            "bei",
+            "北"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北 / gate 4 ready",
+          "compositions": [
+            "bei",
+            "北"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北 / gate 4 ready",
+          "compositions": [
+            "bei",
+            "北"
+          ],
+          "overflow": 0,
+          "targetVisible": false,
+          "scrollDelta": null,
+          "safe": true,
+          "errors": []
+        },
+        {
+          "markdown": "Watch: Buoy北 / gate 4 ready",
+          "compositions": [
+            "bei",
+            "北"
           ],
           "overflow": 0,
           "targetVisible": false,

@@ -32,16 +32,16 @@ it('publishes complete Chromium and T4 populations', () => {
   expect(results.t3).toHaveLength(6);
   for (const r of results.t3) {
     expect(r.accepted).toBe(true);
-    expect(r.summary).toMatchObject({ executed: 28, skipped: 0, errored: 0, timed_out: 0 });
+    expect(r.summary).toMatchObject({ executed: 61, skipped: 0, errored: 0, timed_out: 0 });
   }
   const { t4 } = results;
   expect(t4.accepted).toBe(true);
-  expect(t4.pathological.stress_engines).toHaveLength(7);
-  for (const row of t4.pathological.stress_engines) expect(row.classes).toHaveLength(16);
-  expect(t4.security).toHaveLength(12);
-  for (const row of t4.security) expect(row.xss_tested).toBe(28);
-  expect(t4.performance).toHaveLength(33);
-  expect(t4.streaming).toHaveLength(25);
+  expect(t4.pathological.stress_engines).toHaveLength(8);
+  for (const row of t4.pathological.stress_engines) expect(row.classes).toHaveLength(25);
+  expect(t4.security).toHaveLength(13);
+  for (const row of t4.security) expect(row.xss_tested).toBe(48);
+  expect(t4.performance).toHaveLength(36);
+  expect(t4.streaming).toHaveLength(66);
 });
 
 it('reproduces the published master leaderboard and the README score tables byte for byte', () => {

@@ -119,11 +119,12 @@ it('validates the published receipt, coverage, metric denominators and leaderboa
   const r: T4Receipt = JSON.parse(readFileSync(new URL('t4.receipt.json', result), 'utf8'));
   expect(validateReceipt(r), JSON.stringify(validateReceipt.errors)).toBe(true);
   expect(r.accepted).toBe(true);
-  expect(r.pathological.classes_tested).toBe(16);
-  expect(r.pathological.stress_engines).toHaveLength(7);
-  expect(r.security.every(s => s.xss_tested === 28 && s.xss_blocked_rate !== null)).toBe(true);
+  expect(r.pathological.classes_tested).toBe(25);
+  expect(r.pathological.stress_engines).toHaveLength(8);
+  expect(r.security.every(s => s.xss_tested === 48 && s.xss_blocked_rate !== null)).toBe(true);
   expect(r.security.find(s => s.pipeline === 'remark-sanitize')?.security_gate_pass).toBe('PASS');
   expect(r.security.find(s => s.pipeline === 'micromark-safe')?.security_gate_pass).toBe('PASS');
+  expect(r.security.find(s => s.pipeline === 'jotmori-safe')?.security_gate_pass).toBe('PASS');
   expect(r.security.find(s => s.pipeline === 'marked-dompurify')?.benign_preserved_rate).toBe(1);
   expect(r.security.find(s => s.pipeline === 'marked-gfm')?.security_gate_pass).toBe('FAIL');
   expect(validateReceipt({ ...r, surprise: true })).toBe(false);
@@ -131,9 +132,9 @@ it('validates the published receipt, coverage, metric denominators and leaderboa
   Object.assign(bad.streaming[0], { unexpected: true });
   expect(validateReceipt(bad)).toBe(false);
   expect(validateReceipt({ ...r, performance: r.performance.slice(1) })).toBe(false);
-  expect(new Set(r.security.map(s => s.pipeline)).size).toBe(12);
-  expect(new Set(r.performance.map(p => p.pipeline + '/' + p.size)).size).toBe(33);
-  expect(new Set(r.streaming.map(s => s.arm + '/' + s.trace)).size).toBe(25);
+  expect(new Set(r.security.map(s => s.pipeline)).size).toBe(13);
+  expect(new Set(r.performance.map(p => p.pipeline + '/' + p.size)).size).toBe(36);
+  expect(new Set(r.streaming.map(s => s.arm + '/' + s.trace)).size).toBe(66);
   for (const p of r.performance) {
     expect(p.samples_ms).toHaveLength(p.iterations);
     expect(p.security_gate_pass).toBe(r.security.find(s => s.pipeline === p.pipeline)?.security_gate_pass);

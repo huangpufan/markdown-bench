@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "run_id": "9bdd2136-6d43-45bb-9e54-e69adbeae2f0",
-  "timestamp_utc": "2026-12-01T07:16:21.817Z",
+  "run_id": "0751edab-9868-4430-b7ec-c085528a90ff",
+  "timestamp_utc": "2026-12-01T11:28:37.759Z",
   "benchmark_version": "0.1.0",
-  "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
+  "corpus_digest_sha256": "71e36fdba12d08022c7b0a78cb1999062cad453f25a5333f57a598ef93a5b4ad",
   "runtime": {
     "node_version": "v22.23.1",
     "platform": "linux",
@@ -29,21 +29,21 @@
   },
   "summary": {
     "overall": {
-      "universe_total": 1163,
-      "declared_applicable": 147,
-      "coverage_rate": 0.12639724849527084,
-      "executed": 147,
-      "passed_strict": 147,
-      "strict_pass_rate": 1,
+      "universe_total": 1905,
+      "declared_applicable": 158,
+      "coverage_rate": 0.08293963254593176,
+      "executed": 158,
+      "passed_strict": 152,
+      "strict_pass_rate": 0.9620253164556962,
       "known_divergence": 0,
-      "failed": 0,
+      "failed": 6,
       "errored": 0,
       "timed_out": 0,
       "skipped": 0
     },
     "per_track": {
       "T1": {
-        "universe_total": 865,
+        "universe_total": 1584,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -56,14 +56,14 @@
         "skipped": 0
       },
       "T2": {
-        "universe_total": 298,
-        "declared_applicable": 147,
-        "coverage_rate": 0.49328859060402686,
-        "executed": 147,
-        "passed_strict": 147,
-        "strict_pass_rate": 1,
+        "universe_total": 321,
+        "declared_applicable": 158,
+        "coverage_rate": 0.49221183800623053,
+        "executed": 158,
+        "passed_strict": 152,
+        "strict_pass_rate": 0.9620253164556962,
         "known_divergence": 0,
-        "failed": 0,
+        "failed": 6,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -97,7 +97,7 @@
         "skipped": 0
       },
       "extensions": {
-        "universe_total": 165,
+        "universe_total": 865,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -123,20 +123,20 @@
         "skipped": 0
       },
       "html-to-markdown": {
-        "universe_total": 147,
-        "declared_applicable": 147,
-        "coverage_rate": 1,
-        "executed": 147,
-        "passed_strict": 147,
-        "strict_pass_rate": 1,
+        "universe_total": 162,
+        "declared_applicable": 158,
+        "coverage_rate": 0.9753086419753086,
+        "executed": 158,
+        "passed_strict": 152,
+        "strict_pass_rate": 0.9620253164556962,
         "known_divergence": 0,
-        "failed": 0,
+        "failed": 6,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
       },
       "roundtrip-fidelity": {
-        "universe_total": 31,
+        "universe_total": 39,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -149,7 +149,7 @@
         "skipped": 0
       },
       "dialect-probes": {
-        "universe_total": 20,
+        "universe_total": 39,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -165,12 +165,55 @@
   },
   "accepted": true,
   "rejection_reasons": [],
-  "failures": [],
+  "failures": [
+    {
+      "case_id": "t2:clean-room:paste-docs-run",
+      "status": "failed",
+      "reason": "Reference HTML differs",
+      "actual": "<p>**</p>\n<p>Deliver the signed chart today.</p>\n<p>**</p>",
+      "expected": "<p>Deliver the <strong>signed chart</strong> today.</p>"
+    },
+    {
+      "case_id": "t2:clean-room:paste-docs-italic-link",
+      "status": "failed",
+      "reason": "Reference HTML differs",
+      "actual": "<p>Before launch, read the <a href=\"https://example.org/pilot\">pilot card</a>.</p>",
+      "expected": "<p><em>Before launch</em>, read the <a href=\"https://example.org/pilot\">pilot card</a>.</p>"
+    },
+    {
+      "case_id": "t2:clean-room:paste-docs-checkpoints",
+      "status": "failed",
+      "reason": "Reference HTML differs",
+      "actual": "<ol start=\"4\">\n<li>\n<p>Read gauge</p>\n</li>\n<li>\n<p>Clear gate</p>\n</li>\n</ol>",
+      "expected": "<ol start=\"4\"><li>Read gauge</li><li>Clear gate</li></ol>"
+    },
+    {
+      "case_id": "t2:clean-room:paste-notion-callout",
+      "status": "failed",
+      "reason": "Reference HTML differs",
+      "actual": "<p>🔔</p>\n<p><strong>Remember</strong> to ring the bell.</p>",
+      "expected": "<blockquote><p><strong>Remember</strong> to ring the bell.</p></blockquote>"
+    },
+    {
+      "case_id": "t2:clean-room:paste-feishu-list",
+      "status": "failed",
+      "reason": "Reference HTML differs",
+      "actual": "<ul>\n<li>\n<p><a href=\"https://example.org/map\">泊位图</a></p>\n</li>\n<li>\n<p>联系领航员</p>\n</li>\n</ul>",
+      "expected": "<ul><li><a href=\"https://example.org/map\">泊位图</a></li><li>联系领航员</li></ul>"
+    },
+    {
+      "case_id": "t2:clean-room:paste-github-highlight",
+      "status": "failed",
+      "reason": "Reference HTML differs",
+      "actual": "<pre><code>if (a &lt; b) {\n  log(&quot;ok&quot;);\n}\n</code></pre>",
+      "expected": "<pre><code class=\"language-js\">if (a &lt; b) {\n  log(\"ok\");\n}\n</code></pre>"
+    }
+  ],
   "known_divergence_hits": [],
   "metrics": {
-    "byte_exact_rate": 1,
-    "idempotency_rate": 0.9659863945578231,
+    "byte_exact_rate": 0.9493670886075949,
+    "idempotency_rate": 0.9620253164556962,
     "unrelated_lines_preserved_rate": null,
-    "semantic_equiv_rate": 0.21768707482993196
+    "semantic_equiv_rate": 0.23417721518987342
   }
 }

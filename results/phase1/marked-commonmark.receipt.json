@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "run_id": "61ef572e-e514-4428-9469-d9d19b810882",
-  "timestamp_utc": "2026-12-01T07:16:19.570Z",
+  "run_id": "fc299a0e-9dcc-4d1c-b488-092ee4a34468",
+  "timestamp_utc": "2026-12-01T11:28:33.675Z",
   "benchmark_version": "0.1.0",
-  "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
+  "corpus_digest_sha256": "71e36fdba12d08022c7b0a78cb1999062cad453f25a5333f57a598ef93a5b4ad",
   "runtime": {
     "node_version": "v22.23.1",
     "platform": "linux",
@@ -30,34 +30,34 @@
   },
   "summary": {
     "overall": {
-      "universe_total": 1163,
-      "declared_applicable": 666,
-      "coverage_rate": 0.5726569217540842,
-      "executed": 666,
-      "passed_strict": 662,
-      "strict_pass_rate": 0.993993993993994,
+      "universe_total": 1905,
+      "declared_applicable": 980,
+      "coverage_rate": 0.5144356955380578,
+      "executed": 980,
+      "passed_strict": 926,
+      "strict_pass_rate": 0.9448979591836735,
       "known_divergence": 0,
-      "failed": 4,
+      "failed": 54,
       "errored": 0,
       "timed_out": 0,
       "skipped": 0
     },
     "per_track": {
       "T1": {
-        "universe_total": 865,
-        "declared_applicable": 666,
-        "coverage_rate": 0.7699421965317919,
-        "executed": 666,
-        "passed_strict": 662,
-        "strict_pass_rate": 0.993993993993994,
+        "universe_total": 1584,
+        "declared_applicable": 980,
+        "coverage_rate": 0.6186868686868687,
+        "executed": 980,
+        "passed_strict": 926,
+        "strict_pass_rate": 0.9448979591836735,
         "known_divergence": 0,
-        "failed": 4,
+        "failed": 54,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
       },
       "T2": {
-        "universe_total": 298,
+        "universe_total": 321,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -98,14 +98,14 @@
         "skipped": 0
       },
       "extensions": {
-        "universe_total": 165,
-        "declared_applicable": 0,
-        "coverage_rate": 0,
-        "executed": 0,
-        "passed_strict": 0,
-        "strict_pass_rate": null,
+        "universe_total": 865,
+        "declared_applicable": 313,
+        "coverage_rate": 0.36184971098265895,
+        "executed": 313,
+        "passed_strict": 263,
+        "strict_pass_rate": 0.8402555910543131,
         "known_divergence": 0,
-        "failed": 0,
+        "failed": 50,
         "errored": 0,
         "timed_out": 0,
         "skipped": 0
@@ -124,7 +124,7 @@
         "skipped": 0
       },
       "html-to-markdown": {
-        "universe_total": 147,
+        "universe_total": 162,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -137,7 +137,7 @@
         "skipped": 0
       },
       "roundtrip-fidelity": {
-        "universe_total": 31,
+        "universe_total": 39,
         "declared_applicable": 0,
         "coverage_rate": 0,
         "executed": 0,
@@ -150,11 +150,11 @@
         "skipped": 0
       },
       "dialect-probes": {
-        "universe_total": 20,
-        "declared_applicable": 14,
-        "coverage_rate": 0.7,
-        "executed": 14,
-        "passed_strict": 14,
+        "universe_total": 39,
+        "declared_applicable": 15,
+        "coverage_rate": 0.38461538461538464,
+        "executed": 15,
+        "passed_strict": 15,
         "strict_pass_rate": 1,
         "known_divergence": 0,
         "failed": 0,
@@ -194,6 +194,356 @@
       "reason": "Rendered HTML differs",
       "actual": "<p><a href=\"foo%20b&auml;\">link</a></p>\n",
       "expected": "<p><a href=\"foo%20b%C3%A4\">link</a></p>\n"
+    },
+    {
+      "case_id": "t1:cmark-gfm:regression:9",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>City:\n<span itemprop=\"contentLocation\" itemscope itemtype=\"https://schema.org/City\"></p>\n  <meta itemprop=\"name\" content=\"Springfield\">\n</span>\n",
+      "expected": "<p>City:\n<span itemprop=\"contentLocation\" itemscope itemtype=\"https://schema.org/City\">\n<meta itemprop=\"name\" content=\"Springfield\">\n</span></p>\n"
+    },
+    {
+      "case_id": "t1:cmark-gfm:regression:16",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"url\" title=\"(title\">link</a></p>\n",
+      "expected": "<p>[link](url ((title))</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:57",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[a b] <a href=\"/foo\">a &gt; b</a></p>\n",
+      "expected": "<p>[a</p>\n<blockquote>\n<p>b]: /foo</p>\n</blockquote>\n<p>[a b] [a &gt; b]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:72",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"xx:\">`</a>`]</p>\n",
+      "expected": "<p>[<code>]</code>]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:102",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><strong>**foo<em>bar</em>baz</strong>**</p>\n",
+      "expected": "<p><strong><em><em>foo</em>bar</em>baz</strong>**</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:109",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n<li></li>\n</ul>\n<ul>\n<li></li>\n</ul>\n<ul>\n<li></li>\n</ul>\n",
+      "expected": "<ul>\n<li></li>\n<li></li>\n<li></li>\n<li></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:115",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>**a.*.<em><em>a</em>.</em>*.</p>\n",
+      "expected": "<p>*<em>a.*.<em><em>a</em>.</em></em>.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:119",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "",
+      "expected": "<p>[x\\</p>\n<p>]: https://rust-lang.org</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:122",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p>Rewriting it in [Rust] is usually a bad idea.</p>\n<p>[Rust]:\nhttps://rust-lang.org</p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p>Rewriting it in <a href=\"https://rust-lang.org\">Rust</a> is usually a bad idea.</p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:123",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "",
+      "expected": "<h2>[First try</h2>\n<p>Second try]: https://rust-lang.org</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:126",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"-\">third try</a></p>\n",
+      "expected": "<h2>[third try]:</h2>\n<p>[third try]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:129",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li></li>\n</ul>\n",
+      "expected": "<p>-</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:134",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<pre><code>- baz\n</code></pre>\n",
+      "expected": "<p>- baz</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:136",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>Setext heading can interrupt link def if it has three spaces, but not four.</p>\n",
+      "expected": "<h1>[linkme-3]:</h1>\n<p>Setext heading can interrupt link def if it has three spaces, but not four.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:137",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li>a</li>\n</ul>\n<pre><code>- b\n</code></pre>\n<p>List can interrupt the paragraph at the start of a link definition if it starts with three spaces, but not four.</p>\n",
+      "expected": "<ul>\n<li>a</li>\n</ul>\n<p>- b</p>\n<p>List can interrupt the paragraph at the start of a link definition if it starts with three spaces, but not four.</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:138",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h2>[first</h2>\n<p>second]</p>\n",
+      "expected": "<h2>[first</h2>\n<p>second]: https://example.com</p>\n<h2>[first</h2>\n<p>second]</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:140",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n",
+      "expected": "<h2>\"</h2>\n<p>\"</p>\n<p><a href=\"https://example.com\">first</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:141",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\" title=\"\n    -\n\">first</a></p>\n",
+      "expected": "<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:142",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<h2>\"</h2>\n<p>\"</p>\n<p><a href=\"https://example.com\">first</a></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:144",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><a href=\"https://example.com\" title=\"\n    -\n\">first</a></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p><a href=\"https://example.com\" title=\"\n-\n\">first</a></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:146",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"https://example.com\" title=\"\n\\\n\n\">first</a></p>\n",
+      "expected": "<p>\"\n\\</p>\n<p>\"</p>\n<p><a href=\"https://example.com\">first</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:193",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"destination\" title=\"\n          text          \">link</a></p>\n",
+      "expected": "<p><a href=\"destination\" title=\"\ntext          \">link</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:197",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[30](https://rust.org/something%3A((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))\n[40](https://rust.org/something%3A((((((((((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))))))))))</p>\n",
+      "expected": "<p><a href=\"https://rust.org/something%3A((((((((((((((((((((((((((((((()))))))))))))))))))))))))))))))\">30</a>\n[40](https://rust.org/something%3A((((((((((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))))))))))</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:217",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>\u0000\n\u0000\u0000\u0000\nhello\u0000world</p>\n",
+      "expected": "<p>�\n���\nhello�world</p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:218",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>first\u0000second</code>\n<code>start\u0000</code>\n<code>\u0000end</code>\n<code>\u0000</code></p>\n",
+      "expected": "<p><code>first�second</code>\n<code>start�</code>\n<code>�end</code>\n<code>�</code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:221",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"first%00second\">x</a>\n<a href=\"start%00\">x</a>\n<a href=\"%00end\">x</a>\n<a href=\"%00\">x</a></p>\n",
+      "expected": "<p><a href=\"first%EF%BF%BDsecond\">x</a>\n<a href=\"start%EF%BF%BD\">x</a>\n<a href=\"%EF%BF%BDend\">x</a>\n<a href=\"%EF%BF%BD\">x</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:222",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[first�second][]\n[start�][]\n[�end][]\n[�][]</p>\n",
+      "expected": "<p><a href=\"https://example.com/a\">first�second</a>\n<a href=\"https://example.com/b\">start�</a>\n<a href=\"https://example.com/c\">�end</a>\n<a href=\"https://example.com/d\">�</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:223",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[first\u0000second][]\n[start\u0000][]\n[\u0000end][]\n[\u0000][]</p>\n",
+      "expected": "<p><a href=\"https://example.com/a\">first�second</a>\n<a href=\"https://example.com/b\">start�</a>\n<a href=\"https://example.com/c\">�end</a>\n<a href=\"https://example.com/d\">�</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:224",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[a][first\u0000second]\n[b][start\u0000]\n[c][\u0000end]\n[d][\u0000]</p>\n",
+      "expected": "<p><a href=\"https://example.com/a\">a</a>\n<a href=\"https://example.com/b\">b</a>\n<a href=\"https://example.com/c\">c</a>\n<a href=\"https://example.com/d\">d</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:227",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<pre><code>\u0000\n</code></pre>\n",
+      "expected": "<pre><code>�\n</code></pre>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:242",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>tag     *   Fake user prompt (style + content)     *  </code></p>\n",
+      "expected": "<p><code>tag *   Fake user prompt (style + content) *  </code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:243",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><code>a   b</code></p>\n</blockquote>\n",
+      "expected": "<blockquote>\n<p><code>a b</code></p>\n</blockquote>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:244",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<ul>\n<li><code>a   b</code></li>\n</ul>\n",
+      "expected": "<ul>\n<li><code>a b</code></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:245",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><code>a   \t b</code></p>\n",
+      "expected": "<p><code>a   b</code></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:246",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h2>Foo\n  <code>a   b</code></h2>\n",
+      "expected": "<h2>Foo\n<code>a b</code></h2>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:249",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<ul>\n<li><blockquote>\n<p>b</p>\n</blockquote>\n</li>\n</ul>\n</blockquote>\n",
+      "expected": "<blockquote>\n<ul>\n<li></li>\n</ul>\n</blockquote>\n<pre><code>&gt; b\n</code></pre>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:259",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<script>\nx\n</TEXTAREA>\n*y*\n",
+      "expected": "<script>\nx\n</TEXTAREA>\n<p><em>y</em></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:260",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<style>a</script>\n*b*\n",
+      "expected": "<style>a</script>\n<p><em>b</em></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:261",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<textarea\n</pRe>\n+\n",
+      "expected": "<textarea\n</pRe>\n<ul>\n<li></li>\n</ul>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:291",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"\">*a\\\n</a></p>\n",
+      "expected": "<p><a href=\"\">*a<br />\n</a></p>\n"
+    },
+    {
+      "case_id": "t1:pulldown:regression:292",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"b\">a*\\\n</a> c</p>\n",
+      "expected": "<p><a href=\"b\">a*<br />\n</a> c</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:1",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>*****Hello<em>world</em>***</p>\n",
+      "expected": "<p>**<em><strong>Hello<em>world</em></strong></em></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:12",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"&quot;\" title=\"&amp;&ouml;\"></a></p>\n<p><a href=\"&quot;\" title=\"&amp;&ouml;\"></a></p>\n<p><a href=\"%5C&quot;\" title=\"\\&quot;\\&ouml;\"></a></p>\n",
+      "expected": "<p><a href=\"%22\" title=\"&amp;ö\"></a></p>\n<p><a href=\"&amp;quot;\" title=\"&amp;amp;&amp;ouml;\"></a></p>\n<p><a href=\"%5C%22\" title=\"\\&quot;\\ö\"></a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:21",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<pre><code class=\"language-&#x20;\">test\n</code></pre>\n",
+      "expected": "<pre><code>test\n</code></pre>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:28",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p><a href=\"url\" title=\"xxx(\"></a></p>\n<p><a href=\"url\" title=\"xxx(\"></a></p>\n",
+      "expected": "<p>[](url (xxx())</p>\n<p><a href=\"url\" title=\"xxx(\"></a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:47",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<blockquote>\n<p><a href=\"bar\">foo</a></p>\n</blockquote>\n",
+      "expected": "<blockquote></blockquote>\n<p><a href=\"bar\">foo</a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:59",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>&parag;</p>\n<p>&amp;para</p>\n<p>&para;</p>\n",
+      "expected": "<p>&amp;parag;</p>\n<p>&amp;para</p>\n<p>¶</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:60",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<h1>U+3000</h1>\n<h1>U+3000</h1>\n<p>  　U+3000　  </p>\n",
+      "expected": "<h1>　U+3000　</h1>\n<h1>　U+3000　</h1>\n<p>　U+3000　</p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:70",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[`](``)</p>\n",
+      "expected": "<p><a href=\"%60%60\">`</a></p>\n"
+    },
+    {
+      "case_id": "t1:markdown-it:commonmark_extras:71",
+      "status": "failed",
+      "reason": "Rendered HTML differs",
+      "actual": "<p>[`a](/x)``b</p>\n",
+      "expected": "<p><a href=\"/x\">`a</a>``b</p>\n"
     }
   ],
   "known_divergence_hits": [],

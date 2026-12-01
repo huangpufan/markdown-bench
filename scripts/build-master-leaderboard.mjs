@@ -58,7 +58,8 @@ export function readResults() {
   assert.equal(t4.corpus_sha256, sha256(JSON.stringify(digests)));
   assert.equal(t4.pathological.classes_tested, t4.pathological.classes_planned);
   assert.ok(t4.pathological.stress_engines.every(r => r.total === t4.pathological.classes_tested));
-  assert.ok(t4.security.every(r => r.xss_tested === 28 && r.xss_required === r.xss_tested));
+  const expectedSecurityVectors = json('corpora/clean-room/t4-security-xss.json').vectors.length;
+  assert.ok(t4.security.every(r => r.xss_tested === expectedSecurityVectors && r.xss_required === r.xss_tested));
   for (const [dir, expected] of [['phase1', renderLeaderboard(phase1)], ['t3', editorLeaderboard(t3)], ['t4', t4Leaderboard(t4)]]) {
     assert.equal(read('results/' + dir + '/LEADERBOARD.md'), expected, 'Stale track report in ' + dir);
   }
