@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Milkdown</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 12px; font: 16px/1.5 sans-serif }
+    #editor { height: calc(100vh - 24px); overflow: auto; border: 1px solid #aaa }
+    .ProseMirror { min-height: calc(100vh - 26px); padding: 0 12px; white-space: pre-wrap; overflow-wrap: anywhere }
+    table { border-collapse: collapse }
+    th, td { border: 1px solid #aaa; padding: 2px 6px }
+  </style>
+</head>
+<body>
+  <main id="editor"></main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
