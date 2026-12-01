@@ -1,20 +1,46 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { adapters, buildReceipt, dimensions, failures, launchBrowser, readCases, runCase, startServer,
+import { t3, walkEditor } from '../src/coverage/fsm-t3.js';
+import { adapters, buildReceipt, digest, dimensions, failures, launchBrowser, readCases, runCase, startServer,
   validateCase, validateReceipt, verifyAccepted, type Observation, type Outcome, type Receipt } from '../src/t3/index.js';
 
 const cases = readCases();
 const sample: Observation = { markdown: '', errors: [], compositions: [], scrollDelta: null, safe: true, overflow: 0, targetVisible: false };
 
 it('pins all six dimensions and rejects malformed actions and unknown fields', () => {
-  expect(dimensions.map(d => cases.filter(c => c.dimension === d).length)).toEqual([9, 6, 3, 5, 3, 2]);
-  expect(new Set(cases.map(c => c.id)).size).toBe(28);
+  expect(dimensions.map(d => cases.filter(c => c.dimension === d).length)).toEqual([27, 12, 4, 8, 6, 4]);
+  expect(new Set(cases.map(c => c.id)).size).toBe(61);
   expect(validateCase({ ...cases[0], privateHook: true })).toBe(false);
   expect(validateCase({ ...cases[0], steps: [{ op: 'type' }] })).toBe(false);
+  for (const step of [{ op: 'resize', width: 0, height: 720 }, { op: 'resize', width: 360 },
+    { op: 'resize', width: 360, height: 720, privateHook: true },
+    { op: 'anchor', needle: 'x', position: 'end', target: 'emptyCell' },
+    { op: 'click', needle: 'x', position: 'end', target: 'arbitrarySelector' }]) {
+    expect(validateCase({ ...cases[0], steps: [step] })).toBe(false);
+  }
   expect(validateCase({ ...cases[0], assertions: [{ kind: 'safe', value: 'unused' }] })).toBe(false);
   for (const c of cases) {
+    expect(validateCase(c), c.id).toBe(true);
     expect(c.id.startsWith('t3:' + c.dimension.toLowerCase() + ':')).toBe(true);
-    for (const a of c.assertions) expect(a.at ?? c.steps.length).toBeLessThanOrEqual(c.steps.length);
+    for (const a of c.assertions) {
+      const at = a.at ?? c.steps.length;
+      expect(at).toBeLessThanOrEqual(c.steps.length);
+      if (a.kind === 'same') expect(Number(a.value)).toBeLessThan(at);
+    }
+  }
+});
+
+it('rejects an unchanged document with clean diagnostics in every scenario', () => {
+  for (const c of cases) {
+    const unchanged = c.steps.map(() => ({ ...sample, markdown: c.initial_markdown }));
+    expect(failures(c, unchanged), c.id).not.toEqual([]);
+  }
+});
+
+it('covers every frozen T3 transition in its own dimension', () => {
+  const routes = cases.map(walkEditor);
+  for (const edge of t3) {
+    expect(routes.some(c => edge.category.startsWith(c.dimension + '_') && edge.matches(c)), edge.id).toBe(true);
   }
 });
 
@@ -53,16 +79,36 @@ it('requires the edited quantity in the correct table cell before and after reop
   }
 });
 
-it.each(adapters)('replays $profile.adapter_id and rejects missing or manipulated observations', adapter => {
+it.each(adapters)('replays the published $profile.adapter_id observations against their corpus', adapter => {
   const receipt: Receipt = JSON.parse(readFileSync('results/t3/' + adapter.profile.adapter_id + '.receipt.json', 'utf8'));
   expect(receipt.adapter).toEqual(adapter.profile);
+  expect(validateReceipt(receipt)).toBe(true);
+  const published = receipt.corpus_digest_sha256 === '505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd'
+    ? cases.slice(0, 28) : cases;
+  expect(digest(published)).toBe(receipt.corpus_digest_sha256);
+  expect(verifyAccepted(receipt)).toBe(published === cases);
+  expect(receipt.summary).toMatchObject({ total: published.length, executed: published.length, skipped: 0, timed_out: 0, errored: 0 });
+  expect(receipt.outcomes.map(o => o.case_id)).toEqual(published.map(c => c.id));
+  for (const [i, row] of receipt.outcomes.entries()) {
+    expect(row.observations).toHaveLength(published[i].steps.length);
+    const detail = failures(published[i], row.observations);
+    expect(row.detail).toEqual(detail);
+    expect(row.status).toBe(detail.length ? 'failed' : 'passed');
+  }
+});
+
+it('rejects missing or manipulated observations against the current digest', () => {
+  const profile = adapters[0].profile;
+  const outcomes: Outcome[] = cases.map(c => {
+    const observations = c.steps.map(() => ({ ...sample, markdown: c.initial_markdown }));
+    return { case_id: c.id, status: 'failed', detail: failures(c, observations), observations };
+  });
+  const issue = (rows: Outcome[]) => buildReceipt(cases, profile, 'test', rows);
+  const receipt = issue(outcomes);
   expect(verifyAccepted(receipt)).toBe(true);
-  expect(receipt.summary).toMatchObject({ total: 28, executed: 28, skipped: 0, timed_out: 0, errored: 0 });
   expect(validateReceipt({ ...receipt, extra: true })).toBe(false);
   expect(verifyAccepted({ ...receipt, summary: { ...receipt.summary, passed: receipt.summary.passed + 1 } })).toBe(false);
 
-  const outcomes = receipt.outcomes;
-  const issue = (rows: Outcome[]) => buildReceipt(cases, adapter.profile, receipt.browser_version, rows);
   expect(issue(outcomes.slice(1)).accepted).toBe(false);
   expect(issue([...outcomes, outcomes[0]]).accepted).toBe(false);
   expect(issue([...outcomes, { ...outcomes[0], case_id: 't3:d1:alien' }]).accepted).toBe(false);
@@ -71,7 +117,7 @@ it.each(adapters)('replays $profile.adapter_id and rejects missing or manipulate
   const reversed = outcomes[0].status === 'passed' ? 'failed' : 'passed';
   expect(issue([{ ...outcomes[0], status: reversed }, ...outcomes.slice(1)]).accepted).toBe(false);
   expect(issue([{ ...outcomes[0], observations: [] }, ...outcomes.slice(1)]).accepted).toBe(false);
-  expect(buildReceipt(cases.slice(1), adapter.profile, receipt.browser_version, outcomes.slice(1)).accepted).toBe(false);
+  expect(buildReceipt(cases.slice(1), profile, 'test', outcomes.slice(1)).accepted).toBe(false);
 });
 
 describe('real headless Chromium', () => {

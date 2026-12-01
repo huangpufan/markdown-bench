@@ -26,7 +26,10 @@ export interface T3BrowserBridge {
 declare global {
   interface Window { __MB_T3__: T3BrowserBridge; __XSS_PWNED__?: unknown }
 }
-export type Step = { op: 'click' | 'anchor'; needle: string; position: Position } |
+export type ClickTarget = 'checkbox' | 'emptyCell' | 'emptyCode';
+export type Step = { op: 'anchor'; needle: string; position: Position } |
+  { op: 'click'; needle: string; position: Position; target?: ClickTarget } |
+  { op: 'resize'; width: number; height: number } |
   { op: 'type' | 'press' | 'paste' | 'compose'; text: string } |
   { op: 'ime'; composing: string; commit: string } |
   { op: 'reopen' | 'export' | 'blur' };
