@@ -19,7 +19,8 @@
     "bench:t2": "node bin/bench.mjs run --track T2 --adapter all --out results/t2",
     "bench:all": "node bin/bench.mjs run --track all --adapter all --out results/phase1",
     "check": "npm run typecheck && npm run audit:licenses && npm test",
-    "bench:t3": "tsx src/t3/cli.ts run --adapter all --out results/t3"
+    "bench:t3": "tsx src/t3/cli.ts run --adapter all --out results/t3",
+    "bench:t4": "tsx src/t4/cli.ts run --out results/t4"
   },
   "dependencies": {
     "@tiptap/core": "3.35.1",
@@ -29,6 +30,7 @@
     "ajv-formats": "3.0.1",
     "commonmark": "0.31.2",
     "entities": "6.0.1",
+    "isomorphic-dompurify": "4.9.0",
     "markdown-it": "15.0.3",
     "marked": "18.4.0",
     "micromark": "4.0.3",
@@ -37,12 +39,14 @@
     "parse5-sax-parser": "7.0.0",
     "prettier": "3.10.1",
     "prosemirror-markdown": "1.14.0",
+    "rehype-sanitize": "6.0.0",
     "rehype-stringify": "10.0.1",
     "remark-frontmatter": "5.0.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
     "remark-stringify": "11.0.0",
+    "remend": "1.5.1",
     "tsx": "^4.20.0",
     "turndown": "7.2.5",
     "unified": "11.0.5"

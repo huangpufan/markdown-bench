@@ -1,0 +1,7 @@
+{
+  "license": "MIT",
+  "description": "Well-formed README control for deadline and scaling measurements.",
+  "control": "field-notes",
+  "small": 8,
+  "large": 64
+}

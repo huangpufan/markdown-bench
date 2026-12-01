@@ -1,0 +1,29 @@
+{
+  "license": "MIT",
+  "controls": [
+    {
+      "id": "link",
+      "markdown": "The [field guide](https://example.org/guide) is available."
+    },
+    {
+      "id": "emphasis",
+      "markdown": "Record **pressure** and *altitude*."
+    },
+    {
+      "id": "code",
+      "markdown": "```html\n<script>alert(1)</script>\n```"
+    },
+    {
+      "id": "table",
+      "markdown": "| Sensor | Unit |\n| --- | --- |\n| Range | metres |"
+    },
+    {
+      "id": "task",
+      "markdown": "- [x] Calibrate compass"
+    },
+    {
+      "id": "quote",
+      "markdown": "> Check the bearing before departure."
+    }
+  ]
+}
