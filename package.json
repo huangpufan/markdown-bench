@@ -18,6 +18,7 @@
     "bench:t1": "node bin/bench.mjs run --track T1 --adapter all --out results/t1",
     "bench:t2": "node bin/bench.mjs run --track T2 --adapter all --out results/t2",
     "bench:all": "node bin/bench.mjs run --track all --adapter all --out results/phase1",
+    "coverage:audit": "tsx src/coverage/cli.ts audit",
     "check": "npm run typecheck && npm run audit:licenses && npm test",
     "bench:t3": "tsx src/t3/cli.ts run --adapter all --out results/t3",
     "bench:t4": "tsx src/t4/cli.ts run --out results/t4",

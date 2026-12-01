@@ -1,0 +1,2801 @@
+{
+  "schema_version": "1",
+  "timestamp_utc": "2026-12-01T07:16:06.706Z",
+  "benchmark_version": "0.1.0",
+  "corpus_digests": {
+    "t1_t2": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
+    "t3": "505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd",
+    "t4": "6d70305fffac64fbb1e1964d7291933c798596fd3b8453553e5899fad4dd10d1"
+  },
+  "overall": {
+    "states_total": 86,
+    "states_covered": 74,
+    "state_coverage_rate": 0.8604651162790697,
+    "transitions_total": 173,
+    "transitions_covered": 120,
+    "transition_coverage_rate": 0.6936416184971098
+  },
+  "tracks": {
+    "T1": {
+      "track": "T1",
+      "name": "Grammar, nesting and dialects",
+      "fsm_id": "t1-v1",
+      "corpus_cases_scanned": 865,
+      "states_total": 36,
+      "states_covered": 28,
+      "state_coverage_rate": 0.7777777777777778,
+      "transitions_total": 46,
+      "transitions_covered": 36,
+      "transition_coverage_rate": 0.782608695652174,
+      "covered_states": [
+        "atx_heading",
+        "blockquote",
+        "break",
+        "bullet_list",
+        "code_span",
+        "document",
+        "emphasis",
+        "entity",
+        "escaped_html",
+        "fenced_code",
+        "footnote",
+        "html",
+        "image",
+        "link",
+        "list",
+        "math",
+        "metadata",
+        "ordered_list",
+        "paragraph",
+        "reference",
+        "setext_heading",
+        "strike",
+        "strong",
+        "table",
+        "table_cell",
+        "thematic_break",
+        "typography",
+        "wiki"
+      ],
+      "uncovered_states": [
+        "alert",
+        "annotation",
+        "attributes",
+        "callout",
+        "definition",
+        "directive",
+        "script",
+        "unicode"
+      ],
+      "transitions": [
+        {
+          "id": "blockquote_to_bullet_list",
+          "from": "blockquote",
+          "event": "blockquote_to_bullet_list",
+          "to": "bullet_list",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-235",
+            "t1:commonmark@0.31.2:ex-260"
+          ]
+        },
+        {
+          "id": "blockquote_to_ordered_list",
+          "from": "blockquote",
+          "event": "blockquote_to_ordered_list",
+          "to": "ordered_list",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-259",
+            "t1:commonmark@0.31.2:ex-292",
+            "t1:commonmark@0.31.2:ex-293"
+          ]
+        },
+        {
+          "id": "blockquote_to_fenced_code",
+          "from": "blockquote",
+          "event": "blockquote_to_fenced_code",
+          "to": "fenced_code",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-128",
+            "t1:commonmark@0.31.2:ex-237"
+          ]
+        },
+        {
+          "id": "blockquote_to_table",
+          "from": "blockquote",
+          "event": "blockquote_to_table",
+          "to": "table",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t1:markdown-it:tables:4"
+          ]
+        },
+        {
+          "id": "blockquote_to_blockquote",
+          "from": "blockquote",
+          "event": "blockquote_to_blockquote",
+          "to": "blockquote",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 4,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-250",
+            "t1:commonmark@0.31.2:ex-251",
+            "t1:commonmark@0.31.2:ex-259",
+            "t1:commonmark@0.31.2:ex-260"
+          ]
+        },
+        {
+          "id": "bullet_list_to_list",
+          "from": "bullet_list",
+          "event": "bullet_list_to_list",
+          "to": "list",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 12,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-009",
+            "t1:commonmark@0.31.2:ex-294",
+            "t1:commonmark@0.31.2:ex-298",
+            "t1:commonmark@0.31.2:ex-299",
+            "t1:commonmark@0.31.2:ex-307"
+          ]
+        },
+        {
+          "id": "ordered_list_to_list",
+          "from": "ordered_list",
+          "event": "ordered_list_to_list",
+          "to": "list",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-109",
+            "t1:commonmark@0.31.2:ex-296",
+            "t1:commonmark@0.31.2:ex-299"
+          ]
+        },
+        {
+          "id": "list_to_fenced_code",
+          "from": "list",
+          "event": "list_to_fenced_code",
+          "to": "fenced_code",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 6,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-263",
+            "t1:commonmark@0.31.2:ex-278",
+            "t1:commonmark@0.31.2:ex-318",
+            "t1:commonmark@0.31.2:ex-321",
+            "t1:commonmark@0.31.2:ex-324"
+          ]
+        },
+        {
+          "id": "list_to_blockquote",
+          "from": "list",
+          "event": "list_to_blockquote",
+          "to": "blockquote",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 10,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-254",
+            "t1:commonmark@0.31.2:ex-263",
+            "t1:commonmark@0.31.2:ex-286",
+            "t1:commonmark@0.31.2:ex-287",
+            "t1:commonmark@0.31.2:ex-288"
+          ]
+        },
+        {
+          "id": "list_to_table",
+          "from": "list",
+          "event": "list_to_table",
+          "to": "table",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t1:markdown-it:tables:28"
+          ]
+        },
+        {
+          "id": "list_to_multi_paragraph",
+          "from": "list",
+          "event": "list_to_multi_paragraph",
+          "to": "paragraph",
+          "category": "block_nesting",
+          "covered": true,
+          "hit_count": 14,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-004",
+            "t1:commonmark@0.31.2:ex-108",
+            "t1:commonmark@0.31.2:ex-256",
+            "t1:commonmark@0.31.2:ex-258",
+            "t1:commonmark@0.31.2:ex-259"
+          ]
+        },
+        {
+          "id": "para_to_atx_heading",
+          "from": "paragraph",
+          "event": "para_to_atx_heading",
+          "to": "atx_heading",
+          "category": "block_interruption",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-078"
+          ]
+        },
+        {
+          "id": "para_to_blockquote",
+          "from": "paragraph",
+          "event": "para_to_blockquote",
+          "to": "blockquote",
+          "category": "block_interruption",
+          "covered": true,
+          "hit_count": 6,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-245",
+            "t1:commonmark@0.31.2:ex-320",
+            "t1:commonmark@0.31.2:ex-321",
+            "t1:pulldown:footnotes:11",
+            "t1:pulldown:footnotes:5"
+          ]
+        },
+        {
+          "id": "para_to_list",
+          "from": "paragraph",
+          "event": "para_to_list",
+          "to": "list",
+          "category": "block_interruption",
+          "covered": true,
+          "hit_count": 17,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-009",
+            "t1:commonmark@0.31.2:ex-294",
+            "t1:commonmark@0.31.2:ex-296",
+            "t1:commonmark@0.31.2:ex-303",
+            "t1:commonmark@0.31.2:ex-305"
+          ]
+        },
+        {
+          "id": "para_to_thematic_break",
+          "from": "paragraph",
+          "event": "para_to_thematic_break",
+          "to": "thematic_break",
+          "category": "block_interruption",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-058",
+            "t1:commonmark@0.31.2:ex-088",
+            "t1:commonmark@0.31.2:ex-105"
+          ]
+        },
+        {
+          "id": "blockquote_lazy_continuation",
+          "from": "blockquote",
+          "event": "blockquote_lazy_continuation",
+          "to": "paragraph",
+          "category": "block_interruption",
+          "covered": true,
+          "hit_count": 6,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-093",
+            "t1:commonmark@0.31.2:ex-232",
+            "t1:commonmark@0.31.2:ex-233",
+            "t1:commonmark@0.31.2:ex-247",
+            "t1:commonmark@0.31.2:ex-250"
+          ]
+        },
+        {
+          "id": "list_lazy_continuation",
+          "from": "list",
+          "event": "list_lazy_continuation",
+          "to": "paragraph",
+          "category": "block_interruption",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-290",
+            "t1:markdown-it:tables:38",
+            "t1:markdown-it:tables:6"
+          ]
+        },
+        {
+          "id": "para_to_setext_heading",
+          "from": "paragraph",
+          "event": "para_to_setext_heading",
+          "to": "setext_heading",
+          "category": "block_interruption",
+          "covered": true,
+          "hit_count": 20,
+          "witness_ids": [
+            "t1:clean-room:yaml-commonmark",
+            "t1:clean-room:yaml-metadata",
+            "t1:commonmark@0.31.2:ex-059",
+            "t1:commonmark@0.31.2:ex-080",
+            "t1:commonmark@0.31.2:ex-081"
+          ]
+        },
+        {
+          "id": "nested_emph_strong",
+          "from": "emphasis",
+          "event": "nested_emph_strong",
+          "to": "strong",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 23,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-393",
+            "t1:commonmark@0.31.2:ex-394",
+            "t1:commonmark@0.31.2:ex-395",
+            "t1:commonmark@0.31.2:ex-399",
+            "t1:commonmark@0.31.2:ex-406"
+          ]
+        },
+        {
+          "id": "multi_backtick_codespan",
+          "from": "paragraph",
+          "event": "multi_backtick_codespan",
+          "to": "code_span",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 9,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-017",
+            "t1:commonmark@0.31.2:ex-121",
+            "t1:commonmark@0.31.2:ex-138",
+            "t1:commonmark@0.31.2:ex-145",
+            "t1:commonmark@0.31.2:ex-329"
+          ]
+        },
+        {
+          "id": "link_escaped_or_entity_dest",
+          "from": "paragraph",
+          "event": "link_escaped_or_entity_dest",
+          "to": "link",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 6,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-022",
+            "t1:commonmark@0.31.2:ex-032",
+            "t1:commonmark@0.31.2:ex-495",
+            "t1:commonmark@0.31.2:ex-498",
+            "t1:commonmark@0.31.2:ex-500"
+          ]
+        },
+        {
+          "id": "ref_link_collapsed_or_casefold",
+          "from": "paragraph",
+          "event": "ref_link_collapsed_or_casefold",
+          "to": "reference",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 12,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-205",
+            "t1:commonmark@0.31.2:ex-206",
+            "t1:commonmark@0.31.2:ex-214",
+            "t1:commonmark@0.31.2:ex-539",
+            "t1:commonmark@0.31.2:ex-540"
+          ]
+        },
+        {
+          "id": "image_with_inline_alt",
+          "from": "paragraph",
+          "event": "image_with_inline_alt",
+          "to": "image",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 4,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-520",
+            "t1:commonmark@0.31.2:ex-574",
+            "t1:commonmark@0.31.2:ex-575",
+            "t1:pulldown:footnotes:28"
+          ]
+        },
+        {
+          "id": "gfm_autolink_trailing_punct",
+          "from": "paragraph",
+          "event": "gfm_autolink_trailing_punct",
+          "to": "link",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t1:gfm@0.29:ex-624",
+            "t1:gfm@0.29:ex-625",
+            "t1:gfm@0.29:ex-629"
+          ]
+        },
+        {
+          "id": "strikethrough_tilde",
+          "from": "paragraph",
+          "event": "strikethrough_tilde",
+          "to": "strike",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 7,
+          "witness_ids": [
+            "t1:gfm@0.29:ex-491",
+            "t1:markdown-it:strikethrough:1",
+            "t1:markdown-it:strikethrough:11",
+            "t1:markdown-it:strikethrough:14",
+            "t1:markdown-it:strikethrough:5"
+          ]
+        },
+        {
+          "id": "table_escaped_pipe",
+          "from": "table",
+          "event": "table_escaped_pipe",
+          "to": "table_cell",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 5,
+          "witness_ids": [
+            "t1:clean-room:pipe-table",
+            "t1:gfm@0.29:ex-200",
+            "t1:markdown-it:tables:26",
+            "t1:pulldown:math:43",
+            "t1:pulldown:math:44"
+          ]
+        },
+        {
+          "id": "table_empty_cell_and_align",
+          "from": "table",
+          "event": "table_empty_cell_and_align",
+          "to": "table_cell",
+          "category": "inline_grammar",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "hard_break_spaces_and_backslash",
+          "from": "paragraph",
+          "event": "hard_break_spaces_and_backslash",
+          "to": "break",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 14,
+          "witness_ids": [
+            "t1:clean-room:slash-break",
+            "t1:clean-room:spaces-break",
+            "t1:commonmark@0.31.2:ex-016",
+            "t1:commonmark@0.31.2:ex-226",
+            "t1:commonmark@0.31.2:ex-633"
+          ]
+        },
+        {
+          "id": "html_entity_named_and_numeric",
+          "from": "paragraph",
+          "event": "html_entity_named_and_numeric",
+          "to": "entity",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 12,
+          "witness_ids": [
+            "t1:commonmark@0.31.2:ex-014",
+            "t1:commonmark@0.31.2:ex-025",
+            "t1:commonmark@0.31.2:ex-026",
+            "t1:commonmark@0.31.2:ex-027",
+            "t1:commonmark@0.31.2:ex-037"
+          ]
+        },
+        {
+          "id": "raw_html_block_and_inline",
+          "from": "paragraph",
+          "event": "raw_html_block_and_inline",
+          "to": "html",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 61,
+          "witness_ids": [
+            "t1:clean-room:raw-inline",
+            "t1:clean-room:raw-title",
+            "t1:clean-room:tagfilter",
+            "t1:commonmark@0.31.2:ex-021",
+            "t1:commonmark@0.31.2:ex-031"
+          ]
+        },
+        {
+          "id": "disallowed_raw_html_tagfilter",
+          "from": "html",
+          "event": "disallowed_raw_html_tagfilter",
+          "to": "escaped_html",
+          "category": "inline_grammar",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "t1:clean-room:tagfilter",
+            "t1:gfm@0.29:ex-657"
+          ]
+        },
+        {
+          "id": "yaml_frontmatter",
+          "from": "document",
+          "event": "yaml_frontmatter",
+          "to": "metadata",
+          "category": "dialects_and_extensions",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t1:clean-room:yaml-metadata"
+          ]
+        },
+        {
+          "id": "toml_frontmatter",
+          "from": "document",
+          "event": "toml_frontmatter",
+          "to": "metadata",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "github_alerts_callout",
+          "from": "blockquote",
+          "event": "github_alerts_callout",
+          "to": "alert",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "obsidian_callout_foldable",
+          "from": "blockquote",
+          "event": "obsidian_callout_foldable",
+          "to": "callout",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "wikilink_alias_or_embed",
+          "from": "paragraph",
+          "event": "wikilink_alias_or_embed",
+          "to": "wiki",
+          "category": "dialects_and_extensions",
+          "covered": true,
+          "hit_count": 10,
+          "witness_ids": [
+            "t1:clean-room:wiki-alias",
+            "t1:pulldown:wikilinks:11",
+            "t1:pulldown:wikilinks:13",
+            "t1:pulldown:wikilinks:14",
+            "t1:pulldown:wikilinks:15"
+          ]
+        },
+        {
+          "id": "math_inline_vs_currency",
+          "from": "paragraph",
+          "event": "math_inline_vs_currency",
+          "to": "math",
+          "category": "dialects_and_extensions",
+          "covered": true,
+          "hit_count": 31,
+          "witness_ids": [
+            "t1:clean-room:math-inline",
+            "t1:pulldown:math:1",
+            "t1:pulldown:math:12",
+            "t1:pulldown:math:13",
+            "t1:pulldown:math:14"
+          ]
+        },
+        {
+          "id": "math_display_block",
+          "from": "document",
+          "event": "math_display_block",
+          "to": "math",
+          "category": "dialects_and_extensions",
+          "covered": true,
+          "hit_count": 15,
+          "witness_ids": [
+            "t1:pulldown:math:16",
+            "t1:pulldown:math:17",
+            "t1:pulldown:math:2",
+            "t1:pulldown:math:21",
+            "t1:pulldown:math:23"
+          ]
+        },
+        {
+          "id": "footnote_multipara_or_ref",
+          "from": "paragraph",
+          "event": "footnote_multipara_or_ref",
+          "to": "footnote",
+          "category": "dialects_and_extensions",
+          "covered": true,
+          "hit_count": 23,
+          "witness_ids": [
+            "t1:pulldown:footnotes:1",
+            "t1:pulldown:footnotes:10",
+            "t1:pulldown:footnotes:11",
+            "t1:pulldown:footnotes:12",
+            "t1:pulldown:footnotes:13"
+          ]
+        },
+        {
+          "id": "definition_list",
+          "from": "paragraph",
+          "event": "definition_list",
+          "to": "definition",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "heading_attributes",
+          "from": "atx_heading",
+          "event": "heading_attributes",
+          "to": "attributes",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "fenced_directive_container",
+          "from": "document",
+          "event": "fenced_directive_container",
+          "to": "directive",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "subscript_or_superscript",
+          "from": "paragraph",
+          "event": "subscript_or_superscript",
+          "to": "script",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "ofm_highlight_or_comment",
+          "from": "paragraph",
+          "event": "ofm_highlight_or_comment",
+          "to": "annotation",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "smart_punct_typographer",
+          "from": "paragraph",
+          "event": "smart_punct_typographer",
+          "to": "typography",
+          "category": "dialects_and_extensions",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t1:markdown-it:strikethrough:13"
+          ]
+        },
+        {
+          "id": "unicode_cjk_emoji_zwj_crlf",
+          "from": "document",
+          "event": "unicode_cjk_emoji_zwj_crlf",
+          "to": "unicode",
+          "category": "dialects_and_extensions",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        }
+      ],
+      "uncovered_transitions": [
+        "table_empty_cell_and_align",
+        "toml_frontmatter",
+        "github_alerts_callout",
+        "obsidian_callout_foldable",
+        "definition_list",
+        "heading_attributes",
+        "fenced_directive_container",
+        "subscript_or_superscript",
+        "ofm_highlight_or_comment",
+        "unicode_cjk_emoji_zwj_crlf"
+      ],
+      "per_category": {
+        "block_nesting": {
+          "covered": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "block_interruption": {
+          "covered": 7,
+          "total": 7,
+          "rate": 1
+        },
+        "inline_grammar": {
+          "covered": 12,
+          "total": 13,
+          "rate": 0.9230769230769231
+        },
+        "dialects_and_extensions": {
+          "covered": 6,
+          "total": 15,
+          "rate": 0.4
+        }
+      }
+    },
+    "T2": {
+      "track": "T2",
+      "name": "Conversion and source preservation",
+      "fsm_id": "t2-v1",
+      "corpus_cases_scanned": 298,
+      "states_total": 17,
+      "states_covered": 17,
+      "state_coverage_rate": 1,
+      "transitions_total": 25,
+      "transitions_covered": 22,
+      "transition_coverage_rate": 0.88,
+      "covered_states": [
+        "canonical",
+        "clipboard_html",
+        "code",
+        "extension",
+        "heading",
+        "html",
+        "line_endings",
+        "link",
+        "list",
+        "markdown",
+        "metadata",
+        "paragraph",
+        "quote",
+        "saved_source",
+        "source",
+        "table",
+        "unicode"
+      ],
+      "uncovered_states": [],
+      "transitions": [
+        {
+          "id": "yaml_frontmatter",
+          "from": "metadata",
+          "event": "yaml_frontmatter",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:clean-room:edit-frontmatter",
+            "t2:clean-room:save-frontmatter"
+          ]
+        },
+        {
+          "id": "toml_frontmatter",
+          "from": "metadata",
+          "event": "toml_frontmatter",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t2:asitis:04-architecture-spec.md"
+          ]
+        },
+        {
+          "id": "crlf_preserved",
+          "from": "line_endings",
+          "event": "crlf_preserved",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 4,
+          "witness_ids": [
+            "t2:asitis:02-ai-code-audit.md",
+            "t2:asitis:03-soc2-audit.md",
+            "t2:clean-room:edit-crlf",
+            "t2:clean-room:save-crlf"
+          ]
+        },
+        {
+          "id": "mixed_eol_preserved",
+          "from": "line_endings",
+          "event": "mixed_eol_preserved",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t2:asitis:03-soc2-audit.md"
+          ]
+        },
+        {
+          "id": "bullet_marker_variants",
+          "from": "list",
+          "event": "bullet_marker_variants",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:03-soc2-audit.md",
+            "t2:asitis:06-edge-cases.md"
+          ]
+        },
+        {
+          "id": "ordered_marker_variants",
+          "from": "list",
+          "event": "ordered_marker_variants",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:06-edge-cases.md"
+          ]
+        },
+        {
+          "id": "long_and_tilde_fences",
+          "from": "code",
+          "event": "long_and_tilde_fences",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 4,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:06-edge-cases.md",
+            "t2:clean-room:edit-fence",
+            "t2:clean-room:save-fence"
+          ]
+        },
+        {
+          "id": "setext_headings",
+          "from": "heading",
+          "event": "setext_headings",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 7,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:03-soc2-audit.md",
+            "t2:asitis:06-edge-cases.md",
+            "t2:clean-room:edit-frontmatter",
+            "t2:clean-room:edit-no-final-lf"
+          ]
+        },
+        {
+          "id": "ref_link_definitions",
+          "from": "link",
+          "event": "ref_link_definitions",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 5,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:04-architecture-spec.md",
+            "t2:asitis:06-edge-cases.md",
+            "t2:clean-room:edit-reference",
+            "t2:clean-room:save-reference"
+          ]
+        },
+        {
+          "id": "table_alignment_padding",
+          "from": "table",
+          "event": "table_alignment_padding",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 7,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:02-ai-code-audit.md",
+            "t2:asitis:03-soc2-audit.md",
+            "t2:asitis:04-architecture-spec.md",
+            "t2:asitis:06-edge-cases.md"
+          ]
+        },
+        {
+          "id": "table_escaped_pipe",
+          "from": "table",
+          "event": "table_escaped_pipe",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 4,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:06-edge-cases.md",
+            "t2:clean-room:edit-table",
+            "t2:clean-room:save-table"
+          ]
+        },
+        {
+          "id": "table_empty_cell",
+          "from": "table",
+          "event": "table_empty_cell",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md"
+          ]
+        },
+        {
+          "id": "lazy_blockquote",
+          "from": "quote",
+          "event": "lazy_blockquote",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t2:asitis:06-edge-cases.md"
+          ]
+        },
+        {
+          "id": "indented_code",
+          "from": "code",
+          "event": "indented_code",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md"
+          ]
+        },
+        {
+          "id": "raw_html_and_comments",
+          "from": "html",
+          "event": "raw_html_and_comments",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 4,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:02-ai-code-audit.md",
+            "t2:asitis:04-architecture-spec.md",
+            "t2:asitis:06-edge-cases.md"
+          ]
+        },
+        {
+          "id": "hard_break_variants",
+          "from": "paragraph",
+          "event": "hard_break_variants",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 5,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:03-soc2-audit.md",
+            "t2:asitis:06-edge-cases.md",
+            "t2:clean-room:edit-trailing",
+            "t2:clean-room:save-trailing"
+          ]
+        },
+        {
+          "id": "unicode_cjk_zwj_rtl",
+          "from": "unicode",
+          "event": "unicode_cjk_zwj_rtl",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 4,
+          "witness_ids": [
+            "t2:asitis:02-ai-code-audit.md",
+            "t2:asitis:05-llm-chat-export.md",
+            "t2:clean-room:edit-unicode",
+            "t2:clean-room:save-unicode"
+          ]
+        },
+        {
+          "id": "extension_syntax_roundtrip",
+          "from": "extension",
+          "event": "extension_syntax_roundtrip",
+          "to": "saved_source",
+          "category": "source_preservation",
+          "covered": true,
+          "hit_count": 3,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:02-ai-code-audit.md",
+            "t2:asitis:04-architecture-spec.md"
+          ]
+        },
+        {
+          "id": "surgical_unrelated_lines_preserved",
+          "from": "source",
+          "event": "surgical_unrelated_lines_preserved",
+          "to": "saved_source",
+          "category": "edit_and_convergence",
+          "covered": true,
+          "hit_count": 12,
+          "witness_ids": [
+            "t2:clean-room:edit-crlf",
+            "t2:clean-room:edit-escape",
+            "t2:clean-room:edit-fence",
+            "t2:clean-room:edit-frontmatter",
+            "t2:clean-room:edit-nested"
+          ]
+        },
+        {
+          "id": "noop_roundtrip",
+          "from": "source",
+          "event": "noop_roundtrip",
+          "to": "saved_source",
+          "category": "edit_and_convergence",
+          "covered": true,
+          "hit_count": 19,
+          "witness_ids": [
+            "t2:asitis:01-pentest-findings.md",
+            "t2:asitis:02-ai-code-audit.md",
+            "t2:asitis:03-soc2-audit.md",
+            "t2:asitis:04-architecture-spec.md",
+            "t2:asitis:05-llm-chat-export.md"
+          ]
+        },
+        {
+          "id": "canonical_formatter_idempotency",
+          "from": "source",
+          "event": "canonical_formatter_idempotency",
+          "to": "canonical",
+          "category": "edit_and_convergence",
+          "covered": true,
+          "hit_count": 120,
+          "witness_ids": [
+            "t2:prettier:blockquote:check-accidental.md%20-%20%7B%22proseWrap%22%3A%22always%22%7D%20format%201",
+            "t2:prettier:blockquote:check-accidental.md%20-%20%7B%22proseWrap%22%3A%22never%22%7D%20format%201",
+            "t2:prettier:blockquote:check-accidental.md%20-%20%7B%22proseWrap%22%3A%22preserve%22%7D%20format%201",
+            "t2:prettier:blockquote:code.md%20-%20%7B%22proseWrap%22%3A%22always%22%7D%20format%201",
+            "t2:prettier:blockquote:code.md%20-%20%7B%22proseWrap%22%3A%22never%22%7D%20format%201"
+          ]
+        },
+        {
+          "id": "standard_html2md",
+          "from": "clipboard_html",
+          "event": "standard_html2md",
+          "to": "markdown",
+          "category": "html2md_clipboard",
+          "covered": true,
+          "hit_count": 117,
+          "witness_ids": [
+            "t2:turndown:ex-001",
+            "t2:turndown:ex-002",
+            "t2:turndown:ex-003",
+            "t2:turndown:ex-004",
+            "t2:turndown:ex-005"
+          ]
+        },
+        {
+          "id": "dirty_clipboard_google_docs",
+          "from": "clipboard_html",
+          "event": "dirty_clipboard_google_docs",
+          "to": "markdown",
+          "category": "html2md_clipboard",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "dirty_clipboard_notion_feishu_word",
+          "from": "clipboard_html",
+          "event": "dirty_clipboard_notion_feishu_word",
+          "to": "markdown",
+          "category": "html2md_clipboard",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "dirty_clipboard_github_confluence_table",
+          "from": "clipboard_html",
+          "event": "dirty_clipboard_github_confluence_table",
+          "to": "markdown",
+          "category": "html2md_clipboard",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        }
+      ],
+      "uncovered_transitions": [
+        "dirty_clipboard_google_docs",
+        "dirty_clipboard_notion_feishu_word",
+        "dirty_clipboard_github_confluence_table"
+      ],
+      "per_category": {
+        "source_preservation": {
+          "covered": 18,
+          "total": 18,
+          "rate": 1
+        },
+        "edit_and_convergence": {
+          "covered": 3,
+          "total": 3,
+          "rate": 1
+        },
+        "html2md_clipboard": {
+          "covered": 1,
+          "total": 4,
+          "rate": 0.25
+        }
+      }
+    },
+    "T3": {
+      "track": "T3",
+      "name": "Interactive editing",
+      "fsm_id": "t3-v1",
+      "corpus_cases_scanned": 28,
+      "states_total": 6,
+      "states_covered": 5,
+      "state_coverage_rate": 0.8333333333333334,
+      "transitions_total": 58,
+      "transitions_covered": 29,
+      "transition_coverage_rate": 0.5,
+      "covered_states": [
+        "BOUNDARY",
+        "COMPOSITION",
+        "LOCAL_EDIT",
+        "READING",
+        "SELECTION"
+      ],
+      "uncovered_states": [
+        "SOURCE_ALL"
+      ],
+      "transitions": [
+        {
+          "id": "bullet_mid_enter",
+          "from": "LOCAL_EDIT",
+          "event": "bullet_mid_enter",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:bullet-mid-enter"
+          ]
+        },
+        {
+          "id": "ordered_mid_enter",
+          "from": "LOCAL_EDIT",
+          "event": "ordered_mid_enter",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:ordered-mid-enter"
+          ]
+        },
+        {
+          "id": "task_checked_mid_enter",
+          "from": "LOCAL_EDIT",
+          "event": "task_checked_mid_enter",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:checked-task-mid-enter"
+          ]
+        },
+        {
+          "id": "task_unchecked_mid_enter",
+          "from": "LOCAL_EDIT",
+          "event": "task_unchecked_mid_enter",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "quote_mid_enter",
+          "from": "LOCAL_EDIT",
+          "event": "quote_mid_enter",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:quote-mid-enter"
+          ]
+        },
+        {
+          "id": "nested_quote_enter",
+          "from": "LOCAL_EDIT",
+          "event": "nested_quote_enter",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "shift_enter_softbreak",
+          "from": "LOCAL_EDIT",
+          "event": "shift_enter_softbreak",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "backspace_unwrap_heading",
+          "from": "LOCAL_EDIT",
+          "event": "backspace_unwrap_heading",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:heading-start-backspace"
+          ]
+        },
+        {
+          "id": "backspace_unwrap_bullet",
+          "from": "LOCAL_EDIT",
+          "event": "backspace_unwrap_bullet",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:list-start-backspace"
+          ]
+        },
+        {
+          "id": "backspace_unwrap_ordered",
+          "from": "LOCAL_EDIT",
+          "event": "backspace_unwrap_ordered",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "backspace_unwrap_task",
+          "from": "LOCAL_EDIT",
+          "event": "backspace_unwrap_task",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "backspace_unwrap_quote",
+          "from": "LOCAL_EDIT",
+          "event": "backspace_unwrap_quote",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "backspace_merge_paragraph",
+          "from": "LOCAL_EDIT",
+          "event": "backspace_merge_paragraph",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "delete_forward_boundary",
+          "from": "LOCAL_EDIT",
+          "event": "delete_forward_boundary",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "tab_indent_ordered",
+          "from": "LOCAL_EDIT",
+          "event": "tab_indent_ordered",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:ordered-tab-indent"
+          ]
+        },
+        {
+          "id": "tab_indent_bullet",
+          "from": "LOCAL_EDIT",
+          "event": "tab_indent_bullet",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "tab_indent_task",
+          "from": "LOCAL_EDIT",
+          "event": "tab_indent_task",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "shift_tab_outdent",
+          "from": "LOCAL_EDIT",
+          "event": "shift_tab_outdent",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:ordered-tab-indent"
+          ]
+        },
+        {
+          "id": "arrow_up_cross_block",
+          "from": "LOCAL_EDIT",
+          "event": "arrow_up_cross_block",
+          "to": "BOUNDARY",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "arrow_down_cross_block",
+          "from": "LOCAL_EDIT",
+          "event": "arrow_down_cross_block",
+          "to": "BOUNDARY",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:arrow-vertical-traversal"
+          ]
+        },
+        {
+          "id": "inline_toggle_bold",
+          "from": "SELECTION",
+          "event": "inline_toggle_bold",
+          "to": "SELECTION",
+          "category": "D1_blocks",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d1:inline-bold-toggle"
+          ]
+        },
+        {
+          "id": "inline_toggle_italic",
+          "from": "SELECTION",
+          "event": "inline_toggle_italic",
+          "to": "SELECTION",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "inline_toggle_code",
+          "from": "SELECTION",
+          "event": "inline_toggle_code",
+          "to": "SELECTION",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "inline_toggle_strike",
+          "from": "SELECTION",
+          "event": "inline_toggle_strike",
+          "to": "SELECTION",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "inline_nested_format",
+          "from": "SELECTION",
+          "event": "inline_nested_format",
+          "to": "SELECTION",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "task_checkbox_toggle",
+          "from": "READING",
+          "event": "task_checkbox_toggle",
+          "to": "LOCAL_EDIT",
+          "category": "D1_blocks",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "paste_plain",
+          "from": "LOCAL_EDIT",
+          "event": "paste_plain",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d2:paste-cjk-zwj-emoji"
+          ]
+        },
+        {
+          "id": "paste_multiblock_into_para",
+          "from": "LOCAL_EDIT",
+          "event": "paste_multiblock_into_para",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "paste_multiblock_into_list",
+          "from": "LOCAL_EDIT",
+          "event": "paste_multiblock_into_list",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "paste_crlf_normalize",
+          "from": "LOCAL_EDIT",
+          "event": "paste_crlf_normalize",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d2:paste-crlf-normalization"
+          ]
+        },
+        {
+          "id": "paste_unicode_cjk_emoji",
+          "from": "LOCAL_EDIT",
+          "event": "paste_unicode_cjk_emoji",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d2:paste-cjk-zwj-emoji"
+          ]
+        },
+        {
+          "id": "paste_xss_sanitize",
+          "from": "LOCAL_EDIT",
+          "event": "paste_xss_sanitize",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d2:paste-xss-non-executing"
+          ]
+        },
+        {
+          "id": "copy_paste_roundtrip",
+          "from": "LOCAL_EDIT",
+          "event": "copy_paste_roundtrip",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d2:copy-paste-roundtrip"
+          ]
+        },
+        {
+          "id": "cross_block_selection_delete",
+          "from": "SELECTION",
+          "event": "cross_block_selection_delete",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "cross_block_selection_replace",
+          "from": "SELECTION",
+          "event": "cross_block_selection_replace",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "ctrl_a_whole_source_edit",
+          "from": "SOURCE_ALL",
+          "event": "ctrl_a_whole_source_edit",
+          "to": "LOCAL_EDIT",
+          "category": "D2_clipboard_selection",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "viewport_narrow_360",
+          "from": "READING",
+          "event": "viewport_narrow_360",
+          "to": "LOCAL_EDIT",
+          "category": "D3_geometry",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d3:narrow-360-no-overflow"
+          ]
+        },
+        {
+          "id": "viewport_wide_960",
+          "from": "READING",
+          "event": "viewport_wide_960",
+          "to": "LOCAL_EDIT",
+          "category": "D3_geometry",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d3:wide-960-no-overflow"
+          ]
+        },
+        {
+          "id": "long_doc_anchor_scroll_stability",
+          "from": "READING",
+          "event": "long_doc_anchor_scroll_stability",
+          "to": "LOCAL_EDIT",
+          "category": "D3_geometry",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d3:scroll-anchor-stability"
+          ]
+        },
+        {
+          "id": "viewport_resize_while_editing",
+          "from": "LOCAL_EDIT",
+          "event": "viewport_resize_while_editing",
+          "to": "LOCAL_EDIT",
+          "category": "D3_geometry",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "ime_commit_para",
+          "from": "COMPOSITION",
+          "event": "ime_commit_para",
+          "to": "LOCAL_EDIT",
+          "category": "D4_ime_unicode",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "t3:d4:ime-commit-paragraph",
+            "t3:d4:ime-commit-single-undo"
+          ]
+        },
+        {
+          "id": "ime_cancel_no_mutation",
+          "from": "COMPOSITION",
+          "event": "ime_cancel_no_mutation",
+          "to": "LOCAL_EDIT",
+          "category": "D4_ime_unicode",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d4:ime-cancel-no-leak"
+          ]
+        },
+        {
+          "id": "ime_commit_in_list_or_quote",
+          "from": "COMPOSITION",
+          "event": "ime_commit_in_list_or_quote",
+          "to": "LOCAL_EDIT",
+          "category": "D4_ime_unicode",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d4:ime-commit-in-list"
+          ]
+        },
+        {
+          "id": "ime_commit_in_table_or_code",
+          "from": "COMPOSITION",
+          "event": "ime_commit_in_table_or_code",
+          "to": "LOCAL_EDIT",
+          "category": "D4_ime_unicode",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "ime_shortcut_guard",
+          "from": "COMPOSITION",
+          "event": "ime_shortcut_guard",
+          "to": "COMPOSITION",
+          "category": "D4_ime_unicode",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "ime_blur_boundary",
+          "from": "COMPOSITION",
+          "event": "ime_blur_boundary",
+          "to": "READING",
+          "category": "D4_ime_unicode",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "delete_zwj_family_emoji",
+          "from": "LOCAL_EDIT",
+          "event": "delete_zwj_family_emoji",
+          "to": "LOCAL_EDIT",
+          "category": "D4_ime_unicode",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d4:zwj-emoji-backspace"
+          ]
+        },
+        {
+          "id": "table_cell_edit_reopen",
+          "from": "LOCAL_EDIT",
+          "event": "table_cell_edit_reopen",
+          "to": "READING",
+          "category": "D5_structured_fidelity",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d5:table-cell-edit-reopen"
+          ]
+        },
+        {
+          "id": "table_empty_cell_edit",
+          "from": "LOCAL_EDIT",
+          "event": "table_empty_cell_edit",
+          "to": "LOCAL_EDIT",
+          "category": "D5_structured_fidelity",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "fenced_code_edit_backticks",
+          "from": "LOCAL_EDIT",
+          "event": "fenced_code_edit_backticks",
+          "to": "LOCAL_EDIT",
+          "category": "D5_structured_fidelity",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d5:codeblock-multiline-backticks"
+          ]
+        },
+        {
+          "id": "fenced_code_empty_edit",
+          "from": "LOCAL_EDIT",
+          "event": "fenced_code_empty_edit",
+          "to": "LOCAL_EDIT",
+          "category": "D5_structured_fidelity",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "untouched_lines_preserved",
+          "from": "SELECTION",
+          "event": "untouched_lines_preserved",
+          "to": "LOCAL_EDIT",
+          "category": "D5_structured_fidelity",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d5:unrelated-source-preservation"
+          ]
+        },
+        {
+          "id": "frontmatter_or_crlf_preserved",
+          "from": "LOCAL_EDIT",
+          "event": "frontmatter_or_crlf_preserved",
+          "to": "LOCAL_EDIT",
+          "category": "D5_structured_fidelity",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "escape_or_blur_to_reading",
+          "from": "LOCAL_EDIT",
+          "event": "escape_or_blur_to_reading",
+          "to": "READING",
+          "category": "D6_resilience_fuzz",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "t3:d3:scroll-anchor-stability"
+          ]
+        },
+        {
+          "id": "undo_redo_roundtrip",
+          "from": "LOCAL_EDIT",
+          "event": "undo_redo_roundtrip",
+          "to": "LOCAL_EDIT",
+          "category": "D6_resilience_fuzz",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "t3:d6:seed-1709",
+            "t3:d6:seed-4211"
+          ]
+        },
+        {
+          "id": "reopen_persistence",
+          "from": "LOCAL_EDIT",
+          "event": "reopen_persistence",
+          "to": "READING",
+          "category": "D6_resilience_fuzz",
+          "covered": true,
+          "hit_count": 10,
+          "witness_ids": [
+            "t3:d1:bullet-mid-enter",
+            "t3:d1:checked-task-mid-enter",
+            "t3:d1:ordered-mid-enter",
+            "t3:d1:quote-mid-enter",
+            "t3:d2:paste-cjk-zwj-emoji"
+          ]
+        },
+        {
+          "id": "pathological_open_and_edit",
+          "from": "LOCAL_EDIT",
+          "event": "pathological_open_and_edit",
+          "to": "LOCAL_EDIT",
+          "category": "D6_resilience_fuzz",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "multi_step_fuzz_route",
+          "from": "LOCAL_EDIT",
+          "event": "multi_step_fuzz_route",
+          "to": "READING",
+          "category": "D6_resilience_fuzz",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "t3:d6:seed-1709",
+            "t3:d6:seed-4211"
+          ]
+        }
+      ],
+      "uncovered_transitions": [
+        "task_unchecked_mid_enter",
+        "nested_quote_enter",
+        "shift_enter_softbreak",
+        "backspace_unwrap_ordered",
+        "backspace_unwrap_task",
+        "backspace_unwrap_quote",
+        "backspace_merge_paragraph",
+        "delete_forward_boundary",
+        "tab_indent_bullet",
+        "tab_indent_task",
+        "arrow_up_cross_block",
+        "inline_toggle_italic",
+        "inline_toggle_code",
+        "inline_toggle_strike",
+        "inline_nested_format",
+        "task_checkbox_toggle",
+        "paste_multiblock_into_para",
+        "paste_multiblock_into_list",
+        "cross_block_selection_delete",
+        "cross_block_selection_replace",
+        "ctrl_a_whole_source_edit",
+        "viewport_resize_while_editing",
+        "ime_commit_in_table_or_code",
+        "ime_shortcut_guard",
+        "ime_blur_boundary",
+        "table_empty_cell_edit",
+        "fenced_code_empty_edit",
+        "frontmatter_or_crlf_preserved",
+        "pathological_open_and_edit"
+      ],
+      "per_category": {
+        "D1_blocks": {
+          "covered": 10,
+          "total": 26,
+          "rate": 0.38461538461538464
+        },
+        "D2_clipboard_selection": {
+          "covered": 5,
+          "total": 10,
+          "rate": 0.5
+        },
+        "D3_geometry": {
+          "covered": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "D4_ime_unicode": {
+          "covered": 4,
+          "total": 7,
+          "rate": 0.5714285714285714
+        },
+        "D5_structured_fidelity": {
+          "covered": 3,
+          "total": 6,
+          "rate": 0.5
+        },
+        "D6_resilience_fuzz": {
+          "covered": 4,
+          "total": 5,
+          "rate": 0.8
+        }
+      }
+    },
+    "T4": {
+      "track": "T4",
+      "name": "Complexity, sanitization and streaming",
+      "fsm_id": "t4-v1",
+      "corpus_cases_scanned": 55,
+      "states_total": 27,
+      "states_covered": 24,
+      "state_coverage_rate": 0.8888888888888888,
+      "transitions_total": 44,
+      "transitions_covered": 33,
+      "transition_coverage_rate": 0.75,
+      "covered_states": [
+        "attribute",
+        "autolink",
+        "benign_control",
+        "bracket_run",
+        "chunk_boundary",
+        "container",
+        "delimiter_run",
+        "document_head",
+        "entity",
+        "fence",
+        "foreign",
+        "form",
+        "html",
+        "inline",
+        "link",
+        "rawtext",
+        "rcdata",
+        "references",
+        "scaled_input",
+        "table",
+        "underline",
+        "unicode",
+        "untrusted_markdown",
+        "uri"
+      ],
+      "uncovered_states": [
+        "css",
+        "math",
+        "named_property"
+      ],
+      "transitions": [
+        {
+          "id": "nested_emphasis_star",
+          "from": "scaled_input",
+          "event": "nested_emphasis_star",
+          "to": "delimiter_run",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "alternating-emphasis",
+            "nested-emphasis"
+          ]
+        },
+        {
+          "id": "nested_emphasis_underscore",
+          "from": "scaled_input",
+          "event": "nested_emphasis_underscore",
+          "to": "delimiter_run",
+          "category": "T4_1_pathological",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "mixed_emphasis_alternating",
+          "from": "scaled_input",
+          "event": "mixed_emphasis_alternating",
+          "to": "delimiter_run",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "alternating-emphasis"
+          ]
+        },
+        {
+          "id": "nested_brackets",
+          "from": "scaled_input",
+          "event": "nested_brackets",
+          "to": "bracket_run",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "unclosed-brackets"
+          ]
+        },
+        {
+          "id": "deep_blockquotes",
+          "from": "scaled_input",
+          "event": "deep_blockquotes",
+          "to": "container",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "deep-blockquotes"
+          ]
+        },
+        {
+          "id": "stepped_lists",
+          "from": "scaled_input",
+          "event": "stepped_lists",
+          "to": "container",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "deep-unordered-lists"
+          ]
+        },
+        {
+          "id": "backtick_ladder",
+          "from": "scaled_input",
+          "event": "backtick_ladder",
+          "to": "delimiter_run",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "backtick-runs"
+          ]
+        },
+        {
+          "id": "link_ref_storm",
+          "from": "scaled_input",
+          "event": "link_ref_storm",
+          "to": "references",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "link-ref-flood"
+          ]
+        },
+        {
+          "id": "pipe_table_rows",
+          "from": "scaled_input",
+          "event": "pipe_table_rows",
+          "to": "table",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "pipe-table-rows"
+          ]
+        },
+        {
+          "id": "pipe_table_cols",
+          "from": "scaled_input",
+          "event": "pipe_table_cols",
+          "to": "table",
+          "category": "T4_1_pathological",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "autolink_parens",
+          "from": "scaled_input",
+          "event": "autolink_parens",
+          "to": "autolink",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "autolink-parens"
+          ]
+        },
+        {
+          "id": "autolink_domain_storm",
+          "from": "scaled_input",
+          "event": "autolink_domain_storm",
+          "to": "autolink",
+          "category": "T4_1_pathological",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "setext_underline",
+          "from": "scaled_input",
+          "event": "setext_underline",
+          "to": "underline",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "setext-underline"
+          ]
+        },
+        {
+          "id": "unclosed_html_comment_or_tag",
+          "from": "scaled_input",
+          "event": "unclosed_html_comment_or_tag",
+          "to": "html",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "unclosed-html-comment",
+            "unclosed-html-tag"
+          ]
+        },
+        {
+          "id": "entity_storm",
+          "from": "scaled_input",
+          "event": "entity_storm",
+          "to": "entity",
+          "category": "T4_1_pathological",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "entity-flood"
+          ]
+        },
+        {
+          "id": "mixed_container_or_footnote_nesting",
+          "from": "scaled_input",
+          "event": "mixed_container_or_footnote_nesting",
+          "to": "container",
+          "category": "T4_1_pathological",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "rawtext_script",
+          "from": "untrusted_markdown",
+          "event": "rawtext_script",
+          "to": "rawtext",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 5,
+          "witness_ids": [
+            "tag-script-basic",
+            "tag-script-in-blockquote",
+            "tag-script-in-list",
+            "tag-script-in-table",
+            "tag-script-mixed-case"
+          ]
+        },
+        {
+          "id": "rawtext_style",
+          "from": "untrusted_markdown",
+          "event": "rawtext_style",
+          "to": "rawtext",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "tag-style"
+          ]
+        },
+        {
+          "id": "rcdata_title_textarea",
+          "from": "untrusted_markdown",
+          "event": "rcdata_title_textarea",
+          "to": "rcdata",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "tag-textarea"
+          ]
+        },
+        {
+          "id": "foreign_svg_xss",
+          "from": "untrusted_markdown",
+          "event": "foreign_svg_xss",
+          "to": "foreign",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "attr-svg-onload"
+          ]
+        },
+        {
+          "id": "foreign_mathml_mxss",
+          "from": "untrusted_markdown",
+          "event": "foreign_mathml_mxss",
+          "to": "foreign",
+          "category": "T4_2_security",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "event_handler_attrs",
+          "from": "untrusted_markdown",
+          "event": "event_handler_attrs",
+          "to": "attribute",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 5,
+          "witness_ids": [
+            "attr-anchor-onmouseover",
+            "attr-details-ontoggle",
+            "attr-div-onclick",
+            "attr-img-onerror",
+            "attr-svg-onload"
+          ]
+        },
+        {
+          "id": "uri_javascript",
+          "from": "untrusted_markdown",
+          "event": "uri_javascript",
+          "to": "uri",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 8,
+          "witness_ids": [
+            "tag-form-action",
+            "uri-autolink-javascript",
+            "uri-image-javascript",
+            "uri-link-javascript",
+            "uri-link-javascript-entity"
+          ]
+        },
+        {
+          "id": "uri_vbscript",
+          "from": "untrusted_markdown",
+          "event": "uri_vbscript",
+          "to": "uri",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "uri-link-vbscript"
+          ]
+        },
+        {
+          "id": "uri_data_html_svg",
+          "from": "untrusted_markdown",
+          "event": "uri_data_html_svg",
+          "to": "uri",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "uri-link-data-html",
+            "uri-link-data-svg"
+          ]
+        },
+        {
+          "id": "uri_entity_obfuscated",
+          "from": "untrusted_markdown",
+          "event": "uri_entity_obfuscated",
+          "to": "uri",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "uri-link-javascript-entity"
+          ]
+        },
+        {
+          "id": "uri_control_char_obfuscated",
+          "from": "untrusted_markdown",
+          "event": "uri_control_char_obfuscated",
+          "to": "uri",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "uri-link-javascript-tab"
+          ]
+        },
+        {
+          "id": "dom_clobbering",
+          "from": "untrusted_markdown",
+          "event": "dom_clobbering",
+          "to": "named_property",
+          "category": "T4_2_security",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "form_spoofing_controls",
+          "from": "untrusted_markdown",
+          "event": "form_spoofing_controls",
+          "to": "form",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "tag-form-action"
+          ]
+        },
+        {
+          "id": "css_ui_redressing",
+          "from": "untrusted_markdown",
+          "event": "css_ui_redressing",
+          "to": "css",
+          "category": "T4_2_security",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "meta_base_hijack",
+          "from": "untrusted_markdown",
+          "event": "meta_base_hijack",
+          "to": "document_head",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "tag-meta-refresh"
+          ]
+        },
+        {
+          "id": "markdown_carrier_vectors",
+          "from": "untrusted_markdown",
+          "event": "markdown_carrier_vectors",
+          "to": "link",
+          "category": "T4_2_security",
+          "covered": true,
+          "hit_count": 10,
+          "witness_ids": [
+            "uri-autolink-javascript",
+            "uri-image-javascript",
+            "uri-link-data-html",
+            "uri-link-data-svg",
+            "uri-link-javascript"
+          ]
+        },
+        {
+          "id": "unclosed_backtick_fence",
+          "from": "chunk_boundary",
+          "event": "unclosed_backtick_fence",
+          "to": "fence",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "cn-budget",
+            "typed-cache"
+          ]
+        },
+        {
+          "id": "unclosed_tilde_fence",
+          "from": "chunk_boundary",
+          "event": "unclosed_tilde_fence",
+          "to": "fence",
+          "category": "T4_4_streaming",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "unclosed_strong",
+          "from": "chunk_boundary",
+          "event": "unclosed_strong",
+          "to": "inline",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 2,
+          "witness_ids": [
+            "plan",
+            "quoted-guide"
+          ]
+        },
+        {
+          "id": "unclosed_emphasis",
+          "from": "chunk_boundary",
+          "event": "unclosed_emphasis",
+          "to": "inline",
+          "category": "T4_4_streaming",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "unclosed_codespan",
+          "from": "chunk_boundary",
+          "event": "unclosed_codespan",
+          "to": "inline",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "cn-budget"
+          ]
+        },
+        {
+          "id": "unclosed_link_label_or_dest",
+          "from": "chunk_boundary",
+          "event": "unclosed_link_label_or_dest",
+          "to": "link",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "quoted-guide"
+          ]
+        },
+        {
+          "id": "partial_table_header_and_delim",
+          "from": "chunk_boundary",
+          "event": "partial_table_header_and_delim",
+          "to": "table",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "comparison"
+          ]
+        },
+        {
+          "id": "partial_task_list",
+          "from": "chunk_boundary",
+          "event": "partial_task_list",
+          "to": "container",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "plan"
+          ]
+        },
+        {
+          "id": "partial_blockquote",
+          "from": "chunk_boundary",
+          "event": "partial_blockquote",
+          "to": "container",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "quoted-guide"
+          ]
+        },
+        {
+          "id": "partial_math_expression",
+          "from": "chunk_boundary",
+          "event": "partial_math_expression",
+          "to": "math",
+          "category": "T4_4_streaming",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "partial_html_tag",
+          "from": "chunk_boundary",
+          "event": "partial_html_tag",
+          "to": "html",
+          "category": "T4_4_streaming",
+          "covered": false,
+          "hit_count": 0,
+          "witness_ids": []
+        },
+        {
+          "id": "cjk_currency_emoji_boundary",
+          "from": "chunk_boundary",
+          "event": "cjk_currency_emoji_boundary",
+          "to": "unicode",
+          "category": "T4_4_streaming",
+          "covered": true,
+          "hit_count": 1,
+          "witness_ids": [
+            "cn-budget"
+          ]
+        }
+      ],
+      "uncovered_transitions": [
+        "nested_emphasis_underscore",
+        "pipe_table_cols",
+        "autolink_domain_storm",
+        "mixed_container_or_footnote_nesting",
+        "foreign_mathml_mxss",
+        "dom_clobbering",
+        "css_ui_redressing",
+        "unclosed_tilde_fence",
+        "unclosed_emphasis",
+        "partial_math_expression",
+        "partial_html_tag"
+      ],
+      "per_category": {
+        "T4_1_pathological": {
+          "covered": 12,
+          "total": 16,
+          "rate": 0.75
+        },
+        "T4_2_security": {
+          "covered": 13,
+          "total": 16,
+          "rate": 0.8125
+        },
+        "T4_4_streaming": {
+          "covered": 8,
+          "total": 12,
+          "rate": 0.6666666666666666
+        }
+      }
+    }
+  },
+  "top_gaps": [
+    {
+      "track": "T1",
+      "transition_id": "table_empty_cell_and_align",
+      "category": "inline_grammar",
+      "description": "table → table_cell (table empty cell and align)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "toml_frontmatter",
+      "category": "dialects_and_extensions",
+      "description": "document → metadata (toml frontmatter)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "github_alerts_callout",
+      "category": "dialects_and_extensions",
+      "description": "blockquote → alert (github alerts callout)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "obsidian_callout_foldable",
+      "category": "dialects_and_extensions",
+      "description": "blockquote → callout (obsidian callout foldable)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "definition_list",
+      "category": "dialects_and_extensions",
+      "description": "paragraph → definition (definition list)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "heading_attributes",
+      "category": "dialects_and_extensions",
+      "description": "atx_heading → attributes (heading attributes)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "fenced_directive_container",
+      "category": "dialects_and_extensions",
+      "description": "document → directive (fenced directive container)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "subscript_or_superscript",
+      "category": "dialects_and_extensions",
+      "description": "paragraph → script (subscript or superscript)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "ofm_highlight_or_comment",
+      "category": "dialects_and_extensions",
+      "description": "paragraph → annotation (ofm highlight or comment)"
+    },
+    {
+      "track": "T1",
+      "transition_id": "unicode_cjk_emoji_zwj_crlf",
+      "category": "dialects_and_extensions",
+      "description": "document → unicode (unicode cjk emoji zwj crlf)"
+    },
+    {
+      "track": "T2",
+      "transition_id": "dirty_clipboard_google_docs",
+      "category": "html2md_clipboard",
+      "description": "clipboard_html → markdown (dirty clipboard google docs)"
+    },
+    {
+      "track": "T2",
+      "transition_id": "dirty_clipboard_notion_feishu_word",
+      "category": "html2md_clipboard",
+      "description": "clipboard_html → markdown (dirty clipboard notion feishu word)"
+    },
+    {
+      "track": "T2",
+      "transition_id": "dirty_clipboard_github_confluence_table",
+      "category": "html2md_clipboard",
+      "description": "clipboard_html → markdown (dirty clipboard github confluence table)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "task_unchecked_mid_enter",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (task unchecked mid enter)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "nested_quote_enter",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (nested quote enter)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "shift_enter_softbreak",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (shift enter softbreak)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "backspace_unwrap_ordered",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (backspace unwrap ordered)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "backspace_unwrap_task",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (backspace unwrap task)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "backspace_unwrap_quote",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (backspace unwrap quote)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "backspace_merge_paragraph",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (backspace merge paragraph)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "delete_forward_boundary",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (delete forward boundary)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "tab_indent_bullet",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (tab indent bullet)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "tab_indent_task",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (tab indent task)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "arrow_up_cross_block",
+      "category": "D1_blocks",
+      "description": "LOCAL_EDIT → BOUNDARY (arrow up cross block)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "inline_toggle_italic",
+      "category": "D1_blocks",
+      "description": "SELECTION → SELECTION (inline toggle italic)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "inline_toggle_code",
+      "category": "D1_blocks",
+      "description": "SELECTION → SELECTION (inline toggle code)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "inline_toggle_strike",
+      "category": "D1_blocks",
+      "description": "SELECTION → SELECTION (inline toggle strike)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "inline_nested_format",
+      "category": "D1_blocks",
+      "description": "SELECTION → SELECTION (inline nested format)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "task_checkbox_toggle",
+      "category": "D1_blocks",
+      "description": "READING → LOCAL_EDIT (task checkbox toggle)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "paste_multiblock_into_para",
+      "category": "D2_clipboard_selection",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (paste multiblock into para)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "paste_multiblock_into_list",
+      "category": "D2_clipboard_selection",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (paste multiblock into list)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "cross_block_selection_delete",
+      "category": "D2_clipboard_selection",
+      "description": "SELECTION → LOCAL_EDIT (cross block selection delete)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "cross_block_selection_replace",
+      "category": "D2_clipboard_selection",
+      "description": "SELECTION → LOCAL_EDIT (cross block selection replace)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "ctrl_a_whole_source_edit",
+      "category": "D2_clipboard_selection",
+      "description": "SOURCE_ALL → LOCAL_EDIT (ctrl a whole source edit)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "viewport_resize_while_editing",
+      "category": "D3_geometry",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (viewport resize while editing)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "ime_commit_in_table_or_code",
+      "category": "D4_ime_unicode",
+      "description": "COMPOSITION → LOCAL_EDIT (ime commit in table or code)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "ime_shortcut_guard",
+      "category": "D4_ime_unicode",
+      "description": "COMPOSITION → COMPOSITION (ime shortcut guard)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "ime_blur_boundary",
+      "category": "D4_ime_unicode",
+      "description": "COMPOSITION → READING (ime blur boundary)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "table_empty_cell_edit",
+      "category": "D5_structured_fidelity",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (table empty cell edit)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "fenced_code_empty_edit",
+      "category": "D5_structured_fidelity",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (fenced code empty edit)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "frontmatter_or_crlf_preserved",
+      "category": "D5_structured_fidelity",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (frontmatter or crlf preserved)"
+    },
+    {
+      "track": "T3",
+      "transition_id": "pathological_open_and_edit",
+      "category": "D6_resilience_fuzz",
+      "description": "LOCAL_EDIT → LOCAL_EDIT (pathological open and edit)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "nested_emphasis_underscore",
+      "category": "T4_1_pathological",
+      "description": "scaled_input → delimiter_run (nested emphasis underscore)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "pipe_table_cols",
+      "category": "T4_1_pathological",
+      "description": "scaled_input → table (pipe table cols)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "autolink_domain_storm",
+      "category": "T4_1_pathological",
+      "description": "scaled_input → autolink (autolink domain storm)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "mixed_container_or_footnote_nesting",
+      "category": "T4_1_pathological",
+      "description": "scaled_input → container (mixed container or footnote nesting)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "foreign_mathml_mxss",
+      "category": "T4_2_security",
+      "description": "untrusted_markdown → foreign (foreign mathml mxss)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "dom_clobbering",
+      "category": "T4_2_security",
+      "description": "untrusted_markdown → named_property (dom clobbering)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "css_ui_redressing",
+      "category": "T4_2_security",
+      "description": "untrusted_markdown → css (css ui redressing)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "unclosed_tilde_fence",
+      "category": "T4_4_streaming",
+      "description": "chunk_boundary → fence (unclosed tilde fence)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "unclosed_emphasis",
+      "category": "T4_4_streaming",
+      "description": "chunk_boundary → inline (unclosed emphasis)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "partial_math_expression",
+      "category": "T4_4_streaming",
+      "description": "chunk_boundary → math (partial math expression)"
+    },
+    {
+      "track": "T4",
+      "transition_id": "partial_html_tag",
+      "category": "T4_4_streaming",
+      "description": "chunk_boundary → html (partial html tag)"
+    }
+  ]
+}

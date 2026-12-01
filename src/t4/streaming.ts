@@ -5,7 +5,7 @@ import { withWorker } from './pathological.js';
 import { elements, visibleText } from './security.js';
 import { percentile, streamArms } from './types.js';
 
-const chunkSize = 24;
+export const chunkSize = 24;
 type Sample = { ms: number; html: string };
 
 // The trace grammar uses column-zero triple backtick fences with a one-word language.

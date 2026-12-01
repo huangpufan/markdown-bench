@@ -1,0 +1,367 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Formal corpus coverage receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "timestamp_utc",
+    "benchmark_version",
+    "corpus_digests",
+    "overall",
+    "tracks",
+    "top_gaps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "benchmark_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "corpus_digests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t1_t2",
+        "t3",
+        "t4"
+      ],
+      "properties": {
+        "t1_t2": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "t3": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "t4": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "overall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "states_total",
+        "states_covered",
+        "state_coverage_rate",
+        "transitions_total",
+        "transitions_covered",
+        "transition_coverage_rate"
+      ],
+      "properties": {
+        "states_total": {
+          "$ref": "#/definitions/count"
+        },
+        "states_covered": {
+          "$ref": "#/definitions/count"
+        },
+        "state_coverage_rate": {
+          "$ref": "#/definitions/rate"
+        },
+        "transitions_total": {
+          "$ref": "#/definitions/count"
+        },
+        "transitions_covered": {
+          "$ref": "#/definitions/count"
+        },
+        "transition_coverage_rate": {
+          "$ref": "#/definitions/rate"
+        }
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "properties": {
+        "T1": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trackReport"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "track": {
+                  "const": "T1"
+                }
+              }
+            }
+          ]
+        },
+        "T2": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trackReport"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "track": {
+                  "const": "T2"
+                }
+              }
+            }
+          ]
+        },
+        "T3": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trackReport"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "track": {
+                  "const": "T3"
+                }
+              }
+            }
+          ]
+        },
+        "T4": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trackReport"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "track": {
+                  "const": "T4"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "top_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "track",
+          "transition_id",
+          "category",
+          "description"
+        ],
+        "properties": {
+          "track": {
+            "$ref": "#/definitions/track"
+          },
+          "transition_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "track": {
+      "enum": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ]
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "event",
+        "to",
+        "category",
+        "covered",
+        "hit_count",
+        "witness_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "covered": {
+          "type": "boolean"
+        },
+        "hit_count": {
+          "$ref": "#/definitions/count"
+        },
+        "witness_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          },
+          "uniqueItems": true,
+          "maxItems": 5
+        }
+      }
+    },
+    "trackReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "track",
+        "fsm_id",
+        "name",
+        "corpus_cases_scanned",
+        "states_total",
+        "states_covered",
+        "state_coverage_rate",
+        "transitions_total",
+        "transitions_covered",
+        "transition_coverage_rate",
+        "covered_states",
+        "uncovered_states",
+        "transitions",
+        "uncovered_transitions",
+        "per_category"
+      ],
+      "properties": {
+        "track": {
+          "$ref": "#/definitions/track"
+        },
+        "fsm_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "corpus_cases_scanned": {
+          "$ref": "#/definitions/count"
+        },
+        "states_total": {
+          "$ref": "#/definitions/count"
+        },
+        "states_covered": {
+          "$ref": "#/definitions/count"
+        },
+        "state_coverage_rate": {
+          "$ref": "#/definitions/rate"
+        },
+        "transitions_total": {
+          "$ref": "#/definitions/count"
+        },
+        "transitions_covered": {
+          "$ref": "#/definitions/count"
+        },
+        "transition_coverage_rate": {
+          "$ref": "#/definitions/rate"
+        },
+        "covered_states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          },
+          "uniqueItems": true
+        },
+        "uncovered_states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          },
+          "uniqueItems": true
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/transition"
+          }
+        },
+        "uncovered_transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          },
+          "uniqueItems": true
+        },
+        "per_category": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9_]*$": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "covered",
+                "total",
+                "rate"
+              ],
+              "properties": {
+                "covered": {
+                  "$ref": "#/definitions/count"
+                },
+                "total": {
+                  "$ref": "#/definitions/count"
+                },
+                "rate": {
+                  "$ref": "#/definitions/rate"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

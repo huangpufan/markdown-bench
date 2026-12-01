@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { profiles } from '../adapters/profiles.mjs';
 import { nativeProfiles } from '../adapters/t1/native-profiles.mjs';
@@ -8,6 +8,7 @@ import { validateReceipt as validPhase1 } from '../src/core/schema-validator.ts'
 import { renderLeaderboard } from '../src/core/scorecard.ts';
 import { leaderboard as editorLeaderboard, verifyAccepted } from '../src/t3/scorecard.ts';
 import { leaderboard as t4Leaderboard, validateReceipt as validT4 } from '../src/t4/scorecard.ts';
+import { trackTable, validateCoverageReceipt } from '../src/coverage/index.ts';
 
 const root = new URL('../', import.meta.url);
 const file = path => new URL(path, root);
@@ -61,7 +62,12 @@ export function readResults() {
   for (const [dir, expected] of [['phase1', renderLeaderboard(phase1)], ['t3', editorLeaderboard(t3)], ['t4', t4Leaderboard(t4)]]) {
     assert.equal(read('results/' + dir + '/LEADERBOARD.md'), expected, 'Stale track report in ' + dir);
   }
-  return { phase1, t3, t4 };
+  const path = 'results/coverage/coverage.receipt.json';
+  if (!existsSync(file(path))) return { phase1, t3, t4 };
+  const coverage = json(path);
+  assert.ok(validateCoverageReceipt(coverage), 'Invalid FSM coverage receipt');
+  assert.deepEqual(coverage.corpus_digests, { t1_t2: index.corpus_digest, t3: t3[0].corpus_digest_sha256, t4: t4.corpus_sha256 });
+  return { phase1, t3, t4, coverage };
 }
 
 function table(columns, rows) {
@@ -86,7 +92,7 @@ function t4PipelineTable(t4) {
   }));
 }
 
-export function renderSummary({ phase1, t3, t4 }, prefix = '') {
+export function renderSummary({ phase1, t3, t4, coverage = undefined }, prefix = '') {
   const raw = (dir, r) => '[' + r.adapter.name + '](' + prefix + dir + '/' + r.adapter.adapter_id + suffix + ')';
   const detail = dir => '(' + prefix + dir + '/LEADERBOARD.md)';
   const stress = t4.pathological.stress_engines;
@@ -128,7 +134,8 @@ export function renderSummary({ phase1, t3, t4 }, prefix = '') {
     t4PipelineTable(t4),
     'Corpus SHA-256 `' + t4.corpus_sha256 + '`',
     'Timing is specific to the recorded host and run. [Per-engine timings, gate scores and trace results]' + detail('t4') +
-      ' · [T4 receipt](' + prefix + 't4/t4.receipt.json)'
+      ' · [T4 receipt](' + prefix + 't4/t4.receipt.json)',
+    ...(coverage ? ['## Formal FSM Coverage Audit', trackTable(coverage), '[Full gap list](' + prefix + 'coverage/COVERAGE.md)'] : [])
   ].join('\n\n');
 }
 

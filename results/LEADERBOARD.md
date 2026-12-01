@@ -68,3 +68,15 @@ Corpus SHA-256 `505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd
 Corpus SHA-256 `6d70305fffac64fbb1e1964d7291933c798596fd3b8453553e5899fad4dd10d1`
 
 Timing is specific to the recorded host and run. [Per-engine timings, gate scores and trace results](t4/LEADERBOARD.md) · [T4 receipt](t4/t4.receipt.json)
+
+## Formal FSM Coverage Audit
+
+| Track | States | State coverage | Transitions | Transition coverage |
+| --- | ---: | ---: | ---: | ---: |
+| T1 | 28/36 | 77.78% | 36/46 | 78.26% |
+| T2 | 17/17 | 100.00% | 22/25 | 88.00% |
+| T3 | 5/6 | 83.33% | 29/58 | 50.00% |
+| T4 | 24/27 | 88.89% | 33/44 | 75.00% |
+| Overall | 74/86 | 86.05% | 120/173 | 69.36% |
+
+[Full gap list](coverage/COVERAGE.md)
