@@ -1122,5 +1122,1219 @@
       }
     ],
     "seed": 4211
+  },
+  {
+    "id": "t3:d1:split-open-task",
+    "dimension": "D1",
+    "title": "Split an unfinished packing task before its second verb",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "- [ ] Pack maps\n- [ ] Fold tent",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Pack ",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "Label "
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "- [ ] Pack\n- [ ] Label maps\n- [ ] Fold tent"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:split-nested-quote",
+    "dimension": "D1",
+    "title": "Continue both levels of a quoted reply",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "> > Return before dusk",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Return",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Enter"
+      },
+      {
+        "op": "type",
+        "text": "today"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^> ?>(?: )?Return\\n> ?>(?: )?today before dusk\\n?$"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:shift-enter-in-paragraph",
+    "dimension": "D1",
+    "title": "Insert a soft line break inside an address",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "Mail to Pier Road",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Mail to",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Shift+Enter"
+      },
+      {
+        "op": "type",
+        "text": "North"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Mail to\nNorth Pier Road"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:unwrap-ordered",
+    "dimension": "D1",
+    "title": "Remove the ordered prefix at the first content character",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "1. Attach permit\n\nArchive",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Attach permit",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Attach permit\n\nArchive"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:unwrap-task",
+    "dimension": "D1",
+    "title": "Remove the task prefix at the first content character",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "- [x] Radio check\n\nArchive",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Radio check",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Radio check\n\nArchive"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:unwrap-quote",
+    "dimension": "D1",
+    "title": "Remove the quote prefix at the first content character",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "> Wind easing\n\nArchive",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Wind easing",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Wind easing\n\nArchive"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:merge-paragraph-backward",
+    "dimension": "D1",
+    "title": "Join two paragraphs at the start of the second",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "Harbor\n\nmaster\n\nLedger",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "master",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Backspace"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Harbormaster\n\nLedger"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:merge-paragraph-forward",
+    "dimension": "D1",
+    "title": "Join two paragraphs from the end of the first",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "Ledger\n\nStar\n\nboard",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Star",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Delete"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Ledger\n\nStarboard"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:indent-bullet",
+    "dimension": "D1",
+    "title": "Nest the second bullet item under its predecessor",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "- Stores\n- Dry bags\n- Other",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Dry bags",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Tab"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "- Stores\n  - Dry bags\n- Other"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:indent-task",
+    "dimension": "D1",
+    "title": "Nest the second task item under its predecessor",
+    "required_capabilities": [
+      "structured_block_editing"
+    ],
+    "initial_markdown": "- [ ] Survey\n- [x] Mark trail\n- Other",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Mark trail",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Tab"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "- [ ] Survey\n  - [x] Mark trail\n- Other"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:arrow-up-to-previous",
+    "dimension": "D1",
+    "title": "Edit the previous block after moving up from the left margin",
+    "required_capabilities": [
+      "basic_typing"
+    ],
+    "initial_markdown": "Mooring\n\nReport",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Report",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "ArrowUp"
+      },
+      {
+        "op": "type",
+        "text": "Old "
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Old Mooring\n\nReport"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:toggle-italic",
+    "dimension": "D1",
+    "title": "Apply and remove italic with Control+i",
+    "required_capabilities": [
+      "inline_shortcuts"
+    ],
+    "initial_markdown": "Status: urgent",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "urgent",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Shift+End"
+      },
+      {
+        "op": "press",
+        "text": "Control+i"
+      },
+      {
+        "op": "press",
+        "text": "Control+i"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Status: *urgent*",
+        "at": 3
+      },
+      {
+        "kind": "sameStructure",
+        "value": "Status: urgent"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:toggle-code",
+    "dimension": "D1",
+    "title": "Apply and remove code with Control+e",
+    "required_capabilities": [
+      "inline_shortcuts"
+    ],
+    "initial_markdown": "Status: port",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "port",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Shift+End"
+      },
+      {
+        "op": "press",
+        "text": "Control+e"
+      },
+      {
+        "op": "press",
+        "text": "Control+e"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Status: `port`",
+        "at": 3
+      },
+      {
+        "kind": "sameStructure",
+        "value": "Status: port"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:toggle-strike-s",
+    "dimension": "D1",
+    "title": "Apply and remove strike with Control+Shift+s",
+    "required_capabilities": [
+      "inline_shortcuts"
+    ],
+    "initial_markdown": "Status: retired",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "retired",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Shift+End"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+s"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+s"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^Status: ~~retired~~\\n?$",
+        "at": 3
+      },
+      {
+        "kind": "sameStructure",
+        "value": "Status: retired"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:toggle-strike-x",
+    "dimension": "D1",
+    "title": "Apply and remove strike with Control+Shift+x",
+    "required_capabilities": [
+      "inline_shortcuts"
+    ],
+    "initial_markdown": "Status: obsolete",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "obsolete",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Shift+End"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+x"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+x"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "pattern",
+        "value": "^Status: ~~obsolete~~\\n?$",
+        "at": 3
+      },
+      {
+        "kind": "sameStructure",
+        "value": "Status: obsolete"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:bold-italic-selection",
+    "dimension": "D1",
+    "title": "Add emphasis to a bold selection without losing the bold mark",
+    "required_capabilities": [
+      "inline_shortcuts"
+    ],
+    "initial_markdown": "Signal amber",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "amber",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Shift+End"
+      },
+      {
+        "op": "press",
+        "text": "Control+b"
+      },
+      {
+        "op": "press",
+        "text": "Control+i"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Signal **amber**",
+        "at": 3
+      },
+      {
+        "kind": "pattern",
+        "value": "^Signal (?:\\*\\*\\*amber\\*\\*\\*|___amber___|\\*\\*_amber_\\*\\*|_\\*\\*amber\\*\\*_|__\\*amber\\*__|\\*__amber__\\*)\\n?$"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:complete-task",
+    "dimension": "D1",
+    "title": "Click the first checkbox and preserve its neighbor across reopen",
+    "required_capabilities": [
+      "structured_block_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "- [ ] File chart\n- [ ] Next watch",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "[ ]",
+        "position": 1,
+        "target": "checkbox"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "- [x] File chart\n- [ ] Next watch",
+        "at": 1
+      },
+      {
+        "kind": "same",
+        "value": "1"
+      }
+    ]
+  },
+  {
+    "id": "t3:d1:reopen-task",
+    "dimension": "D1",
+    "title": "Click the first checkbox and preserve its neighbor across reopen",
+    "required_capabilities": [
+      "structured_block_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "- [x] Inspect seal\n- [ ] Next watch",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "[x]",
+        "position": 1,
+        "target": "checkbox"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "- [ ] Inspect seal\n- [ ] Next watch",
+        "at": 1
+      },
+      {
+        "kind": "same",
+        "value": "1"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-paragraph-split",
+    "dimension": "D2",
+    "title": "Insert two pasted paragraphs between the two halves of a sentence",
+    "required_capabilities": [
+      "clipboard_paste"
+    ],
+    "initial_markdown": "Meet  dawn",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Meet ",
+        "position": "end"
+      },
+      {
+        "op": "paste",
+        "text": "near the quay.\n\nDepart at"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Meet near the quay.\n\nDepart at dawn"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-list-blocks",
+    "dimension": "D2",
+    "title": "Paste a nested packing list before the following sibling",
+    "required_capabilities": [
+      "clipboard_paste"
+    ],
+    "initial_markdown": "- Gear\n- Clothing",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Gear",
+        "position": "end"
+      },
+      {
+        "op": "paste",
+        "text": "\n\n  - Lamp\n  - Oil"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "- Gear\n\n  - Lamp\n  - Oil\n- Clothing"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:delete-through-end",
+    "dimension": "D2",
+    "title": "Delete from inside a paragraph through the last block",
+    "required_capabilities": [
+      "basic_typing"
+    ],
+    "initial_markdown": "Kept items. Cancelled\n\nLate orders",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Kept items.",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+End"
+      },
+      {
+        "op": "press",
+        "text": "Delete"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Kept items."
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:replace-through-start",
+    "dimension": "D2",
+    "title": "Replace from the middle of the last block back to the document start",
+    "required_capabilities": [
+      "basic_typing"
+    ],
+    "initial_markdown": "Old log\n\nNight watch",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Night",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Control+Shift+Home"
+      },
+      {
+        "op": "type",
+        "text": "Day"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Day watch"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:replace-whole-note",
+    "dimension": "D2",
+    "title": "Select the whole note from inside a list and replace it with one line",
+    "required_capabilities": [
+      "basic_typing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "# Watch\n\n- North\n- South\n\nLog complete",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "North",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Control+a"
+      },
+      {
+        "op": "type",
+        "text": "Filed."
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Filed.",
+        "at": 3
+      },
+      {
+        "kind": "same",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "t3:d2:paste-whole-note",
+    "dimension": "D2",
+    "title": "Replace the entire note with a pasted two-block dispatch",
+    "required_capabilities": [
+      "clipboard_paste"
+    ],
+    "initial_markdown": "> Stale report\n\nPending",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Stale report",
+        "position": "end"
+      },
+      {
+        "op": "press",
+        "text": "Control+a"
+      },
+      {
+        "op": "paste",
+        "text": "# Dispatch\n\nGate open"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "# Dispatch\n\nGate open"
+      }
+    ]
+  },
+  {
+    "id": "t3:d3:resize-with-live-caret",
+    "dimension": "D3",
+    "title": "Narrow the viewport mid-sentence and continue typing at the same caret",
+    "required_capabilities": [
+      "zero_jump_geometry",
+      "basic_typing"
+    ],
+    "initial_markdown": "Forecast: wind rising before the evening ferry.\n\n- Check moorings\n\nStation archive: `west-harbor/soundings/tide-gauge/winter/readings/afternoon/outer-channel.csv`",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Forecast: ",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": "west "
+      },
+      {
+        "op": "resize",
+        "width": 360,
+        "height": 640
+      },
+      {
+        "op": "type",
+        "text": "coast "
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Forecast: west wind rising before the evening ferry.\n\n- Check moorings\n\nStation archive: `west-harbor/soundings/tide-gauge/winter/readings/afternoon/outer-channel.csv`",
+        "at": 2
+      },
+      {
+        "kind": "same",
+        "value": "2",
+        "at": 3
+      },
+      {
+        "kind": "noOverflow",
+        "at": 3
+      },
+      {
+        "kind": "exact",
+        "value": "Forecast: west coast wind rising before the evening ferry.\n\n- Check moorings\n\nStation archive: `west-harbor/soundings/tide-gauge/winter/readings/afternoon/outer-channel.csv`"
+      },
+      {
+        "kind": "noOverflow"
+      }
+    ],
+    "viewport": {
+      "width": 960,
+      "height": 720
+    }
+  },
+  {
+    "id": "t3:d4:ime-table-cell",
+    "dimension": "D4",
+    "title": "Commit the IME candidate in the west gate status cell",
+    "required_capabilities": [
+      "cjk_ime",
+      "table_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "| Gate | Status |\n| --- | --- |\n| West | Open |\n| East | Shut |",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "Open",
+        "position": "end"
+      },
+      {
+        "op": "ime",
+        "composing": "men",
+        "commit": "门"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "composition",
+        "value": "men",
+        "at": 2
+      },
+      {
+        "kind": "sameStructure",
+        "value": "| Gate | Status |\n| --- | --- |\n| West | Open门 |\n| East | Shut |",
+        "at": 2
+      },
+      {
+        "kind": "same",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "t3:d4:ime-shortcut-cancel",
+    "dimension": "D4",
+    "title": "Keep a composition cancellable after a formatting shortcut",
+    "required_capabilities": [
+      "cjk_ime",
+      "inline_shortcuts"
+    ],
+    "initial_markdown": "Signal: clear",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "clear",
+        "position": "start"
+      },
+      {
+        "op": "compose",
+        "text": "hai"
+      },
+      {
+        "op": "press",
+        "text": "Control+b"
+      },
+      {
+        "op": "compose",
+        "text": ""
+      },
+      {
+        "op": "type",
+        "text": "all "
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "composition",
+        "value": "hai",
+        "at": 2
+      },
+      {
+        "kind": "exact",
+        "value": "Signal: haiclear",
+        "at": 3
+      },
+      {
+        "kind": "exact",
+        "value": "Signal: clear",
+        "at": 4
+      },
+      {
+        "kind": "exact",
+        "value": "Signal: all clear"
+      }
+    ]
+  },
+  {
+    "id": "t3:d4:ime-click-away",
+    "dimension": "D4",
+    "title": "Finalize one active preedit on blur and reopen the saved note",
+    "required_capabilities": [
+      "cjk_ime",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "Send to berth",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "berth",
+        "position": "start"
+      },
+      {
+        "op": "compose",
+        "text": "南"
+      },
+      {
+        "op": "blur"
+      },
+      {
+        "op": "type",
+        "text": "X"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "composition",
+        "value": "南",
+        "at": 2
+      },
+      {
+        "kind": "exact",
+        "value": "Send to 南berth",
+        "at": 3
+      },
+      {
+        "kind": "same",
+        "value": "3",
+        "at": 4
+      },
+      {
+        "kind": "same",
+        "value": "4"
+      }
+    ]
+  },
+  {
+    "id": "t3:d5:fill-empty-shift",
+    "dimension": "D5",
+    "title": "Fill an empty shift cell while preserving the neighboring row",
+    "required_capabilities": [
+      "table_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "| Crew | Shift |\n| --- | --- |\n| Ada |  |\n| Bo | Night |",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "|  |",
+        "position": 2,
+        "target": "emptyCell"
+      },
+      {
+        "op": "type",
+        "text": "Dawn"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "| Crew | Shift |\n| --- | --- |\n| Ada | Dawn |\n| Bo | Night |",
+        "at": 2
+      },
+      {
+        "kind": "same",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "t3:d5:fill-empty-fence",
+    "dimension": "D5",
+    "title": "Type the first line inside an empty typed code fence",
+    "required_capabilities": [
+      "codeblock_editing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "Sample\n\n```ts\n\n```\n\nEnd sample",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "```ts\n\n```",
+        "position": 6,
+        "target": "emptyCode"
+      },
+      {
+        "op": "type",
+        "text": "return 42"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "sameStructure",
+        "value": "Sample\n\n```ts\nreturn 42\n```\n\nEnd sample",
+        "at": 2
+      },
+      {
+        "kind": "same",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "t3:d5:preserve-frontmatter",
+    "dimension": "D5",
+    "title": "Keep the front matter byte-for-byte when editing the body",
+    "required_capabilities": [
+      "basic_typing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "---\ntitle: \"Pier log\"\ntags: [watch, day]\n---\n\nThe tide rose",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "rose",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": " slowly."
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "---\ntitle: \"Pier log\"\ntags: [watch, day]\n---\n\nThe tide rose slowly.",
+        "at": 2
+      },
+      {
+        "kind": "same",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "t3:d6:edit-deep-quotation",
+    "dimension": "D6",
+    "title": "Edit the innermost quotation in a 35-level relay and reopen",
+    "required_capabilities": [
+      "basic_typing",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Last lookout\n\nEnd of chain",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "lookout",
+        "position": "end"
+      },
+      {
+        "op": "type",
+        "text": " confirmed."
+      },
+      {
+        "op": "blur"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Last lookout confirmed.\n\nEnd of chain",
+        "at": 2
+      },
+      {
+        "kind": "same",
+        "value": "2",
+        "at": 3
+      },
+      {
+        "kind": "same",
+        "value": "3"
+      },
+      {
+        "kind": "noErrors"
+      },
+      {
+        "kind": "validText"
+      }
+    ],
+    "viewport": {
+      "width": 2400,
+      "height": 720
+    }
+  },
+  {
+    "id": "t3:d6:seed-8077",
+    "dimension": "D6",
+    "title": "Replace a status, commit a candidate and replay the paste history",
+    "required_capabilities": [
+      "state_machine_fuzz",
+      "clipboard_paste",
+      "undo_redo",
+      "cjk_ime",
+      "reopen_persistence"
+    ],
+    "initial_markdown": "Watch: pending",
+    "steps": [
+      {
+        "op": "click",
+        "needle": "pending",
+        "position": "start"
+      },
+      {
+        "op": "press",
+        "text": "Shift+End"
+      },
+      {
+        "op": "type",
+        "text": "Buoy"
+      },
+      {
+        "op": "ime",
+        "composing": "bei",
+        "commit": "北"
+      },
+      {
+        "op": "paste",
+        "text": " / gate 4"
+      },
+      {
+        "op": "press",
+        "text": "Control+z"
+      },
+      {
+        "op": "press",
+        "text": "Control+y"
+      },
+      {
+        "op": "press",
+        "text": "End"
+      },
+      {
+        "op": "type",
+        "text": " ready"
+      },
+      {
+        "op": "export"
+      },
+      {
+        "op": "reopen"
+      }
+    ],
+    "assertions": [
+      {
+        "kind": "exact",
+        "value": "Watch: Buoy",
+        "at": 3
+      },
+      {
+        "kind": "composition",
+        "value": "bei",
+        "at": 4
+      },
+      {
+        "kind": "exact",
+        "value": "Watch: Buoy北",
+        "at": 4
+      },
+      {
+        "kind": "exact",
+        "value": "Watch: Buoy北 / gate 4",
+        "at": 5
+      },
+      {
+        "kind": "same",
+        "value": "4",
+        "at": 6
+      },
+      {
+        "kind": "same",
+        "value": "5",
+        "at": 7
+      },
+      {
+        "kind": "exact",
+        "value": "Watch: Buoy北 / gate 4 ready",
+        "at": 10
+      },
+      {
+        "kind": "same",
+        "value": "10"
+      },
+      {
+        "kind": "validText"
+      },
+      {
+        "kind": "noErrors"
+      }
+    ],
+    "seed": 8077
   }
 ]

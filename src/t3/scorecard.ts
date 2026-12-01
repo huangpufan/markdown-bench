@@ -11,7 +11,7 @@ function compile(name: string) {
 }
 export const validateCase = compile('case');
 export const validateReceipt = compile('receipt');
-export const pinnedDigest = '505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd';
+export const pinnedDigest = 'f8ee861bd9771203567e1f969ca5744bcff6f6e8ca585ad91895705f49910ee3';
 export const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export function readCases(): T3Case[] {
   const cases = JSON.parse(readFileSync(new URL('corpora/clean-room/t3-interactive-cases.json', root), 'utf8'));

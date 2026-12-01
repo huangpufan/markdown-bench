@@ -1,12 +1,12 @@
 # T3 interactive Markdown editor protocol
 
-Run `npm run bench:t3` with Node 22, installed dependencies and a Playwright Chromium installation. For one editor, run `npx tsx src/t3/cli.ts run --adapter codemirror6 --out results/tmp/t3`. The command writes one JSON receipt per selected editor and a Markdown leaderboard. A rejected run exits nonzero. The published corpus consists of 28 original MIT-licensed cases in `corpora/clean-room/t3-interactive-cases.json`.
+Run `npm run bench:t3` with Node 22, installed dependencies and a Playwright Chromium installation. For one editor, run `npx tsx src/t3/cli.ts run --adapter codemirror6 --out results/tmp/t3`. The command writes one JSON receipt per selected editor and a Markdown leaderboard. A rejected run exits nonzero. The pinned corpus consists of 61 original MIT-licensed cases in `corpora/clean-room/t3-interactive-cases.json`.
 
 ## Browser boundary
 
 Vite bundles the registered entry pages in memory. An ephemeral HTTP server on 127.0.0.1 serves those assets. Playwright launches headless Chromium with proxying disabled and loopback in NO_PROXY. The launcher tries Playwright's matching browser first and looks for cached Linux Chromium builds if the matching executable is missing. The receipt records the browser version actually used.
 
-Each case starts in a fresh browser context, with a fixed viewport (default 960 × 720) and local clipboard permissions. Cases run serially. The runner loads the initial Markdown, performs each action, waits for an animation frame and reads the exported Markdown. Each observation's array index corresponds to one step in the pinned corpus. The case deadline is 15 seconds. The context is closed on success, error and timeout.
+Each case starts in a fresh browser context, with an initial viewport (default 960 × 720) and local clipboard permissions. Cases run serially. The runner loads the initial Markdown, performs each action, waits for an animation frame and reads the exported Markdown. Each observation's array index corresponds to one step in the pinned corpus. The case deadline is 15 seconds. The context is closed on success, error and timeout.
 
 ### Page bridge
 
@@ -30,6 +30,8 @@ The setup and reopen methods own editor construction. All document edits travel 
 | Corpus operation | Browser behavior |
 | --- | --- |
 | click, anchor | Resolve coordinates and click. Anchor also samples the scroller before the click. |
+| click with `target` | Click the first rendered checkbox, empty table cell or empty code block in the editor root (`checkbox`, `emptyCell`, `emptyCode`). Each fixture supplies a source `needle` and `position` addressing the same location. Editors that display literal Markdown receive a physical click at that source position. |
+| resize | Set the viewport to the supplied positive integer `width` and `height` in CSS pixels. The next observation samples the new layout after an animation frame. |
 | type, press | Send Playwright keyboard input. Selection, navigation, formatting, copy, undo and redo use physical key combinations. |
 | paste | Write plain text to the browser clipboard and press Control+V. Copy-paste cases use Control+C followed by Control+V on the actual selection. |
 | compose, ime | Send CDP Input.imeSetComposition with a UTF-16 selection. An empty composition cancels. The ime operation follows composition with Input.insertText for commit. |
@@ -42,14 +44,16 @@ The runner records page-level horizontal overflow, absolute scroll displacement 
 
 | Dimension | Cases | Observable behavior |
 | --- | ---: | --- |
-| D1 | 9 | Split and unwrap blocks, indent and lift an ordered item, toggle bold, navigate between blocks. |
-| D2 | 6 | Paste, copy, undo, normalize line endings, preserve Unicode and handle the active-markup fixture. |
-| D3 | 3 | Edit at 360 and 960 pixels, then separately measure scroll stability in an 80-paragraph document. |
-| D4 | 5 | Commit, cancel and undo IME composition, preserve surrounding content, delete one family emoji. |
-| D5 | 3 | Edit a table cell and fenced code, compare untouched lines around a paragraph edit. |
-| D6 | 2 | Replay fixed twelve-step routes for seeds 1709 and 4211. Observe the composition, pasted text, undo, redo, final marker and reopened export in the same session. |
+| D1 | 27 | Split, unwrap, join and indent blocks. Move the caret between blocks, toggle task checkboxes, apply and remove inline marks, and nest emphasis inside bold. |
+| D2 | 12 | Paste at paragraph and list boundaries, copy, undo, delete or replace a cross-block selection, and replace a whole note. |
+| D3 | 4 | Edit at 360 and 960 pixels, narrow the viewport with a live caret, and measure scroll stability in an 80-paragraph document. |
+| D4 | 8 | Commit in paragraphs, lists and tables. Cancel after a shortcut, click away during composition, undo a commit, and delete one family emoji. |
+| D5 | 6 | Edit populated and empty cells and fences. Check untouched lines, verbatim front matter and persistence after reopen. |
+| D6 | 4 | Edit a 35-level blockquote and replay three materialized routes for seeds 1709, 4211 and 8077. |
 
-The two seeds select materialized routes retained in the corpus for deterministic replay. These samples measure the specified paths. The IME cases use Chromium composition events and cover neither a platform IME candidate window nor a physical device.
+The two strike cases score the S and X variants of the Control+Shift shortcut independently. Cross-block range edits use Control+Shift+End or Control+Shift+Home from a caret inside the document. The resize case checks the export on either side of the resize and types again without refocusing. A source editor can place its caret inside a literal task marker. The checkbox assertion requires an actual change to the saved marker.
+
+The three seeds identify fixed input sequences. Seed 8077 begins with a selection replacement and checks the full export through IME commit, paste, undo, redo and reopen. The IME cases use Chromium composition events and cover neither a platform IME candidate window nor a physical device.
 
 The case schema defines the operation and assertion vocabulary. Assertions default to the last observation. An explicit `at` is a one-based step number. `same` compares exports across steps, `exact` compares the full string, and `pattern` uses a Unicode regular expression. `sameStructure` compares CommonMark rendering with the table rule enabled, so indented text must parse as the expected child list. The D5 table case checks the complete edited table at export and after reopening. The D5 paragraph case records independent assertions for the edited text and unrelated lines. Receipts retain the observations needed to replay every verdict.
 

@@ -76,13 +76,29 @@
                     "minimum": 0
                   }
                 ]
+              },
+              "target": {
+                "enum": [
+                  "checkbox",
+                  "emptyCell",
+                  "emptyCode"
+                ]
               }
             },
             "required": [
               "op",
               "needle",
               "position"
-            ]
+            ],
+            "dependencies": {
+              "target": {
+                "properties": {
+                  "op": {
+                    "const": "click"
+                  }
+                }
+              }
+            }
           },
           {
             "type": "object",
@@ -157,6 +173,28 @@
             },
             "required": [
               "op"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "resize"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "op",
+              "width",
+              "height"
             ]
           }
         ]

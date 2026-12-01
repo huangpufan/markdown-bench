@@ -32,11 +32,42 @@ export async function launchBrowser() {
 }
 
 interface Anchor { selector: string; needle: string; top: number }
+async function clickPoint(page: Page, step: Extract<Step, { op: 'click' | 'anchor' }>) {
+  return page.evaluate(async s => {
+    if (s.op === 'click' && s.target) {
+      const root = document.querySelector(window.__MB_T3__.getEditorRootSelector())!;
+      const selectors = {
+        checkbox: 'input[type="checkbox"], [role="checkbox"], li[data-checked]',
+        emptyCell: 'td, th',
+        emptyCode: 'pre code, pre:not(:has(code)), code[data-language]'
+      };
+      const match = [...root.querySelectorAll<HTMLElement>(selectors[s.target])].find(el =>
+        el.checkVisibility() && (s.target === 'checkbox' || !(el.textContent ?? '').trim()));
+      if (match) {
+        const input = s.target === 'checkbox' && match.querySelector<HTMLInputElement>('input[type="checkbox"]');
+        const element = input && input.checkVisibility() ? input : match;
+        element.scrollIntoView({ block: 'center', inline: 'nearest' });
+        await new Promise(requestAnimationFrame);
+        let box = element.getBoundingClientRect();
+        const pre = element.closest('pre');
+        if ((!box.width || !box.height) && pre) {
+          box = pre.getBoundingClientRect();
+        }
+        // A checklist rendered as a list item places the control at its leading edge.
+        const x = s.target === 'checkbox' && element.matches('li')
+          ? (getComputedStyle(element).direction === 'rtl' ? box.right - 1 : box.left + 1)
+          : box.left + box.width / 2;
+        return { x, y: box.top + box.height / 2 };
+      }
+    }
+    return window.__MB_T3__.focusText(s.needle, s.position);
+  }, step);
+}
 async function act(page: Page, cdp: CDPSession, step: Step): Promise<Anchor | undefined> {
   switch (step.op) {
     case 'anchor':
     case 'click': {
-      const point = await page.evaluate(s => window.__MB_T3__.focusText(s.needle, s.position), step);
+      const point = await clickPoint(page, step);
       const anchor = step.op === 'anchor' ? await page.evaluate(needle => {
         const selector = window.__MB_T3__.getScrollContainerSelector();
         return { selector, top: document.querySelector(selector)!.scrollTop, needle };
@@ -44,6 +75,9 @@ async function act(page: Page, cdp: CDPSession, step: Step): Promise<Anchor | un
       await page.mouse.click(point.x, point.y);
       return anchor;
     }
+    case 'resize':
+      await page.setViewportSize({ width: step.width, height: step.height });
+      break; // observe() waits for the next animation frame.
     case 'type': await page.keyboard.type(step.text); break;
     case 'press': await page.keyboard.press(step.text); break;
     case 'paste':
