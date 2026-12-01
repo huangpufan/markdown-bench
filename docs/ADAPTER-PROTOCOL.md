@@ -69,16 +69,6 @@ The parent spawns the executable directly with its argument array and owns its l
 
 An engine that cannot perform an operation can reply with `{"id":1,"error":"unsupported operation"}`. Both saves and reference evaluation share one case deadline, 2,000 ms by default, including cold startup on the first request. Malformed JSON, a mismatched ID, early EOF, invalid output and engine errors reject the case. A deadline produces `timed_out`. The runner retires the worker and direct child, records the outcome once, and starts a new instance for the next applicable case. Programs should do their work in the direct child. Worker isolation provides deadline and failure containment for trusted local adapters. [Python integration and recovery test](../test/stdio-bridge.test.ts)
 
-## Planned T3 browser protocol
+## Interactive editor adapters
 
-Phase 2 will add a Playwright adapter for an actual editor surface. Its profile will declare the editor version, browser build, editing paradigm, supported interaction methods and export format. These operations are proposed for implementation.
-
-| Stage | Adapter responsibility | Evidence from the host page |
-| --- | --- | --- |
-| Mount | Start with isolated state and load the case document | Read initial visible content and wait for editor readiness |
-| Locate | Resolve a visible text range or block in the active editing surface | Capture text, selection endpoints and geometry |
-| Act | Use pointer, keyboard, clipboard or composition input | Observe focus, selection, viewport and visible content after the action |
-| Save and reopen | Export through the editor's normal command, reload the export | Compare the saved bytes, reopened content and selection expectations defined by the case |
-| Dispose | Close the page and its isolated state | Record errors, timeouts and unsupported interactions separately |
-
-A browser receipt will need the action sequence and its observations in order on the same document. Phase 1 receipts cover headless transforms. The four editing paradigms and their distinct observation surfaces are defined in the [dialect and equality guide](DIALECT-DIVERGENCES.md).
+T3 runs physical keyboard, pointer, composition and clipboard actions in Chromium. Each adapter supplies an editor page, text coordinates and Markdown export/reopen methods. The runner records the post-action observations used to replay each verdict. [T3 interactive protocol](T3-INTERACTIVE-PROTOCOL.md)

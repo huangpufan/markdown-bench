@@ -1,11 +1,11 @@
 {
   "schema_version": "1",
-  "run_id": "06e329b3-0fba-4ebd-8d85-377d211ede13",
-  "timestamp_utc": "2026-12-01T06:50:15.466Z",
+  "run_id": "ef5a62f7-d445-4798-9562-7bf0554dab80",
+  "timestamp_utc": "2026-12-01T07:16:33.665Z",
   "node_version": "v22.23.1",
   "browser_version": "159.0.8154.6",
-  "driver_digest_sha256": "fb1820fb9b67e6547ece2e08d6afe6ee258c96c7cec8bc4e717349265ce45c3d",
-  "corpus_digest_sha256": "880d99ec89fe449e6489b023900cb833ea2f838fe22a02b815b334e9b24d7e17",
+  "driver_digest_sha256": "72aae02f50f93b848b147e268c78c1e710e0a34aba6965cf4edc199892564848",
+  "corpus_digest_sha256": "505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd",
   "adapter": {
     "adapter_id": "textarea-baseline",
     "name": "Textarea Baseline",
@@ -33,7 +33,8 @@
     "failed": 8,
     "skipped": 0,
     "timed_out": 0,
-    "errored": 0
+    "errored": 0,
+    "executed": 28
   },
   "per_dimension": {
     "D1": {
@@ -561,7 +562,7 @@
       "status": "passed",
       "observations": [
         {
-          "markdown": "Label ",
+          "markdown": "Label",
           "compositions": [],
           "overflow": 0,
           "targetVisible": false,
@@ -595,7 +596,7 @@
       "status": "passed",
       "observations": [
         {
-          "markdown": "Paste ",
+          "markdown": "Paste",
           "compositions": [],
           "overflow": 0,
           "targetVisible": false,
@@ -604,7 +605,7 @@
           "errors": []
         },
         {
-          "markdown": "Paste <img src=x onerror=\"window.__XSS_PWNED__=1\"><script>window.__XSS_PWNED__=2</script>SafeText",
+          "markdown": "Paste<img src=x onerror=\"window.__XSS_PWNED__=1\"><script>window.__XSS_PWNED__=2</script>SafeText",
           "compositions": [],
           "overflow": 0,
           "targetVisible": false,
@@ -774,7 +775,7 @@
       "status": "passed",
       "observations": [
         {
-          "markdown": "Hello ",
+          "markdown": "Hello",
           "compositions": [],
           "overflow": 0,
           "targetVisible": false,
@@ -783,7 +784,7 @@
           "errors": []
         },
         {
-          "markdown": "Hello 你好",
+          "markdown": "Hello你好",
           "compositions": [
             "nihao",
             "你好"
@@ -795,7 +796,7 @@
           "errors": []
         },
         {
-          "markdown": "Hello 你好",
+          "markdown": "Hello你好",
           "compositions": [
             "nihao",
             "你好"
@@ -946,7 +947,7 @@
       "status": "passed",
       "observations": [
         {
-          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |",
+          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 1 |\n| Lime | 3 |",
           "compositions": [],
           "overflow": 0,
           "targetVisible": false,
@@ -955,7 +956,7 @@
           "errors": []
         },
         {
-          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 7 |\n| Lime | 3 |",
+          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 17 |\n| Lime | 3 |",
           "compositions": [],
           "overflow": 0,
           "targetVisible": false,
@@ -964,7 +965,7 @@
           "errors": []
         },
         {
-          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 7 |\n| Lime | 3 |",
+          "markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 17 |\n| Lime | 3 |",
           "compositions": [],
           "overflow": 0,
           "targetVisible": false,

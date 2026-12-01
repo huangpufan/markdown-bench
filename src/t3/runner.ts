@@ -97,7 +97,15 @@ async function observe(page: Page, anchor: Anchor | undefined, diagnostics: stri
           range.setEnd(text, offset + anchor.needle.length);
           const rect = range.getBoundingClientRect();
           targetVisible = rect.top >= Math.max(0, box.top) && rect.bottom <= Math.min(innerHeight, box.bottom);
-          break;
+          if (targetVisible) break;
+        }
+        if (!targetVisible) {
+          targetVisible = [...root.querySelectorAll('textarea')].some(field => {
+            if (!field.value.includes(anchor.needle) || !field.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+            const rect = field.getBoundingClientRect();
+            return Math.max(0, box.top, rect.top) < Math.min(innerHeight, box.bottom, rect.bottom) &&
+              Math.max(0, box.left, rect.left) < Math.min(innerWidth, box.right, rect.right);
+          });
         }
       }
     }

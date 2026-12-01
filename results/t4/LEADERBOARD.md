@@ -6,13 +6,13 @@
 
 | Pipeline | Passed | Timeouts | Errors | Max large ms | Superlinear warnings |
 | --- | ---: | ---: | ---: | ---: | --- |
-| commonmark-js | 16/16 | 0 | 0 | 85.87 | deep-unordered-lists |
-| markdown-it-commonmark | 16/16 | 0 | 0 | 18.02 | none |
-| markdown-it-default | 16/16 | 0 | 0 | 20.38 | none |
-| marked-commonmark | 16/16 | 0 | 0 | 366.94 | alternating-emphasis, deep-unordered-lists |
-| marked-gfm | 16/16 | 0 | 0 | 378.64 | alternating-emphasis, deep-unordered-lists |
-| micromark-gfm | 15/16 | 1 | 0 | 122.83 | none |
-| remark-gfm | 15/16 | 1 | 0 | 129.49 | none |
+| commonmark-js | 16/16 | 0 | 0 | 90.02 | deep-unordered-lists |
+| markdown-it-commonmark | 16/16 | 0 | 0 | 16.19 | none |
+| markdown-it-default | 16/16 | 0 | 0 | 96.21 | none |
+| marked-commonmark | 15/16 | 1 | 0 | 258.60 | none |
+| marked-gfm | 15/16 | 1 | 0 | 282.50 | none |
+| micromark-gfm | 15/16 | 1 | 0 | 460.68 | none |
+| remark-gfm | 15/16 | 1 | 0 | 223.51 | nested-emphasis |
 
 ## T4.2 HTML sanitization security gate (28 vectors + 6 benign controls)
 
@@ -35,66 +35,66 @@
 
 | Pipeline | Security gate | Document | Bytes | Median ms | p95 ms | MB/s | Heap change KiB |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| commonmark-js | FAIL | small | 4168 | 0.37 | 0.72 | 11.14 | 124.85 |
-| commonmark-js | FAIL | medium | 65817 | 1.99 | 3.57 | 32.99 | 193.80 |
-| commonmark-js | FAIL | large | 524348 | 25.48 | 35.96 | 20.58 | 194.03 |
-| markdown-it-commonmark | FAIL | small | 4168 | 0.64 | 1.53 | 6.52 | 161.27 |
-| markdown-it-commonmark | FAIL | medium | 65817 | 3.78 | 9.11 | 17.40 | 206.70 |
-| markdown-it-commonmark | FAIL | large | 524348 | 32.60 | 60.92 | 16.09 | 236.00 |
-| markdown-it-default | FAIL | small | 4168 | 0.69 | 1.80 | 6.08 | 149.59 |
-| markdown-it-default | FAIL | medium | 65817 | 6.63 | 11.47 | 9.93 | 290.45 |
-| markdown-it-default | FAIL | large | 524348 | 63.61 | 75.94 | 8.24 | 262.60 |
-| marked-commonmark | FAIL | small | 4168 | 0.50 | 1.21 | 8.30 | 78.73 |
-| marked-commonmark | FAIL | medium | 65817 | 4.07 | 10.96 | 16.16 | 91.86 |
-| marked-commonmark | FAIL | large | 524348 | 29.90 | 41.43 | 17.53 | 98.35 |
-| marked-gfm | FAIL | small | 4168 | 0.57 | 1.24 | 7.30 | 92.34 |
-| marked-gfm | FAIL | medium | 65817 | 3.96 | 6.30 | 16.61 | 119.61 |
-| marked-gfm | FAIL | large | 524348 | 33.18 | 45.62 | 15.80 | 158.44 |
-| micromark-gfm | FAIL | small | 4168 | 4.68 | 6.21 | 0.89 | 163.26 |
-| micromark-gfm | FAIL | medium | 65817 | 65.32 | 89.81 | 1.01 | 578.88 |
-| micromark-gfm | FAIL | large | 524348 | 2691.48 | 2907.78 | 0.19 | -791.55 |
-| remark-gfm | FAIL | small | 4168 | 6.42 | 10.29 | 0.65 | 288.70 |
-| remark-gfm | FAIL | medium | 65817 | 97.63 | 135.77 | 0.67 | 426.17 |
-| remark-gfm | FAIL | large | 524348 | 2243.74 | 2266.91 | 0.23 | -811.77 |
-| marked-dompurify | FAIL | small | 4168 | 4.88 | 7.62 | 0.85 | 745.70 |
-| marked-dompurify | FAIL | medium | 65817 | 50.05 | 81.87 | 1.31 | 887.69 |
-| marked-dompurify | FAIL | large | 524348 | 425.54 | 435.34 | 1.23 | 687.20 |
-| remark-sanitize | PASS | small | 4168 | 5.15 | 10.08 | 0.81 | 314.59 |
-| remark-sanitize | PASS | medium | 65817 | 104.39 | 150.92 | 0.63 | 450.73 |
-| remark-sanitize | PASS | large | 524348 | 2877.20 | 3185.15 | 0.18 | -805.12 |
-| markdown-it-safe | FAIL | small | 4168 | 0.83 | 1.33 | 5.04 | 168.46 |
-| markdown-it-safe | FAIL | medium | 65817 | 6.09 | 12.67 | 10.81 | 285.34 |
-| markdown-it-safe | FAIL | large | 524348 | 59.55 | 84.57 | 8.80 | 254.40 |
-| micromark-safe | PASS | small | 4168 | 5.01 | 8.16 | 0.83 | 155.80 |
-| micromark-safe | PASS | medium | 65817 | 69.16 | 93.75 | 0.95 | 522.89 |
-| micromark-safe | PASS | large | 524348 | 2430.88 | 2793.50 | 0.22 | -824.87 |
+| commonmark-js | FAIL | small | 4168 | 0.47 | 1.59 | 8.88 | 130.94 |
+| commonmark-js | FAIL | medium | 65817 | 2.38 | 7.65 | 27.64 | 191.88 |
+| commonmark-js | FAIL | large | 524348 | 34.59 | 62.97 | 15.16 | 191.49 |
+| markdown-it-commonmark | FAIL | small | 4168 | 0.65 | 0.99 | 6.44 | 148.80 |
+| markdown-it-commonmark | FAIL | medium | 65817 | 4.21 | 9.16 | 15.65 | 211.35 |
+| markdown-it-commonmark | FAIL | large | 524348 | 42.96 | 69.91 | 12.21 | 248.08 |
+| markdown-it-default | FAIL | small | 4168 | 0.74 | 1.36 | 5.61 | 165.79 |
+| markdown-it-default | FAIL | medium | 65817 | 5.80 | 13.40 | 11.34 | 314.91 |
+| markdown-it-default | FAIL | large | 524348 | 46.79 | 71.42 | 11.21 | 249.49 |
+| marked-commonmark | FAIL | small | 4168 | 0.48 | 0.80 | 8.61 | 83.60 |
+| marked-commonmark | FAIL | medium | 65817 | 2.76 | 4.57 | 23.83 | 96.09 |
+| marked-commonmark | FAIL | large | 524348 | 28.90 | 36.13 | 18.14 | 101.19 |
+| marked-gfm | FAIL | small | 4168 | 0.50 | 1.34 | 8.28 | 92.44 |
+| marked-gfm | FAIL | medium | 65817 | 5.44 | 12.52 | 12.10 | 164.94 |
+| marked-gfm | FAIL | large | 524348 | 35.54 | 50.19 | 14.76 | 159.20 |
+| micromark-gfm | FAIL | small | 4168 | 3.98 | 7.25 | 1.05 | 162.66 |
+| micromark-gfm | FAIL | medium | 65817 | 84.42 | 116.42 | 0.78 | 272.39 |
+| micromark-gfm | FAIL | large | 524348 | 2481.94 | 2692.78 | 0.21 | -812.99 |
+| remark-gfm | FAIL | small | 4168 | 5.29 | 11.03 | 0.79 | 294.38 |
+| remark-gfm | FAIL | medium | 65817 | 85.84 | 159.17 | 0.77 | 428.14 |
+| remark-gfm | FAIL | large | 524348 | 2312.60 | 2621.21 | 0.23 | -818.55 |
+| marked-dompurify | FAIL | small | 4168 | 4.92 | 8.41 | 0.85 | 755.68 |
+| marked-dompurify | FAIL | medium | 65817 | 53.89 | 72.23 | 1.22 | 880.47 |
+| marked-dompurify | FAIL | large | 524348 | 444.79 | 486.11 | 1.18 | 738.63 |
+| remark-sanitize | PASS | small | 4168 | 5.81 | 11.94 | 0.72 | 337.38 |
+| remark-sanitize | PASS | medium | 65817 | 85.31 | 110.01 | 0.77 | 468.67 |
+| remark-sanitize | PASS | large | 524348 | 2634.06 | 3173.78 | 0.20 | -743.05 |
+| markdown-it-safe | FAIL | small | 4168 | 0.67 | 2.36 | 6.20 | 148.80 |
+| markdown-it-safe | FAIL | medium | 65817 | 6.30 | 11.75 | 10.45 | 304.62 |
+| markdown-it-safe | FAIL | large | 524348 | 49.36 | 85.08 | 10.62 | 242.18 |
+| micromark-safe | PASS | small | 4168 | 4.76 | 8.84 | 0.88 | 148.04 |
+| micromark-safe | PASS | medium | 65817 | 78.31 | 105.11 | 0.84 | 279.02 |
+| micromark-safe | PASS | large | 524348 | 2475.95 | 2578.53 | 0.21 | -822.96 |
 
 ## T4.4 LLM streaming replay (24-char deterministic chunks)
 
 | Pipeline | Trace | Chunks rendered | Final match | Code leaks / observed | Monotonic ratio | p95 ms | Sum ms |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| marked-gfm | typed-cache | 11/11 | true | 0/5 | 1.00 | 2.46 | 4.64 |
-| marked-gfm | comparison | 10/10 | true | 0/0 | 0.89 | 0.49 | 2.04 |
-| marked-gfm | plan | 10/10 | true | 0/0 | 1.00 | 0.23 | 1.41 |
-| marked-gfm | quoted-guide | 10/10 | true | 0/0 | 1.00 | 0.55 | 2.34 |
-| marked-gfm | cn-budget | 7/7 | true | 0/2 | 1.00 | 0.63 | 1.83 |
-| markdown-it-default | typed-cache | 11/11 | true | 0/5 | 1.00 | 0.23 | 1.55 |
-| markdown-it-default | comparison | 10/10 | true | 0/0 | 0.89 | 0.41 | 1.96 |
-| markdown-it-default | plan | 10/10 | true | 0/0 | 1.00 | 0.41 | 1.96 |
-| markdown-it-default | quoted-guide | 10/10 | true | 0/0 | 1.00 | 0.67 | 2.88 |
-| markdown-it-default | cn-budget | 7/7 | true | 0/2 | 1.00 | 0.35 | 1.34 |
-| micromark-gfm | typed-cache | 11/11 | true | 0/5 | 1.00 | 0.59 | 5.24 |
-| micromark-gfm | comparison | 10/10 | true | 0/0 | 0.89 | 0.70 | 5.74 |
-| micromark-gfm | plan | 10/10 | true | 0/0 | 1.00 | 1.56 | 7.48 |
-| micromark-gfm | quoted-guide | 10/10 | true | 0/0 | 1.00 | 1.80 | 7.35 |
-| micromark-gfm | cn-budget | 7/7 | true | 0/2 | 1.00 | 0.83 | 3.92 |
-| remark-gfm | typed-cache | 11/11 | true | 0/5 | 1.00 | 0.81 | 6.76 |
-| remark-gfm | comparison | 10/10 | true | 0/0 | 0.89 | 1.93 | 9.96 |
-| remark-gfm | plan | 10/10 | true | 0/0 | 1.00 | 2.78 | 12.02 |
-| remark-gfm | quoted-guide | 10/10 | true | 0/0 | 1.00 | 1.62 | 8.32 |
-| remark-gfm | cn-budget | 7/7 | true | 0/2 | 1.00 | 2.03 | 5.77 |
-| remend-marked | typed-cache | 11/11 | true | 0/5 | 1.00 | 4.46 | 8.49 |
-| remend-marked | comparison | 10/10 | true | 0/0 | 0.89 | 1.28 | 5.20 |
-| remend-marked | plan | 10/10 | true | 0/0 | 1.00 | 1.31 | 5.86 |
-| remend-marked | quoted-guide | 10/10 | true | 0/0 | 1.00 | 1.38 | 5.68 |
-| remend-marked | cn-budget | 7/7 | true | 0/2 | 1.00 | 1.67 | 4.18 |
+| marked-gfm | typed-cache | 11/11 | true | 0/5 | 1.00 | 2.37 | 3.89 |
+| marked-gfm | comparison | 10/10 | true | 0/0 | 0.89 | 0.53 | 2.10 |
+| marked-gfm | plan | 10/10 | true | 0/0 | 1.00 | 0.30 | 1.90 |
+| marked-gfm | quoted-guide | 10/10 | true | 0/0 | 1.00 | 0.38 | 2.20 |
+| marked-gfm | cn-budget | 7/7 | true | 0/2 | 1.00 | 0.63 | 1.90 |
+| markdown-it-default | typed-cache | 11/11 | true | 0/5 | 1.00 | 0.34 | 1.75 |
+| markdown-it-default | comparison | 10/10 | true | 0/0 | 0.89 | 0.38 | 1.87 |
+| markdown-it-default | plan | 10/10 | true | 0/0 | 1.00 | 0.46 | 2.08 |
+| markdown-it-default | quoted-guide | 10/10 | true | 0/0 | 1.00 | 0.70 | 2.85 |
+| markdown-it-default | cn-budget | 7/7 | true | 0/2 | 1.00 | 0.36 | 1.41 |
+| micromark-gfm | typed-cache | 11/11 | true | 0/5 | 1.00 | 0.83 | 6.14 |
+| micromark-gfm | comparison | 10/10 | true | 0/0 | 0.89 | 2.61 | 8.47 |
+| micromark-gfm | plan | 10/10 | true | 0/0 | 1.00 | 1.50 | 8.68 |
+| micromark-gfm | quoted-guide | 10/10 | true | 0/0 | 1.00 | 1.76 | 7.34 |
+| micromark-gfm | cn-budget | 7/7 | true | 0/2 | 1.00 | 0.96 | 4.17 |
+| remark-gfm | typed-cache | 11/11 | true | 0/5 | 1.00 | 0.87 | 7.33 |
+| remark-gfm | comparison | 10/10 | true | 0/0 | 0.89 | 1.44 | 8.00 |
+| remark-gfm | plan | 10/10 | true | 0/0 | 1.00 | 3.82 | 17.70 |
+| remark-gfm | quoted-guide | 10/10 | true | 0/0 | 1.00 | 2.44 | 9.35 |
+| remark-gfm | cn-budget | 7/7 | true | 0/2 | 1.00 | 3.57 | 7.76 |
+| remend-marked | typed-cache | 11/11 | true | 0/5 | 1.00 | 5.60 | 9.94 |
+| remend-marked | comparison | 10/10 | true | 0/0 | 0.89 | 1.49 | 5.71 |
+| remend-marked | plan | 10/10 | true | 0/0 | 1.00 | 1.63 | 6.79 |
+| remend-marked | quoted-guide | 10/10 | true | 0/0 | 1.00 | 1.85 | 8.05 |
+| remend-marked | cn-budget | 7/7 | true | 0/2 | 1.00 | 2.06 | 5.07 |

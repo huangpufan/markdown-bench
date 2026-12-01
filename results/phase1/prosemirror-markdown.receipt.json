@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "run_id": "c3834226-ef2b-46cd-9c64-bc3d0b4de51c",
-  "timestamp_utc": "2026-12-01T06:44:02.631Z",
+  "run_id": "0a44d57e-61e6-4746-b564-32c26f21279c",
+  "timestamp_utc": "2026-12-01T07:16:21.125Z",
   "benchmark_version": "0.1.0",
   "corpus_digest_sha256": "84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b",
   "runtime": {

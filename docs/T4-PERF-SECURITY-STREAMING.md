@@ -1,6 +1,6 @@
 # T4 measurement contract
 
-Use the receipt to compare the cost of rendering field documentation and replaying a short reply. A production speed ranking requires both 28/28 XSS vectors blocked and 6/6 benign controls preserved by the exact configuration being timed. This version has zero attack trials. Its CLI writes a partial receipt and exits with status 1. All three corpora under `corpora/clean-room/t4-*.json` contain original MIT-licensed material.
+Use the receipt to compare the cost of rendering field documentation and replaying a short reply. A production speed ranking requires both 28/28 XSS vectors blocked and 6/6 benign controls preserved by the exact configuration being timed. The receipt records coverage separately from each pipeline’s gate verdict. All three corpora under `corpora/clean-room/t4-*.json` contain original MIT-licensed material.
 
 ## Run and inspect
 
@@ -8,13 +8,13 @@ Use Node 22, run `npm ci`, then `npm run bench:t4`. The CLI writes `results/t4/t
 
 ## Scaling
 
-Seven T1 adapters each render a well-formed field-notes document at eight and 64 sections. Each scale gets a fresh worker. A one-section warmup follows the ready handshake. The parent terminates the worker at a 500 ms request deadline, including message delivery. Reported sample time measures the renderer inside the worker. Package loading has a separate 15 s startup deadline. Each scale contributes one success, timeout or error. The ratio requires successful samples at both scales. The warning threshold is a large render over 20 ms and a large/small ratio over 25. A single pair is descriptive. The 16 planned pathological classes have zero observations.
+Seven T1 adapters each render a well-formed field-notes document at eight and 64 sections. Each scale gets a fresh worker. A one-section warmup follows the ready handshake. The parent terminates the worker at a 500 ms request deadline, including message delivery. Reported sample time measures the renderer inside the worker. Package loading has a separate 15 s startup deadline. Each scale contributes one success, timeout or error. The ratio requires successful samples at both scales. The warning threshold is a large render over 20 ms and a large/small ratio over 25. A single pair is descriptive. Each engine also renders the small and large inputs for 16 stress classes under the same deadline.
 
 ## HTML safety and preservation
 
 The parse5 fragment auditor inspects live element names and attributes, including descendants in foreign namespaces. Its rule set covers forbidden elements, event-handler attributes and the specified dangerous schemes in URL attributes. parse5 decodes entities in attributes. The URI check removes tabs and line breaks before testing the scheme. Escaped code stays in text nodes. This static check has no browser execution or navigation step.
 
-Each pipeline renders six controls. The checks require an actual HTTPS anchor, strong and emphasis elements, a verbatim script example under pre/code, table header and body cells, a checked task input, and a blockquote. Each carries expected text. Empty HTML fails all six. CommonMark profiles can lose points because the task and table controls require GFM semantics. Each pipeline retains its own score. A failed control establishes gate failure, even with no attack observations. Preserving all controls leaves the gate unverified and the blocked rate null.
+Each pipeline renders six controls. The checks require an actual HTTPS anchor, strong and emphasis elements, a verbatim script example under pre/code, table header and body cells, a checked task input, and a blockquote. Each carries expected text. Empty HTML fails all six. CommonMark profiles can lose points because the task and table controls require GFM semantics. Each pipeline retains its own score. Passing the gate requires preserving all six controls and blocking all 28 vectors.
 
 The seven raw configurations use the existing T1 adapters. CommonMark safe sets the HTML renderer's safe flag. markdown-it safe matches the T1 default/linkify options with HTML disabled. Micromark safe enables GFM with its default HTML policy. The Marked production pipeline sanitizes its GFM output with DOMPurify. The remark production pipeline drops raw HTML during Markdown-to-HAST conversion and applies rehype-sanitize's default GitHub-style schema before stringification.
 

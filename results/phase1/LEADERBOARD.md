@@ -9,11 +9,14 @@ Subtrack cells show strict passes / applicable cases. The spec labels identify t
 | Adapter | Version | Dialect | Declared features | Universe | Applicable / coverage | Executed | Strict passes / rate | CommonMark 0.31.2 [652] | GFM 0.29 [28] | Extensions | Dialect probes | Accepted |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | commonmark.js | 0.31.2 | commonmark | html_raw | 1163 | 666 / 57.27% | 666 | 666 / 100.00% | 652/652 | — | — | 14/14 | yes |
+| Comrak (GFM) | 0.55.0 | gfm | html_raw, tables, strikethrough, task_lists, autolinks, tagfilter, footnotes, math_dollars | 1163 | 818 / 70.34% | 818 | 714 / 87.29% | 642/652 | 26/28 | 33/121 | 13/17 | yes |
+| goldmark (GFM) | v1.8.7 | gfm | html_raw, tables, strikethrough, task_lists, autolinks | 1163 | 739 / 63.54% | 739 | 711 / 96.21% | 647/652 | 23/27 | 27/45 | 14/15 | yes |
 | markdown-it (commonmark) | 15.0.3 | commonmark | html_raw | 1163 | 666 / 57.27% | 666 | 666 / 100.00% | 652/652 | — | — | 14/14 | yes |
 | markdown-it (default) | 15.0.3 | gfm | html_raw, tables, strikethrough, linkify | 1163 | 742 / 63.80% | 742 | 734 / 98.92% | 648/652 | 8/11 | 64/64 | 14/15 | yes |
 | Marked (commonmark) | 18.4.0 | commonmark | html_raw | 1163 | 666 / 57.27% | 666 | 662 / 99.40% | 648/652 | — | — | 14/14 | yes |
 | Marked (gfm) | 18.4.0 | gfm | html_raw, tables, task_lists, strikethrough, autolinks | 1163 | 739 / 63.54% | 739 | 709 / 95.94% | 644/652 | 27/27 | 24/45 | 14/15 | yes |
 | micromark + GFM | 4.0.3 | gfm | html_raw, tables, task_lists, strikethrough, autolinks, tagfilter, footnotes | 1163 | 769 / 66.12% | 769 | 707 / 91.94% | 639/652 | 25/28 | 29/73 | 14/16 | yes |
+| pulldown-cmark (GFM) | 0.13.6 | gfm | html_raw, tables, strikethrough, task_lists, footnotes, math_dollars, wikilinks | 1163 | 826 / 71.02% | 826 | 790 / 95.64% | 649/652 | 11/13 | 118/145 | 12/16 | yes |
 | remark + GFM | 4.0.1 | gfm | html_raw, tables, task_lists, strikethrough, autolinks, footnotes | 1163 | 767 / 65.95% | 767 | 698 / 91.00% | 633/652 | 22/27 | 29/73 | 14/15 | yes |
 
 ## 2. T2 canonical formatting and HTML → Markdown
@@ -37,16 +40,38 @@ Subtrack cells show strict passes / applicable cases. The spec labels identify t
 ### commonmark.js
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `40b4f3ec-5cbb-4de4-877a-747c928222ce` · 2026-12-01T06:44:00.501Z · benchmark 0.1.0  
+Run `e93f37cd-7f39-4220-8fee-6fea24994223` · 2026-12-01T07:16:19.028Z · benchmark 0.1.0  
 Subtrack universe sizes: commonmark [652], dialect-probes [20]  
 Failed 0 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
 No unexpected failures recorded.
 
+### Comrak (GFM)
+
+Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
+Run `27b8b806-7818-4404-b24e-1556d4d89513` · 2026-12-01T07:16:22.076Z · benchmark 0.1.0  
+Subtrack universe sizes: commonmark [652], gfm [28], extensions [165], dialect-probes [20]  
+Failed 104 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
+
+- `t1:commonmark@0.31.2:ex-170` — Rendered HTML differs. Expected <code>"&lt;script type=\"text/javascript\"&gt;\n// JavaScript example\n\ndocum"…</code>, observed <code>"&amp;lt;script type=&amp;quot;text/javascript&amp;quot;&amp;gt; // JavaScrip"…</code>
+- `t1:gfm@0.29:ex-634` — Rendered HTML differs. Expected <code>…"/txt&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=\"xmpp:foo@bar.baz/txt@bin\"&gt;xmpp:foo@bar.baz/txt@bin&lt;"…</code>, observed <code>…"/txt&lt;/a&gt;&lt;/p&gt;&lt;p&gt;xmpp:foo@bar.baz/txt@bin&lt;/p&gt;&lt;p&gt;xmpp:foo@bar.baz/&lt;a href=\"mai"…</code>
+- `t1:pulldown:math:1` — Rendered HTML differs. Expected <code>…" inline: &lt;span class=\"math math-inline\"&gt;\\sqrt{3x-1}+(1+x)^2&lt;/span&gt; &lt;span cl"…</code>, observed <code>…" inline: &lt;span data-math-style=\"inline\"&gt;\\sqrt{3x-1}+(1+x)^2&lt;/span&gt; &lt;span da"…</code>
+
+### goldmark (GFM)
+
+Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
+Run `4f64c195-f34d-47ca-bf2e-911ff9e1c0c5` · 2026-12-01T07:16:22.515Z · benchmark 0.1.0  
+Subtrack universe sizes: commonmark [652], gfm [28], extensions [165], dialect-probes [20]  
+Failed 28 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
+
+- `t1:commonmark@0.31.2:ex-226` — Rendered HTML differs. Expected <code>"&lt;p&gt;aaa&lt;br&gt;bbb&lt;/p&gt;"</code>, observed <code>"&lt;p&gt;aaa &lt;br&gt;bbb&lt;/p&gt;"</code>
+- `t1:gfm@0.29:ex-199` — Rendered HTML differs. Expected <code>…"&lt;thead&gt;&lt;tr&gt;&lt;th align=\"center\"&gt;abc&lt;/th&gt;&lt;th align=\"right\"&gt;defghi&lt;/th&gt;&lt;/tr&gt;&lt;/t"…</code>, observed <code>…"&lt;thead&gt;&lt;tr&gt;&lt;th style=\"text-align:center\"&gt;abc&lt;/th&gt;&lt;th style=\"text-align:righ"…</code>
+- `t1:markdown-it:tables:4` — Rendered HTML differs. Expected <code>…"&gt;bar&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/blockquote&gt;&lt;p&gt;baz|baz&lt;/p&gt;"</code>, observed <code>…"&gt;bar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;baz&lt;/td&gt;&lt;td&gt;baz&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/blockquote"…</code>
+
 ### markdown-it (commonmark)
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `bc51623a-5e13-42e7-ae5f-e5eca662101c` · 2026-12-01T06:44:00.657Z · benchmark 0.1.0  
+Run `9f26cce6-f838-4df6-8336-2ae12212f743` · 2026-12-01T07:16:19.211Z · benchmark 0.1.0  
 Subtrack universe sizes: commonmark [652], dialect-probes [20]  
 Failed 0 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -55,7 +80,7 @@ No unexpected failures recorded.
 ### markdown-it (default)
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `c0f6f968-5157-46ab-ae19-5e81a6297e87` · 2026-12-01T06:44:00.819Z · benchmark 0.1.0  
+Run `ff984a8e-17be-4956-b170-ca2b4bcccff2` · 2026-12-01T07:16:19.411Z · benchmark 0.1.0  
 Subtrack universe sizes: commonmark [652], gfm [28], extensions [165], dialect-probes [20]  
 Failed 8 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -66,7 +91,7 @@ Failed 8 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 ### Marked (commonmark)
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `57f3cabc-0103-4500-9125-6162e1be00de` · 2026-12-01T06:44:00.958Z · benchmark 0.1.0  
+Run `61ef572e-e514-4428-9469-d9d19b810882` · 2026-12-01T07:16:19.570Z · benchmark 0.1.0  
 Subtrack universe sizes: commonmark [652], dialect-probes [20]  
 Failed 4 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -75,7 +100,7 @@ Failed 4 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 ### Marked (gfm)
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `93a1a81f-b73a-4847-ace0-0df12f8e9ee0` · 2026-12-01T06:44:01.136Z · benchmark 0.1.0  
+Run `58f82c67-c2a9-4b66-aca9-91b120d36764` · 2026-12-01T07:16:19.762Z · benchmark 0.1.0  
 Subtrack universe sizes: commonmark [652], gfm [28], extensions [165], dialect-probes [20]  
 Failed 30 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -86,7 +111,7 @@ Failed 30 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 ### micromark + GFM
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `875df7fc-9f69-4c77-8268-928f4554d4f0` · 2026-12-01T06:44:01.412Z · benchmark 0.1.0  
+Run `96fac392-113e-4ee3-bd3d-233850e0dcb8` · 2026-12-01T07:16:20.069Z · benchmark 0.1.0  
 Subtrack universe sizes: commonmark [652], gfm [28], extensions [165], dialect-probes [20]  
 Failed 62 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -97,7 +122,7 @@ Failed 62 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 ### Prettier Markdown
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `936493b1-67d4-48b6-bc21-ff3babcaefad` · 2026-12-01T06:44:02.473Z · benchmark 0.1.0  
+Run `6db397d3-6a8d-4248-ad8d-cce765bc5b3b` · 2026-12-01T07:16:20.995Z · benchmark 0.1.0  
 Subtrack universe sizes: format-canonical [120]  
 Failed 0 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -106,7 +131,7 @@ No unexpected failures recorded.
 ### ProseMirror Markdown
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `c3834226-ef2b-46cd-9c64-bc3d0b4de51c` · 2026-12-01T06:44:02.631Z · benchmark 0.1.0  
+Run `0a44d57e-61e6-4746-b564-32c26f21279c` · 2026-12-01T07:16:21.125Z · benchmark 0.1.0  
 Subtrack universe sizes: roundtrip-fidelity [31]  
 Failed 30 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -114,10 +139,21 @@ Failed 30 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 - `t2:clean-room:save-nested` — Unrelated source lines changed. Expected <code>"1. Outer\n   - inner amber\n     - drift\n"</code>, observed <code>"1. Outer\n   * inner amber\n     * drift"</code>
 - `t2:clean-room:edit-unicode` — Markdown bytes differ. Expected <code>…"👩🏽‍🔬\n\n潮汐 银 ⚓\n"</code>, observed <code>…"👩🏽‍🔬\n\n潮汐 银 ⚓"</code>
 
+### pulldown-cmark (GFM)
+
+Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
+Run `dfdf81a9-ffd4-4b29-9f52-296eb906849b` · 2026-12-01T07:16:22.311Z · benchmark 0.1.0  
+Subtrack universe sizes: commonmark [652], gfm [28], extensions [165], dialect-probes [20]  
+Failed 36 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
+
+- `t1:commonmark@0.31.2:ex-548` — Rendered HTML differs. Expected <code>"&lt;p&gt;[[[foo]]]&lt;/p&gt;&lt;p&gt;[[[foo]]]: /url&lt;/p&gt;"</code>, observed <code>"&lt;p&gt;[&lt;a href=\"foo\"&gt;foo&lt;/a&gt;]&lt;/p&gt;&lt;p&gt;[&lt;a href=\"foo\"&gt;foo&lt;/a&gt;]: /url&lt;/"…</code>
+- `t1:gfm@0.29:ex-199` — Rendered HTML differs. Expected <code>…"&lt;thead&gt;&lt;tr&gt;&lt;th align=\"center\"&gt;abc&lt;/th&gt;&lt;th align=\"right\"&gt;defghi&lt;/th&gt;&lt;/tr&gt;&lt;/t"…</code>, observed <code>…"&lt;thead&gt;&lt;tr&gt;&lt;th style=\"text-align: center\"&gt;abc&lt;/th&gt;&lt;th style=\"text-align: ri"…</code>
+- `t1:pulldown:math:25` — Rendered HTML differs. Expected <code>"&lt;p&gt;$1$2$3&lt;/p&gt;&lt;p&gt;$1$2&lt;span class=\"math math-inline\"&gt;3&lt;/span&gt;&lt;/p&gt;"…</code>, observed <code>"&lt;p&gt;&lt;span class=\"math math-inline\"&gt;1&lt;/span&gt;2$3&lt;/p&gt;&lt;p&gt;&lt;span class"…</code>
+
 ### remark + GFM
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `69bd0d87-19ea-4eb4-8cd4-ccbe58df2414` · 2026-12-01T06:44:01.790Z · benchmark 0.1.0  
+Run `c172b09e-1b0b-49b4-aafc-68f818b8c3e9` · 2026-12-01T07:16:20.433Z · benchmark 0.1.0  
 Subtrack universe sizes: commonmark [652], gfm [28], extensions [165], dialect-probes [20]  
 Failed 69 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -128,7 +164,7 @@ Failed 69 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 ### remark round trip
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `f5f8676e-9a2c-498e-9cec-466c576ee837` · 2026-12-01T06:44:02.956Z · benchmark 0.1.0  
+Run `b9cdee57-57e3-486b-a823-b923c1155d2f` · 2026-12-01T07:16:21.379Z · benchmark 0.1.0  
 Subtrack universe sizes: roundtrip-fidelity [31]  
 Failed 22 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -139,7 +175,7 @@ Failed 22 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 ### Source patch reference
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `1cc11777-e8ca-48dd-a6a1-cdf58382813a` · 2026-12-01T06:44:03.069Z · benchmark 0.1.0  
+Run `ff668c08-61a6-4fcc-8132-5054ce50608d` · 2026-12-01T07:16:21.464Z · benchmark 0.1.0  
 Subtrack universe sizes: roundtrip-fidelity [31]  
 Failed 0 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -148,7 +184,7 @@ No unexpected failures recorded.
 ### Tiptap Markdown (StarterKit)
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `f55ffcd2-9d7d-452b-bd9f-9b002270ccc9` · 2026-12-01T06:44:03.275Z · benchmark 0.1.0  
+Run `704d0a3e-7cf2-4123-918b-d577ff4c8b9b` · 2026-12-01T07:16:21.639Z · benchmark 0.1.0  
 Subtrack universe sizes: roundtrip-fidelity [31]  
 Failed 30 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 
@@ -159,7 +195,7 @@ Failed 30 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 ### Turndown
 
 Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b` · v22.23.1 · linux/x64  
-Run `a4ac4696-ece8-4a1f-bda2-d8bdba7ae29e` · 2026-12-01T06:44:03.482Z · benchmark 0.1.0  
+Run `9bdd2136-6d43-45bb-9e54-e69adbeae2f0` · 2026-12-01T07:16:21.817Z · benchmark 0.1.0  
 Subtrack universe sizes: html-to-markdown [147]  
 Failed 0 · known divergences 0 · errors 0 · timeouts 0 · skipped 0
 

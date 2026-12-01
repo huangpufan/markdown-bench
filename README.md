@@ -2,58 +2,112 @@
 
 Different Markdown engines can agree on the document a reader sees and still disagree on what gets saved. This benchmark measures parsing, conversion and editing against the same pinned corpus and reports the result under each engine's declared capabilities. It is designed for choosing a parser for a dialect, a formatter for a repository, or a serializer for documents whose source matters.
 
-## Verified Phase 1 results
+All four tracks have published, accepted runs. The master leaderboard links each score to its receipt. [Master leaderboard](results/LEADERBOARD.md)
 
-All 13 adapters completed their applicable cases within the 1,163-case universe. Two CommonMark configurations passed all 652 specification examples. Prettier and Turndown matched every applicable golden target. On the 31 round-trip cases, remark preserved rendered meaning in 30, and exact bytes in 9. The source-patch reference preserved both in all 31. The latter is a reference implementation of source retention.
+<!-- benchmark-results -->
+## T1 parsing and T2 conversion
 
-<!-- phase1-scores -->
-| Track | Adapter | Version | Strict passes / applicable | Strict rate | Coverage |
+Ten parser configurations and six conversion engines share a 1,163-case universe. Coverage is the applicable fraction of that universe. Each strict rate uses the adapter’s applicable cases. [Subtracks and fidelity metrics](results/phase1/LEADERBOARD.md)
+
+| Track | Adapter receipt | Version | Strict / applicable | Strict rate | Coverage |
 | --- | --- | --- | --- | --- | --- |
-| T1 | commonmark.js | 0.31.2 | 666 / 666 | 100.00% | 57.27% |
-| T1 | markdown-it (commonmark) | 15.0.3 | 666 / 666 | 100.00% | 57.27% |
-| T1 | markdown-it (default) | 15.0.3 | 734 / 742 | 98.92% | 63.80% |
-| T1 | Marked (commonmark) | 18.4.0 | 662 / 666 | 99.40% | 57.27% |
-| T1 | Marked (gfm) | 18.4.0 | 709 / 739 | 95.94% | 63.54% |
-| T1 | micromark + GFM | 4.0.3 | 707 / 769 | 91.94% | 66.12% |
-| T1 | remark + GFM | 4.0.1 | 698 / 767 | 91.00% | 65.95% |
-| T2 | Prettier Markdown | 3.10.1 | 120 / 120 | 100.00% | 10.32% |
-| T2 | ProseMirror Markdown | 1.14.0 | 1 / 31 | 3.23% | 2.67% |
-| T2 | remark round trip | 11.0.0 | 9 / 31 | 29.03% | 2.67% |
-| T2 | Source patch reference | 0.1.0 | 31 / 31 | 100.00% | 2.67% |
-| T2 | Tiptap Markdown (StarterKit) | 3.35.1 | 1 / 31 | 3.23% | 2.67% |
-| T2 | Turndown | 7.2.5 | 147 / 147 | 100.00% | 12.64% |
-<!-- /phase1-scores -->
+| T1 | [commonmark.js](results/phase1/commonmark-js.receipt.json) | 0.31.2 | 666 / 666 | 100.00% | 57.27% |
+| T1 | [Comrak (GFM)](results/phase1/comrak-gfm.receipt.json) | 0.55.0 | 714 / 818 | 87.29% | 70.34% |
+| T1 | [goldmark (GFM)](results/phase1/goldmark-gfm.receipt.json) | v1.8.7 | 711 / 739 | 96.21% | 63.54% |
+| T1 | [markdown-it (commonmark)](results/phase1/markdown-it-commonmark.receipt.json) | 15.0.3 | 666 / 666 | 100.00% | 57.27% |
+| T1 | [markdown-it (default)](results/phase1/markdown-it-default.receipt.json) | 15.0.3 | 734 / 742 | 98.92% | 63.80% |
+| T1 | [Marked (commonmark)](results/phase1/marked-commonmark.receipt.json) | 18.4.0 | 662 / 666 | 99.40% | 57.27% |
+| T1 | [Marked (gfm)](results/phase1/marked-gfm.receipt.json) | 18.4.0 | 709 / 739 | 95.94% | 63.54% |
+| T1 | [micromark + GFM](results/phase1/micromark-gfm.receipt.json) | 4.0.3 | 707 / 769 | 91.94% | 66.12% |
+| T1 | [pulldown-cmark (GFM)](results/phase1/pulldown-cmark-gfm.receipt.json) | 0.13.6 | 790 / 826 | 95.64% | 71.02% |
+| T1 | [remark + GFM](results/phase1/remark-gfm.receipt.json) | 4.0.1 | 698 / 767 | 91.00% | 65.95% |
+| T2 | [Prettier Markdown](results/phase1/prettier-markdown.receipt.json) | 3.10.1 | 120 / 120 | 100.00% | 10.32% |
+| T2 | [ProseMirror Markdown](results/phase1/prosemirror-markdown.receipt.json) | 1.14.0 | 1 / 31 | 3.23% | 2.67% |
+| T2 | [remark round trip](results/phase1/remark-roundtrip.receipt.json) | 11.0.0 | 9 / 31 | 29.03% | 2.67% |
+| T2 | [Source patch reference](results/phase1/source-patch-reference.receipt.json) | 0.1.0 | 31 / 31 | 100.00% | 2.67% |
+| T2 | [Tiptap Markdown (StarterKit)](results/phase1/tiptap-markdown.receipt.json) | 3.35.1 | 1 / 31 | 3.23% | 2.67% |
+| T2 | [Turndown](results/phase1/turndown.receipt.json) | 7.2.5 | 147 / 147 | 100.00% | 12.64% |
 
-The leaderboard gives the GFM, extension and dialect-probe denominators, the four T2 fidelity metrics, actual output differences, and the corpus digest and runtime behind each row. Each adjacent JSON receipt contains every strict failure. [Full leaderboard](results/phase1/LEADERBOARD.md) · [Receipts](results/phase1/)
+Corpus SHA-256 `84912947571e04a9a5e04b4423f8ded48de93cc2c53873ab4930ac6abb419e5b`
 
-## Four tracks
+## T3 interactive editing
 
-| Track | Decision | Evidence |
+A case passes when every assertion holds in Chromium. Each accepted receipt contains a complete observation trace for every case. [Scores by dimension](results/t3/LEADERBOARD.md)
+
+| Editor receipt | Version | Executed / planned | Passed / executed | Pass rate |
+| --- | --- | --- | --- | --- |
+| [CodeMirror 6](results/t3/codemirror6.receipt.json) | 6.44.2 | 28 / 28 | 25 / 28 | 89.29% |
+| [Textarea Baseline](results/t3/textarea-baseline.receipt.json) | 1 | 28 / 28 | 20 / 28 | 71.43% |
+| [Tiptap](results/t3/tiptap.receipt.json) | 3.35.1 | 28 / 28 | 10 / 28 | 35.71% |
+| [Milkdown](results/t3/milkdown.receipt.json) | 7.23.1 | 28 / 28 | 4 / 28 | 14.29% |
+| [Lexical](results/t3/lexical.receipt.json) | 0.53.0 | 28 / 28 | 20 / 28 | 71.43% |
+| [Jotmori (Live Preview)](results/t3/jotmori.receipt.json) | 0.2.0 | 28 / 28 | 28 / 28 | 100.00% |
+
+Corpus SHA-256 `505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd`
+
+## T4 robustness, sanitization, throughput and streaming
+
+| Measure | Coverage | Observed result |
 | --- | --- | --- |
-| T1 · Parsing and dialects | Which syntax does this engine render as specified? | **Available.** 652 CommonMark examples, 28 GFM extension examples, 165 additional extension cases and 20 dialect probes. |
-| T2 · Conversion and source fidelity | Which changes when a document is formatted, imported, saved or edited? | **Available.** 120 canonical formatting cases, 147 HTML-to-Markdown conversions and 31 round trips including 12 localized edits. |
-| T3 · Interactive editing | What happens to content, selection and layout during real input? | **Phase 2.** Playwright editor adapters, native input, composition, clipboard, undo, geometry, save and reopen. |
-| T4 · Performance, robustness and streaming | How does an engine behave as input size, structure or chunk boundaries vary? | **Phase 3.** Throughput and memory under fixed budgets, bounded stress cases, sanitization-policy checks and streamed document replay. |
+| Bounded stress | 16 classes × 7 engines | 108/112 within 500 ms (96.43%) |
+| Static HTML safety | 28 vectors × 12 pipelines | 185/336 blocked (55.06%). 2/12 passed all vectors and benign controls |
+| Throughput | 11 pipelines × 3 document sizes | 33 median, p95, MB/s and heap measurements |
+| Streaming | 5 pipelines × 5 traces | 25/25 final outputs matched one-shot rendering (100.00%) |
+
+| Pipeline | Stress passed | Vectors blocked | Benign preserved | Gate | MB/s (small / medium / large) | Streaming final matches |
+| --- | --- | --- | --- | --- | --- | --- |
+| commonmark-js | 16/16 | 2/28 | 4/6 | FAIL | 8.88 / 27.64 / 15.16 | — |
+| markdown-it-commonmark | 16/16 | 11/28 | 4/6 | FAIL | 6.44 / 15.65 / 12.21 | — |
+| markdown-it-default | 16/16 | 11/28 | 5/6 | FAIL | 5.61 / 11.34 / 11.21 | 5/5 |
+| marked-commonmark | 15/16 | 1/28 | 4/6 | FAIL | 8.61 / 23.83 / 18.14 | — |
+| marked-gfm | 15/16 | 1/28 | 6/6 | FAIL | 8.28 / 12.10 / 14.76 | 5/5 |
+| micromark-gfm | 15/16 | 19/28 | 6/6 | FAIL | 1.05 / 0.78 / 0.21 | 5/5 |
+| remark-gfm | 15/16 | 2/28 | 6/6 | FAIL | 0.79 / 0.77 / 0.23 | 5/5 |
+| marked-dompurify | — | 26/28 | 6/6 | FAIL | 0.85 / 1.22 / 1.18 | — |
+| remark-sanitize | — | 28/28 | 6/6 | PASS | 0.72 / 0.77 / 0.20 | — |
+| markdown-it-safe | — | 28/28 | 5/6 | FAIL | 6.20 / 10.45 / 10.62 | — |
+| micromark-safe | — | 28/28 | 6/6 | PASS | 0.88 / 0.84 / 0.21 | — |
+| commonmark-safe | — | 28/28 | 4/6 | FAIL | — | — |
+| remend-marked | — | — | — | — | — | 5/5 |
+
+Corpus SHA-256 `6d70305fffac64fbb1e1964d7291933c798596fd3b8453553e5899fad4dd10d1`
+
+Timing is specific to the recorded host and run. [Per-engine timings, gate scores and trace results](results/t4/LEADERBOARD.md) · [T4 receipt](results/t4/t4.receipt.json)
+<!-- /benchmark-results -->
 
 ## Quickstart
 
-Use Node 22 and npm. The corpus sync uses curl and supports a read-only GitHub CLI fallback. The protocol integration test needs Python 3 on PATH. From the repository root run the following commands.
+Use Node 22, npm, Cargo, Go and Python 3. For the six-editor run, set `JOTMORI_ROOT` to a Jotmori source checkout with its dependencies installed. The default is `/home/hpf/project/suishouji`. The benchmark reads that checkout and bundles the adapter in memory.
 
 ```sh
 npm ci
+npx playwright install chromium
 npm run corpora:sync
 npm run corpora:build
+npm run build:native
+npm run bench:full
 npm run check
-npm run bench:all
 ```
 
-To inspect configurations, measure a single adapter or regenerate a report from saved receipts, use the CLI. A run writes one receipt per selected adapter and a leaderboard for that selection. Use a separate output directory for a filtered run. The `bench:t1` and `bench:t2` scripts write to `results/t1` and `results/t2` respectively.
+| Command | Output |
+| --- | --- |
+| `npm run build:native` | Builds the pinned Rust and Go parsers in `adapters/native/bin/`. |
+| `npm run bench:t1` | Runs installed parser profiles into `results/t1/`. |
+| `npm run bench:t2` | Runs conversion profiles into `results/t2/`. |
+| `npm run bench:all` | Writes the canonical combined T1/T2 receipts and report in `results/phase1/`. |
+| `npm run bench:t3` | Runs the interactive browser cases into `results/t3/`. |
+| `npm run bench:t4` | Writes the stress, sanitization, timing and streaming measurements in `results/t4/`. |
+| `npm run report:master` | Verifies the saved track reports and refreshes the master leaderboard and the tables above. |
+| `npm run bench:full` | Runs all four tracks and rebuilds both summaries. |
+
+Use the CLI to inspect configurations or run one parser in a separate output directory.
 
 ```sh
 npm run bench -- list-adapters
 npm run bench -- run --track T1 --adapter micromark-gfm --out results/tmp/micromark
-npm run bench -- report --in results/phase1 --out results/tmp/LEADERBOARD.md
 ```
+
+See the interaction and performance protocols for the browser actions, acceptance rules, rendering budgets and timing methods. [T3 interactive protocol](docs/T3-INTERACTIVE-PROTOCOL.md) · [T4 measurement contract](docs/T4-PERF-SECURITY-STREAMING.md)
 
 ## Reading the anti-gaming scorecard
 

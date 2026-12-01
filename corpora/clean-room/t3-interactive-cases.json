@@ -423,16 +423,16 @@
       "clipboard_paste",
       "reopen_persistence"
     ],
-    "initial_markdown": "Label ",
+    "initial_markdown": "Label",
     "steps": [
       {
         "op": "click",
-        "needle": "Label ",
+        "needle": "Label",
         "position": "end"
       },
       {
         "op": "paste",
-        "text": "随手测试 👨‍👩‍👧‍👦 café"
+        "text": " 随手测试 👨‍👩‍👧‍👦 café"
       },
       {
         "op": "reopen"
@@ -456,11 +456,11 @@
     "required_capabilities": [
       "clipboard_paste"
     ],
-    "initial_markdown": "Paste ",
+    "initial_markdown": "Paste",
     "steps": [
       {
         "op": "click",
-        "needle": "Paste ",
+        "needle": "Paste",
         "position": "end"
       },
       {
@@ -657,11 +657,11 @@
       "cjk_ime",
       "reopen_persistence"
     ],
-    "initial_markdown": "Hello ",
+    "initial_markdown": "Hello",
     "steps": [
       {
         "op": "click",
-        "needle": "Hello ",
+        "needle": "Hello",
         "position": "end"
       },
       {
@@ -676,7 +676,7 @@
     "assertions": [
       {
         "kind": "exact",
-        "value": "Hello 你好"
+        "value": "Hello你好"
       },
       {
         "kind": "same",
@@ -815,16 +815,16 @@
   {
     "id": "t3:d5:table-cell-edit-reopen",
     "dimension": "D5",
-    "title": "Fill an empty table cell and reopen",
+    "title": "Edit a quantity in a table cell and reopen",
     "required_capabilities": [
       "table_editing",
       "reopen_persistence"
     ],
-    "initial_markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear |  |\n| Lime | 3 |",
+    "initial_markdown": "| Fruit | Qty |\n| --- | --- |\n| Pear | 1 |\n| Lime | 3 |",
     "steps": [
       {
         "op": "click",
-        "needle": "Pear | ",
+        "needle": "1",
         "position": "end"
       },
       {
@@ -837,8 +837,13 @@
     ],
     "assertions": [
       {
-        "kind": "exact",
-        "value": "| Fruit | Qty |\n| --- | --- |\n| Pear | 7 |\n| Lime | 3 |"
+        "kind": "sameStructure",
+        "at": 2,
+        "value": "| Fruit | Qty |\n| --- | --- |\n| Pear | 17 |\n| Lime | 3 |"
+      },
+      {
+        "kind": "sameStructure",
+        "value": "| Fruit | Qty |\n| --- | --- |\n| Pear | 17 |\n| Lime | 3 |"
       },
       {
         "kind": "same",

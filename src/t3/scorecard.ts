@@ -11,7 +11,7 @@ function compile(name: string) {
 }
 export const validateCase = compile('case');
 export const validateReceipt = compile('receipt');
-export const pinnedDigest = '880d99ec89fe449e6489b023900cb833ea2f838fe22a02b815b334e9b24d7e17';
+export const pinnedDigest = '505510debbea47648b3b45b4a759c8cfb091d635ce4f5b7bd08a708251d282fd';
 export const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export function readCases(): T3Case[] {
   const cases = JSON.parse(readFileSync(new URL('corpora/clean-room/t3-interactive-cases.json', root), 'utf8'));
@@ -54,7 +54,7 @@ function grade(cases: T3Case[], outcomes: Outcome[]) {
       reasons.add(c.id + ': verdict differs from observations');
   }
   if (byId.size) reasons.add('Unexpected outcomes: ' + [...byId.keys()].join(', '));
-  return { accepted: !reasons.size, rejection_reasons: [...reasons], summary, per_dimension };
+  return { accepted: !reasons.size, rejection_reasons: [...reasons], summary: { ...summary, executed: summary.passed + summary.failed }, per_dimension };
 }
 export function buildReceipt(cases: T3Case[], adapter: T3Profile, browser: string, outcomes: Outcome[]) {
   const receipt = { schema_version: '1', run_id: randomUUID(), timestamp_utc: new Date().toISOString(),
@@ -68,7 +68,7 @@ export type Receipt = ReturnType<typeof buildReceipt>;
 export function verifyAccepted(receipt: Receipt, cases = readCases()) {
   if (!validateReceipt(receipt) || !receipt.accepted || receipt.corpus_digest_sha256 !== pinnedDigest) return false;
   const expected = grade(cases, receipt.outcomes);
-  return expected.accepted && receipt.rejection_reasons.length === 0 &&
+  return expected.accepted && receipt.summary.executed === expected.summary.executed && receipt.rejection_reasons.length === 0 &&
     [receipt.summary, ...dimensions.map(d => receipt.per_dimension[d])].every((actual, index) => {
       const counts = index === 0 ? expected.summary : expected.per_dimension[dimensions[index - 1]];
       return (Object.keys(counts) as (keyof typeof counts)[]).every(key => actual[key] === counts[key]);

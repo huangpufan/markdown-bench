@@ -133,6 +133,10 @@
         "skipped": {
           "type": "integer",
           "minimum": 0
+        },
+        "executed": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
@@ -141,7 +145,8 @@
         "failed",
         "errored",
         "timed_out",
-        "skipped"
+        "skipped",
+        "executed"
       ]
     },
     "per_dimension": {

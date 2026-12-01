@@ -43,4 +43,4 @@ T2 compares exact target strings (including CRLF), complete untouched lines arou
 | `live_preview` | A single surface whose markup appears or disappears around the caret | Move the caret across a delimiter, type, then leave the block. Read visible text and selection through both mode transitions. |
 | `model_wysiwyg` | Structured editing surface with model-backed selection | Exercise native input, undo and export. Reopen the exported Markdown and compare the actual document and selection required by the case. |
 
-A headless serializer exercises model import/export. T3 will exercise keyboard, composition, clipboard, focus and geometry in a browser. [Planned browser protocol](ADAPTER-PROTOCOL.md#planned-t3-browser-protocol)
+A headless serializer exercises model import/export. T3 exercises keyboard, composition, clipboard, focus and geometry in a browser. [Browser protocol](T3-INTERACTIVE-PROTOCOL.md)

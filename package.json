@@ -20,7 +20,9 @@
     "bench:all": "node bin/bench.mjs run --track all --adapter all --out results/phase1",
     "check": "npm run typecheck && npm run audit:licenses && npm test",
     "bench:t3": "tsx src/t3/cli.ts run --adapter all --out results/t3",
-    "bench:t4": "tsx src/t4/cli.ts run --out results/t4"
+    "bench:t4": "tsx src/t4/cli.ts run --out results/t4",
+    "report:master": "tsx scripts/build-master-leaderboard.mjs",
+    "bench:full": "npm run bench:all && npm run bench:t3 && npm run bench:t4 && npm run report:master"
   },
   "dependencies": {
     "@milkdown/kit": "7.23.1",

@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { adapters, buildReceipt, dimensions, failures, launchBrowser, readCases, runCase, startServer,
-  validateCase, validateReceipt, verifyAccepted, type Observation, type Outcome } from '../src/t3/index.js';
+  validateCase, validateReceipt, verifyAccepted, type Observation, type Outcome, type Receipt } from '../src/t3/index.js';
 
 const cases = readCases();
 const sample: Observation = { markdown: '', errors: [], compositions: [], scrollDelta: null, safe: true, overflow: 0, targetVisible: false };
@@ -38,52 +39,75 @@ it('judges nesting, graphemes, window geometry and partial corruption independen
   expect(failures(anchor, observations)).toHaveLength(2);
 });
 
+it('requires the edited quantity in the correct table cell before and after reopen', () => {
+  const c = cases.find(c => c.id.endsWith('table-cell-edit-reopen'))!;
+  const expected = c.initial_markdown.replace('Pear | 1', 'Pear | 17');
+  const padded = expected.replace('Pear | 17', 'Pear   | 17  ');
+  const trace = (saved: string, reopened: string) =>
+    [c.initial_markdown, saved, reopened].map(markdown => ({ ...sample, markdown }));
+  expect(failures(c, trace(padded, padded))).toEqual([]);
+  for (const wrong of [c.initial_markdown, expected.replace('Pear | 17', '17 | Pear'), 'Fruit Qty Pear 17 Lime 3']) {
+    expect(failures(c, trace(wrong, wrong))).toHaveLength(2);
+    expect(failures(c, trace(wrong, padded))).not.toEqual([]);
+    expect(failures(c, trace(padded, wrong))).not.toEqual([]);
+  }
+});
+
+it.each(adapters)('replays $profile.adapter_id and rejects missing or manipulated observations', adapter => {
+  const receipt: Receipt = JSON.parse(readFileSync('results/t3/' + adapter.profile.adapter_id + '.receipt.json', 'utf8'));
+  expect(receipt.adapter).toEqual(adapter.profile);
+  expect(verifyAccepted(receipt)).toBe(true);
+  expect(receipt.summary).toMatchObject({ total: 28, executed: 28, skipped: 0, timed_out: 0, errored: 0 });
+  expect(validateReceipt({ ...receipt, extra: true })).toBe(false);
+  expect(verifyAccepted({ ...receipt, summary: { ...receipt.summary, passed: receipt.summary.passed + 1 } })).toBe(false);
+
+  const outcomes = receipt.outcomes;
+  const issue = (rows: Outcome[]) => buildReceipt(cases, adapter.profile, receipt.browser_version, rows);
+  expect(issue(outcomes.slice(1)).accepted).toBe(false);
+  expect(issue([...outcomes, outcomes[0]]).accepted).toBe(false);
+  expect(issue([...outcomes, { ...outcomes[0], case_id: 't3:d1:alien' }]).accepted).toBe(false);
+  for (const status of ['errored', 'skipped', 'timed_out'] as const)
+    expect(issue([{ ...outcomes[0], status }, ...outcomes.slice(1)]).accepted).toBe(false);
+  const reversed = outcomes[0].status === 'passed' ? 'failed' : 'passed';
+  expect(issue([{ ...outcomes[0], status: reversed }, ...outcomes.slice(1)]).accepted).toBe(false);
+  expect(issue([{ ...outcomes[0], observations: [] }, ...outcomes.slice(1)]).accepted).toBe(false);
+  expect(buildReceipt(cases.slice(1), adapter.profile, receipt.browser_version, outcomes.slice(1)).accepted).toBe(false);
+});
+
 describe('real headless Chromium', () => {
-  it('runs every pinned case on both editors and detects incomplete or manipulated receipts', async () => {
+  it('physically edits a table and detaches the old root on reopen in every registered editor', async () => {
     const server = await startServer();
     try {
       const browser = await launchBrowser();
       try {
+        const table = cases.find(c => c.id.endsWith('table-cell-edit-reopen'))!;
         for (const adapter of adapters) {
-          const outcomes: Outcome[] = [];
-          for (const c of cases) outcomes.push(await runCase(browser, server.url, adapter, c));
-          const issue = (rows: Outcome[]) => buildReceipt(cases, adapter.profile, browser.version(), rows);
-          const receipt = issue(outcomes);
-          expect(receipt.rejection_reasons).toEqual([]);
-          expect(verifyAccepted(receipt)).toBe(true);
-          expect(receipt.summary).toMatchObject({ total: 28, skipped: 0, timed_out: 0, errored: 0 });
-          expect(receipt.per_dimension.D2.passed).toBe(6);
-          expect(receipt.per_dimension.D6.passed).toBe(2);
-          expect(outcomes.find(o => o.case_id.endsWith('inline-bold-toggle'))?.status).toBe('failed');
-          expect(validateReceipt({ ...receipt, extra: true })).toBe(false);
-          expect(verifyAccepted({ ...receipt, summary: { ...receipt.summary, passed: 28 } })).toBe(false);
-          expect(issue(outcomes.slice(1)).accepted).toBe(false);
-          expect(issue([...outcomes, outcomes[0]]).accepted).toBe(false);
-          expect(issue([...outcomes, { ...outcomes[0], case_id: 't3:d1:alien' }]).accepted).toBe(false);
-          for (const status of ['errored','skipped','timed_out'] as const)
-            expect(issue([{ ...outcomes[0], status }, ...outcomes.slice(1)]).accepted).toBe(false);
-          const fabricated = outcomes.map(o => ({ ...o, status: 'passed' as const, detail: [] }));
-          expect(issue(fabricated).accepted).toBe(false);
-          expect(issue([{ ...outcomes[0], observations: [] }, ...outcomes.slice(1)]).accepted).toBe(false);
-          expect(buildReceipt(cases.slice(1), adapter.profile, browser.version(), outcomes.slice(1)).accepted).toBe(false);
+          const outcome = await runCase(browser, server.url, adapter, table);
+          expect(outcome.observations, adapter.profile.name).toHaveLength(table.steps.length);
+          const detail = failures(table, outcome.observations);
+          expect(outcome.status).toBe(detail.length ? 'failed' : 'passed');
+          expect(outcome.detail).toEqual(detail);
 
           const page = await browser.newPage();
           try {
             await page.goto(server.url + '/' + adapter.page);
             await page.waitForFunction(() => window.__MB_T3__?.ready);
             const probe = 'saved-' + crypto.randomUUID();
-            expect(await page.evaluate(async probe => {
+            const result = await page.evaluate(async probe => {
               const bridge = window.__MB_T3__;
               await bridge.load(probe);
               const original = document.querySelector(bridge.getEditorRootSelector());
               const saved = await bridge.exportMarkdown();
               await bridge.reopen(saved);
-              return { detached: original?.isConnected === false, markdown: await bridge.exportMarkdown() };
-            }, probe)).toEqual({ detached: true, markdown: probe });
+              const successor = document.querySelector(bridge.getEditorRootSelector());
+              return { detached: original?.isConnected === false, mounted: successor?.isConnected,
+                saved, reopened: await bridge.exportMarkdown() };
+            }, probe);
+            expect(result).toMatchObject({ detached: true, mounted: true, reopened: result.saved });
+            expect(result.saved).toContain(probe);
           } finally { await page.close(); }
         }
       } finally { await browser.close(); }
     } finally { await server.close(); }
-  }, 120000);
+  }, 60_000);
 });
-

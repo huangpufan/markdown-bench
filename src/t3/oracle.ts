@@ -1,7 +1,7 @@
 import MarkdownIt from 'markdown-it';
 import type { Assertion, Observation, T3Case } from './types.js';
 
-const commonmark = new MarkdownIt('commonmark');
+const commonmark = new MarkdownIt('commonmark').enable('table');
 
 function check(rule: Assertion, sample: Observation, c: T3Case, samples: Observation[]) {
   const md = sample.markdown;
