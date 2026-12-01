@@ -23,7 +23,11 @@
     "bench:t4": "tsx src/t4/cli.ts run --out results/t4"
   },
   "dependencies": {
+    "@milkdown/kit": "7.23.1",
     "@tiptap/core": "3.35.1",
+    "@tiptap/extension-table": "3.35.1",
+    "@tiptap/extension-task-item": "3.35.1",
+    "@tiptap/extension-task-list": "3.35.1",
     "@tiptap/markdown": "3.35.1",
     "@tiptap/starter-kit": "3.35.1",
     "ajv": "8.17.1",
