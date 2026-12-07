@@ -90,7 +90,7 @@ Timing is specific to the recorded host and run. [Per-engine timings, gate score
 
 ## Quickstart
 
-Use Node 22, npm, Cargo, Go and Python 3. For the six-editor run, set `JOTMORI_ROOT` to a Jotmori source checkout with its dependencies installed. The default is `/home/hpf/project/suishouji`. The benchmark reads that checkout and bundles the adapter in memory.
+Use Node 22, npm, Cargo, Go and Python 3. For the six-editor run, set `JOTMORI_ROOT` to a [Jotmori](https://github.com/huangpufan/jotmori) source checkout with its dependencies installed (auto-detected if cloned as a sibling `../jotmori` directory). The benchmark reads that checkout and bundles the adapter in memory.
 
 ```sh
 npm ci

@@ -1,5 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
+import { jotmoriRoot } from '../src/t4/jotmori.js';
 import { parseFragment } from 'parse5';
 import { documentFor, isolatedPerfSample } from '../src/t4/perf.js';
 import { auditHtmlSafety, elements, preserved, visibleText } from '../src/t4/security.js';
@@ -53,7 +55,7 @@ it('distinguishes static policy violations from nearby benign markup', () => {
   expect(preserved('safe-image', '<img alt="Ridge map" src="other.png">')).toBe(false);
 });
 
-it('loads the Jotmori checkout in a worker and round-trips guarded source as literal text', async () => {
+it.runIf(existsSync(resolve(jotmoriRoot, 'src/editor/safe-marked.ts')))('loads the Jotmori checkout in a worker and round-trips guarded source as literal text', async () => {
   await withWorker('jotmori-safe', async render => {
     for (const c of controls.controls) expect(preserved(c.id, (await render(c.markdown)).html), c.id).toBe(true);
     const sample = '<input type="text"> <input type="checkbox" disabled> <input type="checkbox">';

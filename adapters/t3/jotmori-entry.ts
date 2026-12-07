@@ -1,8 +1,20 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { T3Adapter } from './registry.js';
 
-export const jotmoriRoot = resolve(process.env.JOTMORI_ROOT || '/home/hpf/project/suishouji');
+const repoRoot = dirname(fileURLToPath(new URL('../../package.json', import.meta.url)));
+
+function detectJotmoriRoot(): string {
+  if (process.env.JOTMORI_ROOT) return resolve(process.env.JOTMORI_ROOT);
+  for (const name of ['jotmori', 'suishouji']) {
+    const candidate = resolve(repoRoot, '..', name);
+    if (existsSync(resolve(candidate, 'src/markdown.ts'))) return candidate;
+  }
+  return resolve(repoRoot, '..', 'jotmori');
+}
+
+export const jotmoriRoot = detectJotmoriRoot();
 
 export const jotmoriAdapter: T3Adapter | null = existsSync(resolve(jotmoriRoot, 'src/markdown.ts')) ? {
   page: 'jotmori/index.html',
